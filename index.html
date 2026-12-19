@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>ACFPTO 2027 | Thammasat University</title>
 
-<meta name="description" content="The 13th Asian Conference on Fixed Point Theory and Optimization, 25–27 March 2027, Ayutthaya, Thailand.">
+<meta name="description"
+      content="The 13th Asian Conference on Fixed Point Theory and Optimization, 25–27 March 2027, Ayutthaya, Thailand.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
 
 <style>
 
@@ -40,8 +44,8 @@ html {
 
 body {
   margin: 0;
-  color: var(--navy);
   background: white;
+  color: var(--navy);
   font-family: "DM Sans", Arial, sans-serif;
   line-height: 1.6;
 }
@@ -67,7 +71,7 @@ button {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #a17b28;
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -91,18 +95,19 @@ summary:focus-visible {
 .site-header {
   position: relative;
   z-index: 50;
+  background: var(--navy-dark);
+  color: white;
 }
 
 .header-top {
   background: var(--navy-dark);
-  color: white;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
+  min-height: 84px;
   gap: 24px;
-  min-height: 88px;
 }
 
 .brand {
@@ -112,7 +117,7 @@ summary:focus-visible {
   font-family: "Plus Jakarta Sans", Arial, sans-serif;
   font-size: 25px;
   font-weight: 800;
-  letter-spacing: -.05em;
+  letter-spacing: -.045em;
   white-space: nowrap;
 }
 
@@ -128,19 +133,23 @@ summary:focus-visible {
 .host {
   margin-right: auto;
   padding-left: 20px;
-  border-left: 1px solid #ffffff30;
+  border-left: 1px solid #ffffff29;
   font-size: 13px;
   line-height: 1.5;
+  color: #d1d9e4;
 }
 
 .host span {
   color: var(--gold-light);
 }
 
+
+/* ACCOUNT BUTTONS */
+
 .account-actions {
   display: flex;
-  gap: 10px;
   align-items: center;
+  gap: 10px;
 }
 
 .account-button {
@@ -150,27 +159,29 @@ summary:focus-visible {
   gap: 8px;
   min-height: 40px;
   padding: 9px 18px;
-  border: 1px solid #ffffff50;
+  border: 1px solid #ffffff40;
   color: white;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
+  transition: background .2s, border-color .2s;
 }
 
 .account-button svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 .account-button:hover {
-  border-color: var(--gold);
   color: var(--gold-light);
+  border-color: var(--gold);
 }
 
 .account-button.register {
   background: var(--gold);
-  color: var(--navy);
   border-color: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
 }
 
 .account-button.register:hover {
@@ -180,15 +191,15 @@ summary:focus-visible {
 .menu-toggle {
   display: none;
   background: none;
-  border: none;
   color: white;
+  border: none;
   padding: 5px;
 }
 
 .menu-toggle svg {
-  width: 25px;
-  height: 25px;
   display: block;
+  width: 24px;
+  height: 24px;
 }
 
 
@@ -197,37 +208,41 @@ summary:focus-visible {
 ========================================= */
 
 .navigation-bar {
-  background: white;
-  border-bottom: 1px solid var(--line);
+  background: var(--navy-dark);
+  border-top: 1px solid #ffffff12;
+  border-bottom: 1px solid #ffffff12;
 }
 
 .navigation {
   display: flex;
   align-items: stretch;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 54px;
+  justify-content: flex-start;
+  gap: clamp(20px, 3vw, 42px);
+  min-height: 48px;
 }
 
 .navigation > a,
 .nav-dropdown > summary {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  position: relative;
-  min-height: 54px;
-  font-size: 14px;
-  font-weight: 600;
+  min-height: 48px;
+  color: #d1d9e4;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
+  transition: color .2s;
 }
 
 .navigation > a:hover,
-.nav-dropdown > summary:hover {
-  color: #ab3037;
+.nav-dropdown > summary:hover,
+.nav-dropdown[open] > summary {
+  color: var(--gold);
 }
 
 .navigation > a.active {
-  color: #ab3037;
+  color: var(--gold);
   font-weight: 700;
 }
 
@@ -237,9 +252,12 @@ summary:focus-visible {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 3px;
-  background: var(--red);
+  height: 2px;
+  background: var(--gold);
 }
+
+
+/* DROPDOWN MENUS */
 
 .nav-dropdown {
   position: relative;
@@ -275,9 +293,10 @@ summary:focus-visible {
   min-width: 240px;
   padding: 8px 0;
   background: white;
+  color: var(--navy);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--gold);
-  box-shadow: 0 12px 28px #09182e16;
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 12px 24px #09182e20;
   z-index: 100;
 }
 
@@ -298,24 +317,9 @@ summary:focus-visible {
   right: 0;
 }
 
-.header-accent {
-  display: flex;
-  height: 4px;
-}
-
-.header-accent .red {
-  width: 25%;
-  background: var(--red);
-}
-
-.header-accent .gold {
-  flex: 1;
-  background: var(--gold);
-}
-
 
 /* =========================================
-   04. HERO
+   04. HERO SECTION
 ========================================= */
 
 .hero {
@@ -337,6 +341,8 @@ summary:focus-visible {
 
 .hero-copy {
   min-width: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-kicker {
@@ -352,13 +358,16 @@ summary:focus-visible {
   font-size: clamp(38px, 4.5vw, 68px);
   line-height: 1.1;
   font-weight: 800;
-  letter-spacing: -.06em;
+  letter-spacing: -.055em;
 }
 
 .hero h1 span {
   display: block;
   color: var(--gold);
 }
+
+
+/* EVENT INFORMATION */
 
 .event-info {
   display: grid;
@@ -376,8 +385,8 @@ summary:focus-visible {
 .event-row svg {
   width: 22px;
   height: 22px;
-  flex-shrink: 0;
   margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .calendar-link {
@@ -392,6 +401,9 @@ summary:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+
+/* HERO ACTIONS */
 
 .hero-actions {
   display: flex;
@@ -412,6 +424,7 @@ summary:focus-visible {
   color: var(--navy);
   font-size: 14px;
   font-weight: 700;
+  transition: background .2s;
 }
 
 .button-gold:hover {
@@ -419,10 +432,10 @@ summary:focus-visible {
 }
 
 .hero-text-link {
+  padding: 7px 0;
   color: white;
   font-size: 14px;
   font-weight: 600;
-  padding: 7px 0;
   border-bottom: 1px solid var(--gold);
 }
 
@@ -432,19 +445,41 @@ summary:focus-visible {
 
 
 /* =========================================
-   05. MATHEMATICAL GRAPHIC
+   05. ORIGINAL MATHEMATICAL GRAPHIC
 ========================================= */
 
 .hero-visual {
   width: 100%;
-  max-width: 440px;
+  max-width: 540px;
   justify-self: center;
+  pointer-events: none;
 }
 
 .math-art {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
+}
+
+.fixed-point-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fixedPointPulse 3s ease-out infinite;
+}
+
+@keyframes fixedPointPulse {
+
+  from {
+    transform: scale(.65);
+    opacity: .9;
+  }
+
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+
 }
 
 
@@ -463,26 +498,26 @@ summary:focus-visible {
 }
 
 .timeline {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  position: relative;
 }
 
 .timeline::before {
   content: "";
   position: absolute;
+  top: 7px;
   left: 16.6667%;
   right: 16.6667%;
-  top: 7px;
   height: 1px;
   background: #bdc5d0;
 }
 
 .timeline-item {
   position: relative;
-  text-align: center;
-  padding: 0 10px;
   min-width: 0;
+  padding: 0 10px;
+  text-align: center;
 }
 
 .timeline-dot {
@@ -503,9 +538,9 @@ summary:focus-visible {
 }
 
 .timeline-item p {
+  margin-top: 6px;
   color: var(--muted);
   font-size: 13px;
-  margin-top: 6px;
 }
 
 
@@ -514,8 +549,8 @@ summary:focus-visible {
 ========================================= */
 
 .about-section {
-  background: var(--paper);
   padding: 42px 0 46px;
+  background: var(--paper);
 }
 
 .about-layout {
@@ -554,7 +589,7 @@ summary:focus-visible {
 
 
 /* =========================================
-   08. QUICK ACCESS
+   08. EXPLORE THE CONFERENCE
 ========================================= */
 
 .explore-section {
@@ -582,7 +617,7 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: background .2s, color .2s;
+  transition: background .2s, color .2s, border-color .2s;
 }
 
 .explore-item:hover {
@@ -636,7 +671,7 @@ summary:focus-visible {
 
 
 /* =========================================
-   09. VENUE
+   09. VENUE & DESTINATION
 ========================================= */
 
 .venue-section {
@@ -657,8 +692,8 @@ summary:focus-visible {
   background-image:
     linear-gradient(
       0deg,
-      rgba(9,24,46,.75),
-      rgba(9,24,46,.05) 80%
+      rgba(9, 24, 46, .75),
+      rgba(9, 24, 46, .05) 80%
     ),
     url("assets/images/ayutthaya.jpg");
   background-size: cover;
@@ -667,8 +702,8 @@ summary:focus-visible {
 
 .venue-visual-text {
   position: absolute;
-  left: 38px;
   bottom: 28px;
+  left: 38px;
   color: white;
 }
 
@@ -682,16 +717,16 @@ summary:focus-visible {
 .venue-visual-text h2 {
   font-size: clamp(36px, 4.5vw, 58px);
   font-weight: 800;
-  letter-spacing: -.05em;
   line-height: 1.15;
+  letter-spacing: -.05em;
   margin-top: 6px;
 }
 
 .venue-copy {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   justify-content: center;
+  align-items: flex-start;
   padding: 40px 48px;
 }
 
@@ -707,8 +742,8 @@ summary:focus-visible {
 .venue-copy h2 {
   font-size: clamp(25px, 2.8vw, 36px);
   font-weight: 800;
-  letter-spacing: -.04em;
   line-height: 1.2;
+  letter-spacing: -.04em;
 }
 
 .venue-address {
@@ -726,6 +761,10 @@ summary:focus-visible {
   border-bottom: 2px solid var(--gold);
   font-size: 14px;
   font-weight: 700;
+}
+
+.venue-link:hover {
+  color: #94701f;
 }
 
 
@@ -843,7 +882,7 @@ dialog p {
   }
 
   .navigation {
-    gap: 15px;
+    gap: 22px;
   }
 
   .navigation > a,
@@ -853,8 +892,8 @@ dialog p {
 
   .hero-inner {
     min-height: 440px;
-    gap: 20px;
     padding: 45px 0;
+    gap: 20px;
   }
 
   .about-layout {
@@ -897,9 +936,9 @@ dialog p {
   .host {
     order: 4;
     width: 100%;
-    padding: 10px 0 0;
     border-left: none;
-    border-top: 1px solid #ffffff25;
+    border-top: 1px solid #ffffff20;
+    padding: 10px 0 0;
     font-size: 11px;
   }
 
@@ -936,9 +975,9 @@ dialog p {
   .navigation > a,
   .nav-dropdown > summary {
     min-height: 43px;
-    font-size: 14px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    border-bottom: 1px solid #ffffff20;
   }
 
   .navigation > a.active::after {
@@ -956,11 +995,18 @@ dialog p {
     border-left: 2px solid var(--gold);
     margin: 8px 0 8px 4px;
     padding: 0;
+    background: transparent;
     box-shadow: none;
   }
 
   .dropdown-menu a {
     padding: 10px 14px;
+    color: #d1d9e4;
+  }
+
+  .dropdown-menu a:hover {
+    color: var(--gold);
+    background: #ffffff10;
   }
 
 }
@@ -975,8 +1021,8 @@ dialog p {
   .hero-inner {
     grid-template-columns: 1fr;
     min-height: 0;
-    padding: 36px 0 26px;
     gap: 22px;
+    padding: 36px 0 26px;
   }
 
   .hero-kicker {
@@ -990,8 +1036,8 @@ dialog p {
   }
 
   .event-info {
-    gap: 13px;
     margin-top: 22px;
+    gap: 13px;
   }
 
   .event-row {
@@ -1003,8 +1049,8 @@ dialog p {
   }
 
   .hero-actions {
-    gap: 18px;
     margin-top: 22px;
+    gap: 18px;
   }
 
   .button-gold,
@@ -1013,7 +1059,7 @@ dialog p {
   }
 
   .hero-visual {
-    max-width: 260px;
+    max-width: 320px;
   }
 
   .dates-section {
@@ -1130,6 +1176,10 @@ dialog p {
     scroll-behavior: auto;
   }
 
+  .fixed-point-pulse {
+    animation: none;
+  }
+
   * {
     transition: none !important;
   }
@@ -1138,6 +1188,7 @@ dialog p {
 
 </style>
 </head>
+
 
 <body id="top">
 
@@ -1152,6 +1203,8 @@ dialog p {
 
     <div class="container header-inner">
 
+      <!-- CONFERENCE BRAND -->
+
       <a class="brand" href="index.html">
 
         <svg viewBox="0 0 60 40"
@@ -1164,17 +1217,25 @@ dialog p {
                    M13 37Q20 14 31 14H57
                    M24 37Q28 24 34 24H57"/>
 
-          <circle cx="50" cy="35" r="4"
-                  fill="#e83a40" stroke="none"/>
+          <circle
+            cx="50"
+            cy="35"
+            r="4"
+            fill="#e83a40"
+            stroke="none"/>
 
         </svg>
 
         <span>
+
           ACFPTO <span class="brand-year">2027</span>
+
         </span>
 
       </a>
 
+
+      <!-- HOST INSTITUTION -->
 
       <div class="host">
 
@@ -1185,7 +1246,7 @@ dialog p {
       </div>
 
 
-      <!-- SIGN IN / REGISTER -->
+      <!-- PARTICIPANT ACCOUNT -->
 
       <div class="account-actions">
 
@@ -1200,6 +1261,7 @@ dialog p {
                aria-hidden="true">
 
             <circle cx="12" cy="7" r="4"/>
+
             <path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
 
           </svg>
@@ -1218,6 +1280,8 @@ dialog p {
 
       </div>
 
+
+      <!-- MOBILE MENU BUTTON -->
 
       <button class="menu-toggle"
               id="menuToggle"
@@ -1251,6 +1315,7 @@ dialog p {
          id="navigation"
          aria-label="Main navigation">
 
+
       <a class="active"
          href="index.html"
          aria-current="page">
@@ -1265,16 +1330,26 @@ dialog p {
       <details class="nav-dropdown">
 
         <summary>
-          About <span class="nav-chevron"></span>
+
+          About
+
+          <span class="nav-chevron"></span>
+
         </summary>
 
         <div class="dropdown-menu">
 
-          <a href="#about">About ACFPTO</a>
+          <a href="#about">
+
+            About ACFPTO
+
+          </a>
 
           <a href="committee.html"
              data-page="committee">
+
             Organizing Committee
+
           </a>
 
         </div>
@@ -1287,19 +1362,27 @@ dialog p {
       <details class="nav-dropdown">
 
         <summary>
-          Programme <span class="nav-chevron"></span>
+
+          Programme
+
+          <span class="nav-chevron"></span>
+
         </summary>
 
         <div class="dropdown-menu">
 
           <a href="programme.html"
              data-page="programme">
+
             Conference Schedule
+
           </a>
 
           <a href="speakers.html"
              data-page="speakers">
+
             Invited Speakers
+
           </a>
 
         </div>
@@ -1312,29 +1395,40 @@ dialog p {
       <details class="nav-dropdown">
 
         <summary>
+
           Call for Abstracts
+
           <span class="nav-chevron"></span>
+
         </summary>
 
         <div class="dropdown-menu">
 
           <a href="#dates">
+
             Important Dates
+
           </a>
 
           <a href="submission.html#topics"
              data-page="topics">
+
             Conference Topics
+
           </a>
 
           <a href="submission.html#guidelines"
              data-page="guidelines">
+
             Submission Guidelines
+
           </a>
 
           <a href="portal/abstracts.html"
              data-page="submit">
+
             Submit Abstract
+
           </a>
 
         </div>
@@ -1347,25 +1441,34 @@ dialog p {
       <details class="nav-dropdown">
 
         <summary>
+
           Registration
+
           <span class="nav-chevron"></span>
+
         </summary>
 
         <div class="dropdown-menu">
 
           <a href="registration.html#fees"
              data-page="fees">
+
             Registration Fees
+
           </a>
 
           <a href="registration.html"
              data-page="registration">
+
             Registration Guidelines
+
           </a>
 
           <a href="portal/register.html"
              data-page="createAccount">
+
             Register Now
+
           </a>
 
         </div>
@@ -1378,30 +1481,41 @@ dialog p {
       <details class="nav-dropdown">
 
         <summary>
+
           Venue &amp; Travel
+
           <span class="nav-chevron"></span>
+
         </summary>
 
         <div class="dropdown-menu">
 
           <a href="#venue">
+
             Conference Venue
+
           </a>
 
           <a href="venue.html#accommodation"
              data-page="accommodation">
+
             Accommodation
+
           </a>
 
           <a href="venue.html#transportation"
              data-page="transportation">
+
             Transportation
+
           </a>
 
         </div>
 
       </details>
 
+
+      <!-- CONTACT -->
 
       <a href="contact.html"
          data-page="contact">
@@ -1410,16 +1524,8 @@ dialog p {
 
       </a>
 
+
     </nav>
-
-  </div>
-
-
-  <div class="header-accent"
-       aria-hidden="true">
-
-    <div class="red"></div>
-    <div class="gold"></div>
 
   </div>
 
@@ -1454,6 +1560,8 @@ dialog p {
       </h1>
 
 
+      <!-- EVENT DATE AND VENUE -->
+
       <div class="event-info">
 
         <div>
@@ -1466,8 +1574,12 @@ dialog p {
                  stroke-width="1.7"
                  aria-hidden="true">
 
-              <rect x="3" y="5"
-                    width="18" height="16" rx="2"/>
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="16"
+                rx="2"/>
 
               <path d="M7 2v6M17 2v6M3 10h18"/>
 
@@ -1477,6 +1589,8 @@ dialog p {
 
           </div>
 
+
+          <!-- GOOGLE CALENDAR -->
 
           <a class="calendar-link"
              target="_blank"
@@ -1517,6 +1631,8 @@ dialog p {
       </div>
 
 
+      <!-- ACTION BUTTONS -->
+
       <div class="hero-actions">
 
         <a class="button-gold"
@@ -1540,59 +1656,76 @@ dialog p {
     </div>
 
 
-    <!-- MATHEMATICAL GRAPHIC -->
+    <!-- ===================================
+         ORIGINAL MATHEMATICAL GRAPHIC
+    ==================================== -->
 
     <div class="hero-visual">
 
       <svg class="math-art"
-           viewBox="0 0 180 180"
+           viewBox="0 0 800 620"
            xmlns="http://www.w3.org/2000/svg"
            aria-hidden="true">
 
-        <g fill="none"
-           stroke="#f4c542"
-           stroke-width=".8"
-           transform="rotate(-35 90 90)">
+        <!-- 38 CONTOUR ELLIPSES -->
 
-          <ellipse cx="90" cy="90"
-                   rx="15" ry="8.55"
-                   opacity=".864"/>
+        <g id="originalContours"></g>
 
-          <ellipse cx="90" cy="90"
-                   rx="28" ry="15.96"
-                   opacity=".745"/>
 
-          <ellipse cx="90" cy="90"
-                   rx="42" ry="23.94"
-                   opacity=".618"/>
+        <!-- ITERATION PATH -->
 
-          <ellipse cx="90" cy="90"
-                   rx="56" ry="31.92"
-                   opacity=".491"/>
+        <path
+          d="M118 181
+             L639 249
+             L265 433
+             L490 354
+             L384 287
+             L405 320"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          opacity="1"/>
 
-          <ellipse cx="90" cy="90"
-                   rx="70" ry="39.9"
-                   opacity=".364"/>
 
-          <ellipse cx="90" cy="90"
-                   rx="84" ry="47.88"
-                   opacity=".236"/>
+        <!-- ITERATION POINTS -->
+
+        <g fill="#ffffff">
+
+          <circle cx="118" cy="181" r="5"/>
+
+          <circle cx="639" cy="249" r="5"/>
+
+          <circle cx="265" cy="433" r="5"/>
+
+          <circle cx="490" cy="354" r="5"/>
+
+          <circle cx="384" cy="287" r="5"/>
 
         </g>
 
-        <path d="M22 48
-                 L144 61
-                 L50 128
-                 L111 105
-                 L81 80
-                 L90 90"
-              stroke="white"
-              stroke-width="1"
-              stroke-linejoin="round"
-              fill="none"/>
 
-        <circle cx="90" cy="90"
-                r="4" fill="#e83a40"/>
+        <!-- FIXED POINT PULSE -->
+
+        <circle
+          class="fixed-point-pulse"
+          cx="405"
+          cy="320"
+          r="17"
+          fill="none"
+          stroke="#ff5651"
+          stroke-width="2"/>
+
+
+        <!-- FIXED POINT -->
+
+        <circle
+          cx="405"
+          cy="320"
+          r="8"
+          fill="#ff5651"
+          stroke="#102340"
+          stroke-width="3"/>
 
       </svg>
 
@@ -1614,7 +1747,9 @@ dialog p {
     <div class="dates-heading">
 
       <h2 class="section-title">
+
         Important Dates
+
       </h2>
 
     </div>
@@ -1662,7 +1797,7 @@ dialog p {
 
 
 <!-- =======================================
-     ABOUT
+     ABOUT THE CONFERENCE
 ======================================== -->
 
 <section class="about-section" id="about">
@@ -1687,6 +1822,7 @@ dialog p {
 
     </div>
 
+
     <p class="about-description">
 
       An international forum bringing together
@@ -1701,7 +1837,7 @@ dialog p {
 
 
 <!-- =======================================
-     EXPLORE
+     EXPLORE THE CONFERENCE
 ======================================== -->
 
 <section class="explore-section" id="explore">
@@ -1876,8 +2012,8 @@ dialog p {
 /* =========================================
    01. PAGE CONFIGURATION
 
-   Set ready: true after each page
-   has been created and published.
+   Change ready: false to ready: true
+   when each page is completed.
 ========================================= */
 
 const pages = {
@@ -1954,7 +2090,68 @@ const pages = {
 
 
 /* =========================================
-   02. MOBILE MENU AND DROPDOWNS
+   02. ORIGINAL CONTOUR GRAPHIC
+
+   Restore the original 38 ellipses.
+========================================= */
+
+const svgNS =
+  "http://www.w3.org/2000/svg";
+
+const contours =
+  document.getElementById("originalContours");
+
+
+for (let i = 0; i < 38; i++) {
+
+  const ellipse =
+    document.createElementNS(svgNS, "ellipse");
+
+  const cx = 405 + i * 1.9;
+
+  const cy = 320 - i * 0.8;
+
+  const rx = 20 + i * 10;
+
+  const ry = rx * 0.56;
+
+  ellipse.setAttribute("cx", cx);
+
+  ellipse.setAttribute("cy", cy);
+
+  ellipse.setAttribute("rx", rx);
+
+  ellipse.setAttribute("ry", ry);
+
+  ellipse.setAttribute(
+    "transform",
+    "rotate(-24 405 320)"
+  );
+
+  ellipse.setAttribute("fill", "none");
+
+  ellipse.setAttribute(
+    "stroke",
+    i === 8 ? "#ff5651" : "#ffd34a"
+  );
+
+  ellipse.setAttribute(
+    "stroke-width",
+    i === 8 ? "3" : "1.15"
+  );
+
+  ellipse.setAttribute(
+    "opacity",
+    1 - i * 0.021
+  );
+
+  contours.appendChild(ellipse);
+
+}
+
+
+/* =========================================
+   03. MOBILE NAVIGATION
 ========================================= */
 
 const menuToggle =
@@ -2002,6 +2199,10 @@ menuToggle.addEventListener("click", () => {
 
 });
 
+
+/* =========================================
+   04. DROPDOWN CONTROL
+========================================= */
 
 dropdowns.forEach(dropdown => {
 
@@ -2063,7 +2264,7 @@ navigation.querySelectorAll("a")
 
 
 /* =========================================
-   03. QUICK ACCESS ITEMS
+   05. QUICK ACCESS ITEMS
 ========================================= */
 
 const quickAccess = [
@@ -2072,56 +2273,75 @@ const quickAccess = [
     title: "Programme",
     href: "programme.html",
     page: "programme",
+
     icon: `
       <rect x="3" y="5"
             width="18" height="16" rx="2"/>
-      <path d="M7 2v6M17 2v6M3 10h18
-               M7 14h3M14 14h3"/>
+
+      <path d="M7 2v6
+               M17 2v6
+               M3 10h18
+               M7 14h3
+               M14 14h3"/>
     `
   },
+
 
   {
     title: "Invited Speakers",
     href: "speakers.html",
     page: "speakers",
+
     icon: `
       <rect x="9" y="2"
             width="6" height="13" rx="3"/>
+
       <path d="M5 10v2
                a7 7 0 0 0 14 0v-2
-               M12 19v3M8 22h8"/>
+               M12 19v3
+               M8 22h8"/>
     `
   },
+
 
   {
     title: "Registration",
     href: "registration.html",
     page: "registration",
+
     icon: `
       <circle cx="9" cy="7" r="4"/>
+
       <path d="M2 21v-3
                a7 7 0 0 1 14 0v3
-               M19 8v8M15 12h8"/>
+               M19 8v8
+               M15 12h8"/>
     `
   },
+
 
   {
     title: "Abstract Submission",
     href: "submission.html",
     page: "guidelines",
+
     icon: `
       <path d="M5 2h9l5 5v15H5z
                M14 2v6h5
-               M8 13h8M8 17h8"/>
+               M8 13h8
+               M8 17h8"/>
     `
   },
+
 
   {
     title: "Organizing Committee",
     href: "committee.html",
     page: "committee",
+
     icon: `
       <circle cx="9" cy="7" r="3"/>
+
       <path d="M2 21v-3
                a7 7 0 0 1 14 0v3
                M17 4a3 3 0 0 1 0 6
@@ -2129,14 +2349,17 @@ const quickAccess = [
     `
   },
 
+
   {
     title: "Venue & Accommodation",
     href: "#venue",
     page: null,
+
     icon: `
       <path d="M12 22Q4 13 4 9
                a8 8 0 1 1 16 0
                Q20 13 12 22Z"/>
+
       <circle cx="12" cy="9" r="3"/>
     `
   }
@@ -2145,12 +2368,11 @@ const quickAccess = [
 
 
 /* =========================================
-   04. RENDER QUICK ACCESS
+   06. RENDER QUICK ACCESS
 ========================================= */
 
 const exploreGrid =
   document.getElementById("exploreGrid");
-
 
 quickAccess.forEach(item => {
 
@@ -2205,7 +2427,7 @@ quickAccess.forEach(item => {
 
 
 /* =========================================
-   05. HANDLE UNAVAILABLE PAGES
+   07. HANDLE UNAVAILABLE PAGES
 ========================================= */
 
 const noticeDialog =
@@ -2251,6 +2473,10 @@ document.querySelectorAll("[data-page]")
 
   });
 
+
+/* =========================================
+   08. CLOSE DIALOG OUTSIDE
+========================================= */
 
 noticeDialog.addEventListener("click", event => {
 
