@@ -10,6 +10,8 @@
 <meta name="description"
       content="The 13th Asian Conference on Fixed Point Theory and Optimization, 25–27 March 2027, Ayutthaya, Thailand.">
 
+<meta name="theme-color" content="#12161c">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -23,8 +25,9 @@
 ========================================= */
 
 :root {
-  --navy: #102340;
+  --black: #12161c;
   --navy-dark: #09182e;
+  --navy: #102340;
   --gold: #f4c542;
   --gold-light: #ffe09a;
   --red: #e83a40;
@@ -87,20 +90,30 @@ summary:focus-visible {
   line-height: 1.2;
 }
 
+.arrow-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 
 /* =========================================
-   02. HEADER
+   02. HEADER — BLACK
 ========================================= */
 
 .site-header {
   position: relative;
-  z-index: 50;
-  background: var(--navy-dark);
-  color: white;
+  z-index: 100;
 }
 
 .header-top {
-  background: var(--navy-dark);
+  background: var(--black);
+  color: white;
 }
 
 .header-inner {
@@ -188,29 +201,46 @@ summary:focus-visible {
   background: var(--gold-light);
 }
 
+
+/* MOBILE MENU TOGGLE */
+
 .menu-toggle {
   display: none;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
   background: none;
-  color: white;
   border: none;
+  color: white;
   padding: 5px;
 }
 
 .menu-toggle svg {
-  display: block;
   width: 24px;
   height: 24px;
 }
 
+.menu-close-icon {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-open-icon {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-close-icon {
+  display: block;
+}
+
 
 /* =========================================
-   03. NAVIGATION
+   03. NAVIGATION — DARK NAVY
 ========================================= */
 
 .navigation-bar {
   background: var(--navy-dark);
-  border-top: 1px solid #ffffff12;
-  border-bottom: 1px solid #ffffff12;
+  border-bottom: 1px solid #ffffff10;
 }
 
 .navigation {
@@ -297,7 +327,7 @@ summary:focus-visible {
   border: 1px solid var(--line);
   border-top: 2px solid var(--gold);
   box-shadow: 0 12px 24px #09182e20;
-  z-index: 100;
+  z-index: 110;
 }
 
 .dropdown-menu a {
@@ -318,8 +348,23 @@ summary:focus-visible {
 }
 
 
+/* MOBILE MENU BACKDROP */
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, .38);
+  display: none;
+}
+
+.menu-backdrop.visible {
+  display: block;
+}
+
+
 /* =========================================
-   04. HERO SECTION
+   04. HERO
 ========================================= */
 
 .hero {
@@ -390,11 +435,18 @@ summary:focus-visible {
 }
 
 .calendar-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin: 5px 0 0 34px;
   color: var(--gold-light);
   font-size: 13px;
   font-weight: 600;
+}
+
+.calendar-link .arrow-icon {
+  width: 12px;
+  height: 12px;
 }
 
 .calendar-link:hover {
@@ -659,9 +711,14 @@ summary:focus-visible {
 }
 
 .explore-arrow {
-  flex-shrink: 0;
-  font-size: 19px;
   color: #a17b28;
+  flex-shrink: 0;
+  display: flex;
+}
+
+.explore-arrow svg {
+  width: 18px;
+  height: 18px;
 }
 
 .explore-item:hover .explore-icon,
@@ -689,6 +746,7 @@ summary:focus-visible {
   min-height: 310px;
   overflow: hidden;
   background-color: #263b53;
+
   background-image:
     linear-gradient(
       0deg,
@@ -696,6 +754,7 @@ summary:focus-visible {
       rgba(9, 24, 46, .05) 80%
     ),
     url("assets/images/ayutthaya.jpg");
+
   background-size: cover;
   background-position: center;
 }
@@ -725,8 +784,8 @@ summary:focus-visible {
 .venue-copy {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
+  justify-content: center;
   padding: 40px 48px;
 }
 
@@ -769,14 +828,14 @@ summary:focus-visible {
 
 
 /* =========================================
-   10. FOOTER
+   10. FOOTER — BLACK
 ========================================= */
 
 .site-footer {
   padding: 34px 0;
-  background: var(--navy-dark);
+  background: var(--black);
   color: white;
-  border-top: 3px solid var(--gold);
+  border-top: 2px solid var(--gold);
 }
 
 .footer-inner {
@@ -908,7 +967,7 @@ dialog p {
 
 
 /* =========================================
-   13. MOBILE NAVIGATION
+   13. MOBILE NAVIGATION — OVERLAY
 ========================================= */
 
 @media (max-width: 900px) {
@@ -920,8 +979,8 @@ dialog p {
   .header-inner {
     min-height: 0;
     flex-wrap: wrap;
-    padding: 13px 0;
-    gap: 10px;
+    padding: 12px 0;
+    gap: 8px;
   }
 
   .brand {
@@ -930,7 +989,7 @@ dialog p {
   }
 
   .brand svg {
-    width: 30px;
+    width: 29px;
   }
 
   .host {
@@ -938,7 +997,7 @@ dialog p {
     width: 100%;
     border-left: none;
     border-top: 1px solid #ffffff20;
-    padding: 10px 0 0;
+    padding: 9px 0 0;
     font-size: 11px;
   }
 
@@ -957,13 +1016,30 @@ dialog p {
   }
 
   .menu-toggle {
-    display: block;
+    display: inline-flex;
+  }
+
+
+  /* Overlay does not push the hero down */
+
+  .navigation-bar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--navy-dark);
+    border: none;
+    box-shadow: 0 15px 30px #0003;
   }
 
   .navigation {
     display: none;
     min-height: 0;
-    padding: 12px 0;
+    max-height: 68vh;
+    max-height: 68dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 0 20px;
   }
 
   .navigation.open {
@@ -974,10 +1050,10 @@ dialog p {
 
   .navigation > a,
   .nav-dropdown > summary {
-    min-height: 43px;
-    padding: 10px 0;
-    font-size: 13px;
-    border-bottom: 1px solid #ffffff20;
+    min-height: 46px;
+    padding: 11px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #ffffff15;
   }
 
   .navigation > a.active::after {
@@ -1000,7 +1076,8 @@ dialog p {
   }
 
   .dropdown-menu a {
-    padding: 10px 14px;
+    padding: 11px 14px;
+    font-size: 13px;
     color: #d1d9e4;
   }
 
@@ -1021,23 +1098,24 @@ dialog p {
   .hero-inner {
     grid-template-columns: 1fr;
     min-height: 0;
-    gap: 22px;
-    padding: 36px 0 26px;
+    gap: 12px;
+    padding: 32px 0 20px;
   }
 
   .hero-kicker {
     font-size: 11px;
     letter-spacing: .1em;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .hero h1 {
-    font-size: clamp(35px, 9.5vw, 58px);
+    font-size: clamp(31px, 9.2vw, 55px);
+    letter-spacing: -.05em;
   }
 
   .event-info {
-    margin-top: 22px;
-    gap: 13px;
+    margin-top: 20px;
+    gap: 12px;
   }
 
   .event-row {
@@ -1053,14 +1131,25 @@ dialog p {
     gap: 18px;
   }
 
-  .button-gold,
+  .button-gold {
+    min-height: 44px;
+    padding: 10px 17px;
+    font-size: 13px;
+    gap: 16px;
+  }
+
   .hero-text-link {
     font-size: 13px;
   }
 
+
+  /* Keep the original artwork,
+     only reduce its mobile size */
+
   .hero-visual {
-    max-width: 320px;
+    max-width: 260px;
   }
+
 
   .dates-section {
     padding: 30px 0 32px;
@@ -1120,8 +1209,9 @@ dialog p {
     font-size: 13px;
   }
 
-  .explore-arrow {
-    font-size: 16px;
+  .explore-arrow svg {
+    width: 15px;
+    height: 15px;
   }
 
   .venue-layout {
@@ -1153,18 +1243,38 @@ dialog p {
 
 }
 
+
+/* SMALL MOBILE */
+
 @media (max-width: 390px) {
+
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+
+  .brand svg {
+    width: 24px;
+  }
+
+  .account-button {
+    font-size: 10px;
+    padding: 6px 7px;
+  }
+
+  .menu-toggle {
+    width: 30px;
+  }
+
+}
+
+@media (max-width: 350px) {
 
   .brand {
     flex-basis: 100%;
   }
 
-  .account-actions {
-    order: 2;
-  }
-
   .menu-toggle {
-    order: 3;
     margin-left: auto;
   }
 
@@ -1197,11 +1307,13 @@ dialog p {
      HEADER
 ======================================== -->
 
-<header class="site-header">
+<header class="site-header"
+        id="siteHeader">
 
   <div class="header-top">
 
     <div class="container header-inner">
+
 
       <!-- CONFERENCE BRAND -->
 
@@ -1286,17 +1398,29 @@ dialog p {
       <button class="menu-toggle"
               id="menuToggle"
               type="button"
-              aria-label="Toggle navigation"
+              aria-label="Open navigation"
               aria-expanded="false"
               aria-controls="navigation">
 
-        <svg viewBox="0 0 24 24"
+        <svg class="menu-open-icon"
+             viewBox="0 0 24 24"
              fill="none"
              stroke="currentColor"
              stroke-width="1.8"
              aria-hidden="true">
 
           <path d="M3 6h18M3 12h18M3 18h18"/>
+
+        </svg>
+
+        <svg class="menu-close-icon"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             aria-hidden="true">
+
+          <path d="M5 5L19 19M19 5L5 19"/>
 
         </svg>
 
@@ -1307,7 +1431,9 @@ dialog p {
   </div>
 
 
-  <!-- MAIN NAVIGATION -->
+  <!-- =====================================
+       MAIN NAVIGATION
+  ====================================== -->
 
   <div class="navigation-bar">
 
@@ -1532,6 +1658,13 @@ dialog p {
 </header>
 
 
+<!-- MOBILE OVERLAY BACKDROP -->
+
+<div class="menu-backdrop"
+     id="menuBackdrop"
+     aria-hidden="true"></div>
+
+
 <main>
 
 
@@ -1560,7 +1693,7 @@ dialog p {
       </h1>
 
 
-      <!-- EVENT DATE AND VENUE -->
+      <!-- EVENT INFORMATION -->
 
       <div class="event-info">
 
@@ -1574,12 +1707,8 @@ dialog p {
                  stroke-width="1.7"
                  aria-hidden="true">
 
-              <rect
-                x="3"
-                y="5"
-                width="18"
-                height="16"
-                rx="2"/>
+              <rect x="3" y="5"
+                    width="18" height="16" rx="2"/>
 
               <path d="M7 2v6M17 2v6M3 10h18"/>
 
@@ -1597,7 +1726,15 @@ dialog p {
              rel="noopener noreferrer"
              href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=ACFPTO%202027%20-%20The%2013th%20Asian%20Conference%20on%20Fixed%20Point%20Theory%20and%20Optimization&amp;dates=20270325%2F20270328&amp;location=The%20Cavalli%20Casa%20Resort%2C%20Ayutthaya%2C%20Thailand">
 
-            Add to Google Calendar ↗
+            Add to Google Calendar
+
+            <svg class="arrow-icon"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+              <path d="M6 18L18 6M7 6h11v11"/>
+
+            </svg>
 
           </a>
 
@@ -1631,7 +1768,7 @@ dialog p {
       </div>
 
 
-      <!-- ACTION BUTTONS -->
+      <!-- HERO ACTIONS -->
 
       <div class="hero-actions">
 
@@ -1639,7 +1776,15 @@ dialog p {
            href="portal/abstracts.html"
            data-page="submit">
 
-          Submit Abstract <span>↗</span>
+          Submit Abstract
+
+          <svg class="arrow-icon"
+               viewBox="0 0 24 24"
+               aria-hidden="true">
+
+            <path d="M6 18L18 6M7 6h11v11"/>
+
+          </svg>
 
         </a>
 
@@ -1667,12 +1812,13 @@ dialog p {
            xmlns="http://www.w3.org/2000/svg"
            aria-hidden="true">
 
+
         <!-- 38 CONTOUR ELLIPSES -->
 
         <g id="originalContours"></g>
 
 
-        <!-- ITERATION PATH -->
+        <!-- ORIGINAL ITERATION PATH -->
 
         <path
           d="M118 181
@@ -1797,7 +1943,7 @@ dialog p {
 
 
 <!-- =======================================
-     ABOUT THE CONFERENCE
+     ABOUT
 ======================================== -->
 
 <section class="about-section" id="about">
@@ -1904,7 +2050,15 @@ dialog p {
          rel="noopener noreferrer"
          href="https://www.google.com/maps/search/?api=1&amp;query=The+Cavalli+Casa+Resort+Ayutthaya+Thailand">
 
-        View on Google Maps <span>↗</span>
+        View on Google Maps
+
+        <svg class="arrow-icon"
+             viewBox="0 0 24 24"
+             aria-hidden="true">
+
+          <path d="M6 18L18 6M7 6h11v11"/>
+
+        </svg>
 
       </a>
 
@@ -1969,7 +2123,7 @@ dialog p {
 
         <a href="#top">
 
-          Back to top ↑
+          Back to top
 
         </a>
 
@@ -2012,8 +2166,8 @@ dialog p {
 /* =========================================
    01. PAGE CONFIGURATION
 
-   Change ready: false to ready: true
-   when each page is completed.
+   Set ready: true when the corresponding
+   page is completed and published.
 ========================================= */
 
 const pages = {
@@ -2090,9 +2244,7 @@ const pages = {
 
 
 /* =========================================
-   02. ORIGINAL CONTOUR GRAPHIC
-
-   Restore the original 38 ellipses.
+   02. ORIGINAL MATHEMATICAL CONTOURS
 ========================================= */
 
 const svgNS =
@@ -2142,7 +2294,7 @@ for (let i = 0; i < 38; i++) {
 
   ellipse.setAttribute(
     "opacity",
-    1 - i * 0.021
+    1 - i * .021
   );
 
   contours.appendChild(ellipse);
@@ -2151,7 +2303,7 @@ for (let i = 0; i < 38; i++) {
 
 
 /* =========================================
-   03. MOBILE NAVIGATION
+   03. MOBILE MENU OVERLAY
 ========================================= */
 
 const menuToggle =
@@ -2159,6 +2311,9 @@ const menuToggle =
 
 const navigation =
   document.getElementById("navigation");
+
+const menuBackdrop =
+  document.getElementById("menuBackdrop");
 
 const dropdowns =
   document.querySelectorAll(".nav-dropdown");
@@ -2175,27 +2330,76 @@ function closeDropdowns() {
 }
 
 
-function closeMobileMenu() {
+function openMobileMenu() {
+
+  navigation.classList.add("open");
+
+  menuBackdrop.classList.add("visible");
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    "true"
+  );
+
+  menuToggle.setAttribute(
+    "aria-label",
+    "Close navigation"
+  );
+
+}
+
+
+function closeMobileMenu(returnFocus = false) {
+
+  const wasOpen =
+    navigation.classList.contains("open");
 
   navigation.classList.remove("open");
+
+  menuBackdrop.classList.remove("visible");
 
   menuToggle.setAttribute(
     "aria-expanded",
     "false"
   );
 
+  menuToggle.setAttribute(
+    "aria-label",
+    "Open navigation"
+  );
+
+  closeDropdowns();
+
+  if (returnFocus && wasOpen) {
+
+    menuToggle.focus();
+
+  }
+
 }
 
 
 menuToggle.addEventListener("click", () => {
 
-  const open =
-    navigation.classList.toggle("open");
+  const isOpen =
+    navigation.classList.contains("open");
 
-  menuToggle.setAttribute(
-    "aria-expanded",
-    String(open)
-  );
+  if (isOpen) {
+
+    closeMobileMenu();
+
+  } else {
+
+    openMobileMenu();
+
+  }
+
+});
+
+
+menuBackdrop.addEventListener("click", () => {
+
+  closeMobileMenu(true);
 
 });
 
@@ -2240,9 +2444,7 @@ document.addEventListener("keydown", event => {
 
   if (event.key === "Escape") {
 
-    closeDropdowns();
-
-    closeMobileMenu();
+    closeMobileMenu(true);
 
   }
 
@@ -2254,13 +2456,25 @@ navigation.querySelectorAll("a")
 
     link.addEventListener("click", () => {
 
-      closeDropdowns();
-
       closeMobileMenu();
 
     });
 
   });
+
+
+const desktopMedia =
+  window.matchMedia("(min-width: 901px)");
+
+desktopMedia.addEventListener("change", event => {
+
+  if (event.matches) {
+
+    closeMobileMenu();
+
+  }
+
+});
 
 
 /* =========================================
@@ -2374,6 +2588,7 @@ const quickAccess = [
 const exploreGrid =
   document.getElementById("exploreGrid");
 
+
 quickAccess.forEach(item => {
 
   const link =
@@ -2410,10 +2625,15 @@ quickAccess.forEach(item => {
 
       </span>
 
-      <span class="explore-arrow"
-            aria-hidden="true">
+      <span class="explore-arrow">
 
-        ↗
+        <svg class="arrow-icon"
+             viewBox="0 0 24 24"
+             aria-hidden="true">
+
+          <path d="M6 18L18 6M7 6h11v11"/>
+
+        </svg>
 
       </span>
 
@@ -2451,8 +2671,6 @@ document.querySelectorAll("[data-page]")
       if (!page || page.ready) return;
 
       event.preventDefault();
-
-      closeDropdowns();
 
       closeMobileMenu();
 
