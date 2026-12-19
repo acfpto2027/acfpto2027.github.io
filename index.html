@@ -1,642 +1,943 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Official website of the 13th Asian Conference on Fixed Point Theory and Optimization (ACFPTO 2027), 25–27 March 2027, Ayutthaya, Thailand.">
-<title>ACFPTO 2027 • Ayutthaya</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACFPTO 2027 | Thammasat University</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
 
-:root{
-  --navy:#0b1f3a;
-  --navy-2:#112a4d;
-  --gold:#f4c542;
-  --gold-soft:#ffe9a6;
-  --red:#e83a40;
-  --paper:#f8f8f4;
-  --white:#ffffff;
-  --ink:#10233f;
-  --muted:#647083;
-  --line:#d9dee5;
-}
-
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.55;
-}
-
-a{
-  color:inherit;
-  text-decoration:none;
-}
-
-button,a{
-  -webkit-tap-highlight-color:transparent;
-}
-
-.wrap{
-  width:min(1180px,calc(100% - 48px));
-  margin:auto;
-}
-
-/* HEADER */
-
-.site-header{
-  position:relative;
-  background:var(--navy);
-  color:#fff;
-  border-top:4px solid var(--gold);
-}
-
-.site-header:before{
-  content:"";
-  position:absolute;
-  top:-4px;
-  left:0;
-  width:28%;
-  height:4px;
-  background:var(--red);
-}
-
-.header-inner{
-  min-height:78px;
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:800;
-  font-size:24px;
-  letter-spacing:-.04em;
-  white-space:nowrap;
-}
-
-.brand svg{
-  width:38px;
-  height:auto;
-}
-
-.brand-year{
-  color:var(--gold);
-}
-
-.host{
-  margin-right:auto;
-  padding-left:18px;
-  border-left:1px solid rgba(255,255,255,.25);
-  font-size:13px;
-  line-height:1.35;
-}
-
-.host span{
-  color:var(--gold-soft);
-}
-
-.menu-button{
-  display:none;
-  border:0;
-  background:none;
-  color:#fff;
-  font:700 14px Arial;
-  padding:10px 0;
-}
-
-.nav{
-  display:flex;
-  align-items:center;
-  gap:26px;
-}
-
-.nav a{
-  color:#fff;
-  font-size:14px;
-  font-weight:700;
-}
-
-.nav a:hover{
-  color:var(--gold-soft);
-}
-
-/* HERO */
-
-.hero{
-  position:relative;
-  overflow:hidden;
-  background:var(--navy-2);
-  color:#fff;
-}
-
-.hero-inner{
-  min-height:560px;
-  display:grid;
-  grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);
-  align-items:center;
-  gap:36px;
-  position:relative;
-  z-index:2;
-}
-
-.eyebrow{
-  margin:0 0 18px;
-  color:var(--gold-soft);
-  font-size:14px;
-  font-weight:800;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-}
-
-.hero h1{
-  margin:0;
-  max-width:760px;
-  font-size:clamp(54px,6vw,92px);
-  line-height:.98;
-  letter-spacing:-.065em;
-  font-weight:700;
-}
-
-.hero h1 span{
-  display:block;
-  color:var(--gold);
-}
-
-.event-meta{
-  margin-top:34px;
-  display:grid;
-  gap:12px;
-}
+/* ========================================
+   01. DESIGN SYSTEM
+======================================== */
 
-.meta-row{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-size:18px;
+:root {
+  --navy: #102340;
+  --navy-dark: #09182e;
+  --gold: #f5c84c;
+  --red: #e83a40;
+  --paper: #f5f4ef;
+  --white: #ffffff;
+  --muted: #657185;
+  --line: #dce0e5;
 }
 
-.meta-row svg{
-  width:24px;
-  flex:0 0 auto;
+* {
+  box-sizing: border-box;
 }
 
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:30px;
+html {
+  scroll-behavior: smooth;
 }
 
-.primary-btn,
-.secondary-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:48px;
-  padding:0 20px;
-  border-radius:4px;
-  font-size:15px;
-  font-weight:800;
+body {
+  margin: 0;
+  font-family: "DM Sans", Arial, sans-serif;
+  color: var(--navy);
+  background: white;
+  line-height: 1.6;
 }
 
-.primary-btn{
-  background:var(--gold);
-  color:var(--navy);
+h1, h2, h3, p {
+  margin: 0;
 }
 
-.primary-btn:hover{
-  background:#ffe17d;
+h1, h2, h3 {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
-.secondary-btn{
-  border:1px solid rgba(255,255,255,.5);
-  color:#fff;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.secondary-btn:hover{
-  border-color:var(--gold);
-  color:var(--gold-soft);
+button {
+  font: inherit;
+  cursor: pointer;
 }
 
-.math-art{
-  width:100%;
-  height:auto;
-  opacity:.92;
+.container {
+  width: min(1280px, calc(100% - 80px));
+  margin: auto;
 }
 
-.hero-note{
-  margin-top:16px;
-  color:#c9d4e3;
-  font-size:13px;
+.section-label {
+  color: #94701f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
 }
 
-/* FACT BAR */
-
-.factbar{
-  background:#fff;
-  border-bottom:1px solid var(--line);
-}
-
-.factgrid{
-  display:grid;
-  grid-template-columns:1.1fr 1fr 1fr;
-}
-
-.fact{
-  min-height:104px;
-  padding:22px 26px;
-  border-right:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
+.section-title {
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -.045em;
+  line-height: 1.2;
 }
 
-.fact:first-child{
-  padding-left:0;
-}
 
-.fact:last-child{
-  border-right:0;
-}
+/* ========================================
+   02. HEADER
+======================================== */
 
-.fact small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.12em;
-  text-transform:uppercase;
+header {
+  position: relative;
+  background: var(--navy-dark);
+  color: white;
+  border-top: 4px solid var(--gold);
 }
 
-.fact strong{
-  margin-top:4px;
-  font-size:18px;
-  line-height:1.3;
+header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 25%;
+  height: 4px;
+  background: var(--red);
 }
-
-/* SECTIONS */
 
-.section{
-  padding:66px 0;
-  border-bottom:1px solid var(--line);
+.header-inner {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:30px;
-  margin-bottom:26px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.05em;
+  white-space: nowrap;
 }
 
-.section-kicker{
-  margin:0 0 6px;
-  color:var(--red);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.13em;
-  text-transform:uppercase;
+.brand svg {
+  width: 38px;
 }
 
-.section h2{
-  margin:0;
-  font-size:clamp(34px,4vw,54px);
-  line-height:1.05;
-  letter-spacing:-.045em;
+.brand-year {
+  color: var(--gold);
 }
 
-.section-intro{
-  max-width:520px;
-  margin:0;
-  color:var(--muted);
-  font-size:15px;
+.host {
+  margin-right: auto;
+  padding-left: 18px;
+  border-left: 1px solid #ffffff35;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-/* IMPORTANT DATES */
-
-.dates-list{
-  border-top:2px solid var(--ink);
+.host span {
+  color: var(--gold);
 }
 
-.date-row{
-  display:grid;
-  grid-template-columns:1.4fr .9fr;
-  gap:20px;
-  align-items:center;
-  min-height:72px;
-  border-bottom:1px solid var(--line);
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
 }
 
-.date-row strong{
-  font-size:17px;
+nav a {
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.date-row span{
-  justify-self:end;
-  color:var(--muted);
-  font-weight:700;
+nav a:hover {
+  color: var(--gold);
 }
 
-.date-row .tba{
-  color:#8d96a5;
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
 }
-
-/* QUICK LINKS */
 
-.link-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  border-top:1px solid var(--line);
-  border-left:1px solid var(--line);
-}
 
-.link-card{
-  min-height:162px;
-  padding:24px;
-  background:#fff;
-  border-right:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-}
+/* ========================================
+   03. HERO
+======================================== */
 
-.link-card:hover{
-  background:#fffdf3;
+.hero {
+  background: var(--navy);
+  color: white;
+  overflow: hidden;
 }
 
-.link-card strong{
-  font-size:20px;
-  letter-spacing:-.02em;
+.hero-inner {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 65px 0;
 }
 
-.link-card p{
-  margin:8px 0 0;
-  color:var(--muted);
-  font-size:14px;
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: 75%;
 }
 
-.link-card .go{
-  margin-top:24px;
-  color:var(--red);
-  font-size:15px;
-  font-weight:700;
+.hero-kicker {
+  color: #ffe09a;
+  font-size: clamp(12px, 1.3vw, 17px);
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
 }
 
-.link-card.disabled{
-  cursor:default;
+.hero h1 {
+  font-size: clamp(42px, 5.5vw, 80px);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: 1.08;
 }
 
-.link-card.disabled:hover{
-  background:#fff;
+.hero h1 span {
+  display: block;
+  color: var(--gold);
 }
 
-.link-card.disabled .go{
-  color:#a8b0bb;
+.event-info {
+  margin-top: 30px;
+  display: grid;
+  gap: 16px;
 }
 
-/* VENUE */
-
-.venue-grid{
-  display:grid;
-  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  gap:60px;
-  align-items:center;
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
 }
 
-.venue-card{
-  background:#fff;
-  border:1px solid var(--line);
-  padding:30px;
+.event-row svg {
+  width: 23px;
+  flex-shrink: 0;
 }
 
-.venue-card h3{
-  margin:0 0 12px;
-  font-size:24px;
-  letter-spacing:-.03em;
+.calendar-link {
+  display: inline-block;
+  margin: 6px 0 0 35px;
+  color: #ffe09a;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.venue-card p{
-  margin:0 0 22px;
-  color:var(--muted);
-  font-size:16px;
+.calendar-link:hover {
+  text-decoration: underline;
 }
 
-.venue-copy{
-  max-width:560px;
-  font-size:18px;
-  color:#31445d;
+.hero-actions {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
 }
-
-/* FOOTER */
 
-footer{
-  background:var(--navy);
-  color:#fff;
-  border-top:3px solid var(--gold);
+.button-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--gold);
+  color: var(--navy);
+  min-height: 48px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  transition: background .2s;
 }
 
-.footer-inner{
-  min-height:126px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px;
+.button-gold:hover {
+  background: #ffe49a;
 }
 
-.footer-inner div{
-  font-size:14px;
+.hero-text-link {
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--gold);
+  padding: 6px 0;
 }
 
-.footer-inner span{
-  color:var(--gold-soft);
+.math-art {
+  position: absolute;
+  right: -8%;
+  top: 50%;
+  width: 55%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: .85;
 }
 
-footer a{
-  color:var(--gold);
-  font-size:14px;
-  font-weight:700;
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 3s ease-out infinite;
 }
-
-/* RESPONSIVE */
-
-@media(max-width:980px){
 
-  .hero-inner{
-    grid-template-columns:1fr;
-    min-height:0;
-    padding:70px 0 28px;
+@keyframes pulse {
+  from {
+    transform: scale(.6);
+    opacity: 1;
   }
 
-  .art-wrap{
-    max-width:680px;
-    margin:auto;
-  }
-
-  .factgrid{
-    grid-template-columns:1fr;
-  }
-
-  .fact{
-    padding:18px 0;
-    border-right:0;
-    border-bottom:1px solid var(--line);
-  }
-
-  .fact:last-child{
-    border-bottom:0;
-  }
-
-  .link-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .venue-grid{
-    grid-template-columns:1fr;
-    gap:30px;
+  to {
+    transform: scale(2.5);
+    opacity: 0;
   }
 }
 
-@media(max-width:760px){
 
-  .wrap{
-    width:min(100% - 30px,1180px);
-  }
+/* ========================================
+   04. IMPORTANT DATES
+======================================== */
 
-  .header-inner{
-    flex-wrap:wrap;
-    padding:12px 0;
-    gap:8px 14px;
-  }
-
-  .brand{
-    font-size:21px;
-  }
-
-  .host{
-    order:3;
-    flex-basis:100%;
-    border-left:0;
-    border-top:1px solid rgba(255,255,255,.22);
-    padding:8px 0 0;
-  }
-
-  .menu-button{
-    display:block;
-    margin-left:auto;
-  }
-
-  .nav{
-    display:none;
-    order:4;
-    flex-basis:100%;
-    flex-wrap:wrap;
-    gap:16px;
-    padding:8px 0 4px;
-  }
-
-  .nav.open{
-    display:flex;
-  }
-
-  .hero-inner{
-    padding-top:52px;
-  }
-
-  .hero h1{
-    font-size:clamp(46px,13vw,68px);
-  }
-
-  .meta-row{
-    font-size:16px;
-    align-items:flex-start;
-  }
-
-  .hero-actions{
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  .primary-btn,
-  .secondary-btn{
-    width:100%;
-  }
-
-  .section{
-    padding:50px 0;
-  }
-
-  .section-head{
-    display:block;
-  }
-
-  .section-intro{
-    margin-top:12px;
-  }
-
-  .date-row{
-    grid-template-columns:1fr;
-    gap:4px;
-    padding:16px 0;
-  }
-
-  .date-row span{
-    justify-self:start;
-  }
-
-  .link-grid{
-    grid-template-columns:1fr;
-  }
-
-  .link-card{
-    min-height:132px;
-  }
-
-  .footer-inner{
-    min-height:0;
-    padding:28px 0;
-    flex-direction:column;
-    align-items:flex-start;
-  }
+.dates-section {
+  padding: 42px 0 48px;
+  background: white;
 }
 
-@media(prefers-reduced-motion:no-preference){
-
-  .pulse{
-    transform-box:fill-box;
-    transform-origin:center;
-    animation:pulse 3s ease-out infinite;
-  }
-
-  @keyframes pulse{
-    from{
-      transform:scale(.7);
-      opacity:.9;
-    }
-
-    to{
-      transform:scale(2.2);
-      opacity:0;
-    }
-  }
+.dates-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 45px;
+  align-items: center;
 }
+
+.dates-heading h2 {
+  font-size: 28px;
+  letter-spacing: -.045em;
+}
+
+.accent-line {
+  width: 64px;
+  height: 4px;
+  margin-top: 12px;
+  background: var(--gold);
+  border-left: 23px solid var(--red);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 16.66%;
+  right: 16.66%;
+  top: 8px;
+  height: 1px;
+  background: #cbd1da;
+}
+
+.timeline-item {
+  position: relative;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.timeline-dot {
+  position: relative;
+  z-index: 1;
+  width: 17px;
+  height: 17px;
+  border: 4px solid white;
+  background: var(--gold);
+  outline: 1px solid var(--navy);
+  border-radius: 50%;
+  margin: 0 auto 14px;
+}
+
+.timeline-item h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.timeline-item p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+
+/* ========================================
+   05. ABOUT THE CONFERENCE
+======================================== */
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  padding: 55px 0;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-statement {
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.18;
+  letter-spacing: -.05em;
+  font-weight: 800;
+}
+
+.about-statement span {
+  color: #9a7524;
+}
+
+.about-description {
+  font-size: 17px;
+  color: #435269;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   06. QUICK ACCESS
+======================================== */
+
+.explore-section {
+  padding: 60px 0;
+  background: white;
+}
+
+.explore-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.explore-item {
+  position: relative;
+  min-height: 138px;
+  padding: 22px 25px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .25s ease;
+}
+
+.explore-item:hover {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+  transform: translateY(-3px);
+}
+
+.explore-item.featured {
+  background: #faf5e6;
+  border-color: #e6d8b4;
+}
+
+.explore-item.featured:hover {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.explore-icon {
+  width: 28px;
+  height: 28px;
+  color: #a17c29;
+}
+
+.explore-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.explore-item:hover .explore-icon {
+  color: var(--gold);
+}
+
+.explore-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.explore-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.explore-arrow {
+  font-size: 22px;
+  color: #a17c29;
+}
+
+.explore-item:hover .explore-arrow {
+  color: var(--gold);
+}
+
+
+/* ========================================
+   07. VENUE & DESTINATION
+======================================== */
+
+.venue-section {
+  background: var(--paper);
+}
+
+.venue-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 320px;
+}
+
+.venue-visual {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  background-color: #263b53;
+  background-image:
+    linear-gradient(
+      0deg,
+      #09182eaa,
+      transparent 80%
+    ),
+    url("assets/images/ayutthaya.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.venue-visual::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid #f5c84c55;
+  border-radius: 50%;
+  right: -40px;
+  top: -80px;
+  box-shadow:
+    0 0 0 30px #f5c84c15,
+    0 0 0 60px #f5c84c10;
+}
+
+.venue-visual-text {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  left: 40px;
+  color: white;
+}
+
+.venue-visual-text small {
+  color: var(--gold);
+  letter-spacing: .18em;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.venue-visual-text h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -.055em;
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+.venue-copy {
+  padding: 45px 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.venue-copy h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -.045em;
+}
+
+.venue-copy p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.venue-link {
+  display: inline-flex;
+  gap: 18px;
+  margin-top: 24px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* ========================================
+   08. FOOTER
+======================================== */
+
+footer {
+  background: var(--navy-dark);
+  color: white;
+  padding: 34px 0;
+  border-top: 3px solid var(--gold);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-brand {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.footer-host {
+  font-size: 13px;
+  color: #c4cddd;
+  line-height: 1.6;
+}
+
+.footer-right {
+  text-align: right;
+  color: #c4cddd;
+  font-size: 12px;
+}
+
+.footer-right a {
+  display: inline-block;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+
+/* ========================================
+   09. COMING SOON DIALOG
+======================================== */
+
+dialog {
+  width: min(420px, calc(100% - 32px));
+  border: none;
+  border-top: 4px solid var(--gold);
+  padding: 30px;
+  color: var(--navy);
+  box-shadow: 0 20px 60px #0003;
+}
+
+dialog::backdrop {
+  background: #09182eaa;
+}
+
+dialog h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+dialog p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.dialog-close {
+  border: none;
+  background: var(--navy);
+  color: white;
+  padding: 10px 22px;
+  margin-top: 22px;
+}
+
+
+/* ========================================
+   10. TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .hero-copy {
+    width: 85%;
+  }
+
+  .math-art {
+    opacity: .35;
+  }
+
+  .dates-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-layout {
+    gap: 35px;
+  }
+
+}
+
+
+/* ========================================
+   11. MOBILE
+======================================== */
+
+@media (max-width: 760px) {
+
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .header-inner {
+    min-height: 0;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .brand svg {
+    width: 30px;
+  }
+
+  .host {
+    order: 3;
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #ffffff25;
+    padding: 9px 0 0;
+    font-size: 12px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  nav {
+    display: none;
+    order: 4;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 8px 0;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .hero-inner {
+    min-height: 0;
+    display: block;
+    padding: 42px 0 0;
+  }
+
+  .hero-copy {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 9.5vw, 64px);
+  }
+
+  .hero-kicker {
+    font-size: 12px;
+    letter-spacing: .1em;
+    margin-bottom: 18px;
+  }
+
+  .event-info {
+    margin-top: 24px;
+  }
+
+  .event-row {
+    font-size: 15px;
+    align-items: flex-start;
+  }
+
+  .hero-actions {
+    gap: 18px;
+  }
+
+  .math-art {
+    position: relative;
+    width: 100%;
+    right: auto;
+    top: auto;
+    transform: none;
+    opacity: .85;
+  }
+
+  .dates-section {
+    padding: 34px 0;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-left: 6px;
+  }
+
+  .timeline::before {
+    left: 14px;
+    right: auto;
+    top: 10px;
+    bottom: 25px;
+    width: 1px;
+    height: auto;
+  }
+
+  .timeline-item {
+    text-align: left;
+    padding-left: 38px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 5px;
+  }
+
+  .about-section {
+    padding: 35px 0;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-description {
+    font-size: 15px;
+  }
+
+  .explore-section {
+    padding: 38px 0;
+  }
+
+  .explore-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .explore-item {
+    min-height: 120px;
+    padding: 17px 13px;
+  }
+
+  .explore-name {
+    font-size: 14px;
+  }
+
+  .explore-arrow {
+    font-size: 17px;
+  }
+
+  .venue-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .venue-visual {
+    min-height: 230px;
+  }
+
+  .venue-visual-text {
+    bottom: 22px;
+    left: 22px;
+  }
+
+  .venue-copy {
+    padding: 30px 22px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-right {
+    text-align: left;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pulse {
+    animation: none;
+  }
+
+  .explore-item {
+    transition: none;
+  }
+
+}
+
 </style>
 </head>
 
-<body>
+<body id="top">
 
-<header class="site-header" id="top">
-  <div class="wrap header-inner">
 
-    <a href="#top" class="brand" aria-label="ACFPTO 2027 home">
+<!-- =====================================
+     HEADER
+====================================== -->
+
+<header>
+
+  <div class="container header-inner">
+
+    <a href="index.html" class="brand">
 
       <svg viewBox="0 0 60 40"
            fill="none"
@@ -648,9 +949,7 @@ footer a{
                  M13 37Q20 14 31 14H57
                  M24 37Q28 24 34 24H57"/>
 
-        <circle cx="50"
-                cy="35"
-                r="4"
+        <circle cx="50" cy="35" r="4"
                 fill="#e83a40"
                 stroke="none"/>
 
@@ -663,39 +962,46 @@ footer a{
     </a>
 
     <div class="host">
-      Department of Mathematics and Statistics
-      <br>
+      Department of Mathematics and Statistics<br>
       <span>Thammasat University</span>
     </div>
 
     <button
-      class="menu-button"
-      id="menuButton"
+      class="menu-toggle"
+      id="menuToggle"
       type="button"
       aria-expanded="false"
-      aria-controls="mainNav">
+      aria-controls="navigation">
 
       Menu ☰
 
     </button>
 
-    <nav class="nav" id="mainNav">
+    <nav id="navigation">
+
+      <a href="#about">About</a>
       <a href="#dates">Dates</a>
-      <a href="#explore">Explore</a>
+      <a href="#explore">Conference</a>
       <a href="#venue">Venue</a>
+
     </nav>
 
   </div>
+
 </header>
 
 
+<!-- =====================================
+     HERO
+====================================== -->
+
 <section class="hero">
 
-  <div class="wrap hero-inner">
+  <div class="container hero-inner">
 
-    <div>
+    <div class="hero-copy">
 
-      <p class="eyebrow">
+      <p class="hero-kicker">
         The 13th Asian Conference on
       </p>
 
@@ -704,44 +1010,54 @@ footer a{
         <span>and Optimization</span>
       </h1>
 
-      <div class="event-meta">
+      <div class="event-info">
 
-        <div class="meta-row">
+        <div>
 
-          <svg viewBox="0 0 24 24"
-               stroke="currentColor"
-               stroke-width="1.8"
-               fill="none"
-               aria-hidden="true">
+          <div class="event-row">
 
-            <rect x="3"
-                  y="5"
-                  width="18"
-                  height="16"
-                  rx="2"/>
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
 
-            <path d="M7 2v6m10-6v6M3 10h18"/>
+              <rect x="3" y="5"
+                    width="18" height="16" rx="2"/>
 
-          </svg>
+              <path d="M7 2v6M17 2v6M3 10h18"/>
 
-          <span>25–27 March 2027</span>
+            </svg>
+
+            <span>25–27 March 2027</span>
+
+          </div>
+
+          <a
+            class="calendar-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=ACFPTO%202027%20-%20The%2013th%20Asian%20Conference%20on%20Fixed%20Point%20Theory%20and%20Optimization&amp;dates=20270325%2F20270328&amp;location=The%20Cavalli%20Casa%20Resort%2C%20Ayutthaya%2C%20Thailand">
+
+            Add to Google Calendar ↗
+
+          </a>
 
         </div>
 
-
-        <div class="meta-row">
+        <div class="event-row">
 
           <svg viewBox="0 0 24 24"
-               stroke="currentColor"
-               stroke-width="1.8"
                fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
                aria-hidden="true">
 
-            <path d="M12 22Q4 13 4 9a8 8 0 1 1 16 0Q20 13 12 22Z"/>
+            <path d="M12 22Q4 13 4 9
+                     a8 8 0 1 1 16 0
+                     Q20 13 12 22Z"/>
 
-            <circle cx="12"
-                    cy="9"
-                    r="3"/>
+            <circle cx="12" cy="9" r="3"/>
 
           </svg>
 
@@ -753,272 +1069,133 @@ footer a{
 
       </div>
 
-
       <div class="hero-actions">
 
-        <a
-          class="primary-btn"
-          target="_blank"
-          rel="noopener"
-          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The%2013th%20Asian%20Conference%20on%20Fixed%20Point%20Theory%20and%20Optimization%20%28ACFPTO%202027%29&dates=20270325%2F20270328&details=ACFPTO%202027%20%E2%80%94%20The%2013th%20Asian%20Conference%20on%20Fixed%20Point%20Theory%20and%20Optimization.&location=The%20Cavalli%20Casa%20Resort%2C%20Ayutthaya%2C%20Thailand">
+        <button
+          class="button-gold"
+          type="button"
+          data-page="Abstract Submission">
 
-          Add to Google Calendar
+          Submit Abstract <span>↗</span>
 
-        </a>
+        </button>
 
-        <a class="secondary-btn" href="#explore">
-          Explore the Conference
-        </a>
+        <button
+          class="hero-text-link"
+          type="button"
+          data-page="Programme"
+          style="background:none;color:white;border:0;border-bottom:1px solid #f5c84c">
 
-      </div>
+          View Programme
 
-      <div class="hero-note">
-        Hosted by the Department of Mathematics and Statistics,
-        Thammasat University.
+        </button>
+
       </div>
 
     </div>
 
 
-    <div class="art-wrap" aria-hidden="true">
+    <!-- Mathematical graphic -->
 
-      <svg class="math-art" viewBox="0 0 720 560">
+    <svg
+      class="math-art"
+      viewBox="0 0 720 560"
+      aria-hidden="true">
 
-        <g fill="none" stroke="#f4c542">
+      <g
+        id="contours"
+        fill="none"
+        stroke="#f5c84c"
+        stroke-width="1.2">
+      </g>
 
-          <ellipse
-            cx="360"
-            cy="280"
-            rx="70"
-            ry="39"
-            transform="rotate(-24 360 280)"
-            opacity=".95"/>
+      <path
+        d="M95 160
+           L585 224
+           L245 388
+           L446 318
+           L350 258
+           L370 280"
+        fill="none"
+        stroke="white"
+        stroke-width="1.8"/>
 
-          <ellipse
-            cx="372"
-            cy="276"
-            rx="120"
-            ry="67"
-            transform="rotate(-24 372 276)"
-            opacity=".80"/>
+      <g fill="white">
 
-          <ellipse
-            cx="384"
-            cy="272"
-            rx="180"
-            ry="101"
-            transform="rotate(-24 384 272)"
-            opacity=".62"/>
+        <circle cx="95" cy="160" r="4"/>
+        <circle cx="585" cy="224" r="4"/>
+        <circle cx="245" cy="388" r="4"/>
+        <circle cx="446" cy="318" r="4"/>
+        <circle cx="350" cy="258" r="4"/>
 
-          <ellipse
-            cx="396"
-            cy="268"
-            rx="240"
-            ry="134"
-            transform="rotate(-24 396 268)"
-            opacity=".45"/>
+      </g>
 
-          <ellipse
-            cx="408"
-            cy="264"
-            rx="300"
-            ry="168"
-            transform="rotate(-24 408 264)"
-            opacity=".28"/>
+      <circle
+        class="pulse"
+        cx="370" cy="280" r="18"
+        fill="none"
+        stroke="#e83a40"
+        stroke-width="2"/>
 
-          <ellipse
-            cx="420"
-            cy="260"
-            rx="350"
-            ry="196"
-            transform="rotate(-24 420 260)"
-            opacity=".16"/>
+      <circle
+        cx="370" cy="280" r="7"
+        fill="#e83a40"/>
 
-        </g>
-
-
-        <path
-          d="M95 160
-             L585 224
-             L245 388
-             L446 318
-             L350 258
-             L370 280"
-          fill="none"
-          stroke="white"
-          stroke-width="2"
-          opacity=".9"/>
-
-        <circle cx="95" cy="160" r="5" fill="white"/>
-        <circle cx="585" cy="224" r="5" fill="white"/>
-        <circle cx="245" cy="388" r="5" fill="white"/>
-        <circle cx="446" cy="318" r="5" fill="white"/>
-        <circle cx="350" cy="258" r="5" fill="white"/>
-
-        <circle
-          class="pulse"
-          cx="370"
-          cy="280"
-          r="18"
-          fill="none"
-          stroke="#e83a40"
-          stroke-width="3"/>
-
-        <circle
-          cx="370"
-          cy="280"
-          r="8"
-          fill="#e83a40"/>
-
-      </svg>
-
-    </div>
+    </svg>
 
   </div>
 
 </section>
-
-
-<div class="factbar">
-
-  <div class="wrap factgrid">
-
-    <div class="fact">
-      <small>Conference</small>
-      <strong>25–27 March 2027</strong>
-    </div>
-
-    <div class="fact">
-      <small>Location</small>
-      <strong>Ayutthaya, Thailand</strong>
-    </div>
-
-    <div class="fact">
-      <small>Host</small>
-      <strong>Thammasat University</strong>
-    </div>
-
-  </div>
-
-</div>
 
 
 <main>
 
-<section class="section" id="dates">
 
-  <div class="wrap">
+<!-- =====================================
+     IMPORTANT DATES
+====================================== -->
 
-    <div class="section-head">
+<section class="dates-section" id="dates">
 
-      <div>
-        <p class="section-kicker">Plan ahead</p>
-        <h2>Important Dates</h2>
-      </div>
+  <div class="container dates-layout">
 
-      <p class="section-intro">
-        Key deadlines will be announced here as soon as they are confirmed.
-      </p>
+    <div class="dates-heading">
 
-    </div>
+      <h2>Important Dates</h2>
 
-
-    <div class="dates-list">
-
-      <div class="date-row">
-        <strong>Abstract Submission</strong>
-        <span class="tba">To be announced</span>
-      </div>
-
-      <div class="date-row">
-        <strong>Notification of Acceptance</strong>
-        <span class="tba">To be announced</span>
-      </div>
-
-      <div class="date-row">
-        <strong>Registration</strong>
-        <span class="tba">To be announced</span>
-      </div>
+      <div class="accent-line"></div>
 
     </div>
 
-  </div>
+    <div class="timeline">
 
-</section>
+      <div class="timeline-item">
 
+        <div class="timeline-dot"></div>
 
-<section class="section" id="explore">
+        <h3>Abstract Submission</h3>
 
-  <div class="wrap">
-
-    <div class="section-head">
-
-      <div>
-        <p class="section-kicker">Quick access</p>
-        <h2>Explore ACFPTO 2027</h2>
-      </div>
-
-      <p class="section-intro">
-        Detailed information will move to dedicated pages as it becomes available.
-      </p>
-
-    </div>
-
-
-    <div class="link-grid">
-
-      <div class="link-card disabled">
-
-        <div>
-          <strong>Programme</strong>
-          <p>
-            Scientific programme and session schedule.
-          </p>
-        </div>
-
-        <span class="go">Coming soon</span>
+        <p>To be announced</p>
 
       </div>
 
+      <div class="timeline-item">
 
-      <div class="link-card disabled">
+        <div class="timeline-dot"></div>
 
-        <div>
-          <strong>Speakers</strong>
-          <p>
-            Invited speakers and lecture information.
-          </p>
-        </div>
+        <h3>Acceptance Notification</h3>
 
-        <span class="go">Coming soon</span>
+        <p>To be announced</p>
 
       </div>
 
+      <div class="timeline-item">
 
-      <div class="link-card disabled">
+        <div class="timeline-dot"></div>
 
-        <div>
-          <strong>Registration</strong>
-          <p>
-            Fees, participation and registration details.
-          </p>
-        </div>
+        <h3>Registration</h3>
 
-        <span class="go">Coming soon</span>
-
-      </div>
-
-
-      <div class="link-card disabled">
-
-        <div>
-          <strong>Abstract Submission</strong>
-          <p>
-            Submission guidelines and presenter information.
-          </p>
-        </div>
-
-        <span class="go">Coming soon</span>
+        <p>To be announced</p>
 
       </div>
 
@@ -1029,47 +1206,114 @@ footer a{
 </section>
 
 
-<section class="section" id="venue">
+<!-- =====================================
+     ABOUT THE CONFERENCE
+====================================== -->
 
-  <div class="wrap venue-grid">
+<section class="about-section" id="about">
+
+  <div class="container about-layout">
 
     <div>
 
-      <p class="section-kicker">
-        Conference venue
+      <p class="section-label">
+        About the Conference
       </p>
 
-      <h2>
-        The Cavalli Casa Resort
+      <h2 class="about-statement">
+
+        Connecting ideas.<br>
+
+        <span>Advancing mathematics.</span>
+
       </h2>
-
-      <p class="venue-copy">
-        The conference will be held in Phra Nakhon Si Ayutthaya,
-        one of Thailand’s historic destinations.
-      </p>
 
     </div>
 
+    <p class="about-description">
 
-    <div class="venue-card">
+      An international forum bringing together
+      researchers and academics in fixed point
+      theory, optimization and their applications.
 
-      <h3>
-        The Cavalli Casa Resort
-      </h3>
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     QUICK ACCESS
+====================================== -->
+
+<section class="explore-section" id="explore">
+
+  <div class="container">
+
+    <div class="explore-heading">
+
+      <div>
+
+        <p class="section-label">
+          Quick Access
+        </p>
+
+        <h2 class="section-title">
+          Explore ACFPTO 2027
+        </h2>
+
+      </div>
+
+    </div>
+
+    <div class="explore-grid" id="exploreGrid">
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     VENUE
+====================================== -->
+
+<section class="venue-section" id="venue">
+
+  <div class="venue-layout">
+
+    <div class="venue-visual">
+
+      <div class="venue-visual-text">
+
+        <small>DESTINATION · THAILAND</small>
+
+        <h2>Ayutthaya</h2>
+
+      </div>
+
+    </div>
+
+    <div class="venue-copy">
+
+      <div class="section-label">
+        Conference Venue
+      </div>
+
+      <h2>The Cavalli Casa Resort</h2>
 
       <p>
-        Phra Nakhon Si Ayutthaya District
-        <br>
-        Phra Nakhon Si Ayutthaya 13000, Thailand
+        Phra Nakhon Si Ayutthaya, Thailand
       </p>
 
       <a
-        class="primary-btn"
+        class="venue-link"
         target="_blank"
-        rel="noopener"
-        href="https://www.google.com/maps/search/?api=1&query=The+Cavalli+Casa+Resort+Ayutthaya+Thailand">
+        rel="noopener noreferrer"
+        href="https://www.google.com/maps/search/?api=1&amp;query=The+Cavalli+Casa+Resort+Ayutthaya+Thailand">
 
-        Open in Google Maps
+        View on Google Maps <span>↗</span>
 
       </a>
 
@@ -1082,63 +1326,344 @@ footer a{
 </main>
 
 
+<!-- =====================================
+     FOOTER
+====================================== -->
+
 <footer>
 
-  <div class="wrap footer-inner">
+  <div class="container footer-inner">
 
     <div>
-      <strong>
-        Department of Mathematics and Statistics
-      </strong>
+
+      <div class="footer-brand">
+
+        ACFPTO <span class="brand-year">2027</span>
+
+      </div>
+
+      <div class="footer-host">
+
+        Department of Mathematics and Statistics<br>
+        Faculty of Science and Technology<br>
+        Thammasat University
+
+      </div>
+
+    </div>
+
+    <div class="footer-right">
+
+      © 2027 ACFPTO
+
       <br>
-      <span>Thammasat University</span>
-    </div>
 
-    <div>
-      ACFPTO 2027 · 25–27 March 2027 · Ayutthaya, Thailand
-    </div>
+      <a href="#top">Back to top ↑</a>
 
-    <a href="#top">
-      Back to top ↑
-    </a>
+    </div>
 
   </div>
 
 </footer>
 
 
+<!-- =====================================
+     NOTICE DIALOG
+====================================== -->
+
+<dialog id="noticeDialog"
+        aria-labelledby="noticeTitle">
+
+  <h2 id="noticeTitle"></h2>
+
+  <p>
+    Further information will be announced soon.
+  </p>
+
+  <form method="dialog">
+
+    <button class="dialog-close">
+      Close
+    </button>
+
+  </form>
+
+</dialog>
+
+
 <script>
 
-const menuButton =
-  document.getElementById('menuButton');
+/* ========================================
+   01. MOBILE NAVIGATION
+======================================== */
 
-const mainNav =
-  document.getElementById('mainNav');
+const menuToggle =
+  document.getElementById("menuToggle");
 
+const navigation =
+  document.getElementById("navigation");
 
-menuButton.addEventListener('click', () => {
+menuToggle.addEventListener("click", () => {
 
   const open =
-    mainNav.classList.toggle('open');
+    navigation.classList.toggle("open");
 
-  menuButton.setAttribute(
-    'aria-expanded',
+  menuToggle.setAttribute(
+    "aria-expanded",
     String(open)
   );
 
 });
 
+navigation.querySelectorAll("a").forEach(link => {
 
-mainNav.addEventListener('click', () => {
+  link.addEventListener("click", () => {
 
-  mainNav.classList.remove('open');
+    navigation.classList.remove("open");
 
-  menuButton.setAttribute(
-    'aria-expanded',
-    'false'
-  );
+    menuToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+  });
 
 });
+
+
+/* ========================================
+   02. MATHEMATICAL CONTOURS
+======================================== */
+
+const svgNS = "http://www.w3.org/2000/svg";
+
+const contours =
+  document.getElementById("contours");
+
+for (let i = 0; i < 15; i++) {
+
+  const ellipse =
+    document.createElementNS(svgNS, "ellipse");
+
+  const cx = 370 + i * 3;
+  const cy = 280 - i * 1.5;
+
+  ellipse.setAttribute("cx", cx);
+  ellipse.setAttribute("cy", cy);
+  ellipse.setAttribute("rx", 18 + i * 25);
+  ellipse.setAttribute("ry", 10 + i * 14);
+
+  ellipse.setAttribute(
+    "transform",
+    `rotate(-24 ${cx} ${cy})`
+  );
+
+  ellipse.setAttribute(
+    "opacity",
+    Math.max(.12, 1 - i * .06)
+  );
+
+  contours.appendChild(ellipse);
+
+}
+
+
+/* ========================================
+   03. PAGE CONFIGURATION
+======================================== */
+
+const pages = [
+
+  {
+    title: "Programme",
+    href: "programme.html",
+    ready: false,
+    featured: false,
+    icon: `
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M7 2v6M17 2v6M3 10h18M7 14h3M14 14h3"/>
+    `
+  },
+
+  {
+    title: "Speakers",
+    href: "speakers.html",
+    ready: false,
+    featured: false,
+    icon: `
+      <rect x="9" y="2" width="6" height="13" rx="3"/>
+      <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>
+    `
+  },
+
+  {
+    title: "Committee",
+    href: "committee.html",
+    ready: false,
+    featured: false,
+    icon: `
+      <circle cx="9" cy="7" r="3"/>
+      <path d="M2 21v-3a7 7 0 0 1 14 0v3
+               M17 4a3 3 0 0 1 0 6
+               M18 14q4 1 4 5v2"/>
+    `
+  },
+
+  {
+    title: "Registration",
+    href: "registration.html",
+    ready: false,
+    featured: true,
+    icon: `
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M2 21v-3a7 7 0 0 1 14 0v3
+               M19 8v8M15 12h8"/>
+    `
+  },
+
+  {
+    title: "Abstract Submission",
+    href: "submission.html",
+    ready: false,
+    featured: true,
+    icon: `
+      <path d="M5 2h9l5 5v15H5z
+               M14 2v6h5M8 13h8M8 17h8"/>
+    `
+  },
+
+  {
+    title: "Venue & Accommodation",
+    href: "#venue",
+    ready: true,
+    featured: false,
+    icon: `
+      <path d="M12 22Q4 13 4 9
+               a8 8 0 1 1 16 0
+               Q20 13 12 22Z"/>
+      <circle cx="12" cy="9" r="3"/>
+    `
+  }
+
+];
+
+
+/* ========================================
+   04. PAGE NAVIGATION
+======================================== */
+
+const noticeDialog =
+  document.getElementById("noticeDialog");
+
+const noticeTitle =
+  document.getElementById("noticeTitle");
+
+function openPage(title) {
+
+  const page =
+    pages.find(item => item.title === title);
+
+  if (!page) return;
+
+  if (page.ready) {
+
+    window.location.href = page.href;
+
+  } else {
+
+    noticeTitle.textContent = page.title;
+
+    noticeDialog.showModal();
+
+  }
+
+}
+
+
+/* ========================================
+   05. QUICK ACCESS
+======================================== */
+
+const exploreGrid =
+  document.getElementById("exploreGrid");
+
+pages.forEach(page => {
+
+  const item =
+    document.createElement(
+      page.ready ? "a" : "button"
+    );
+
+  item.className =
+    "explore-item" +
+    (page.featured ? " featured" : "");
+
+  item.innerHTML = `
+
+    <div class="explore-icon">
+
+      <svg viewBox="0 0 24 24"
+           aria-hidden="true">
+
+        ${page.icon}
+
+      </svg>
+
+    </div>
+
+    <div class="explore-bottom">
+
+      <span class="explore-name">
+
+        ${page.title}
+
+      </span>
+
+      <span class="explore-arrow">
+
+        ↗
+
+      </span>
+
+    </div>
+
+  `;
+
+  if (page.ready) {
+
+    item.href = page.href;
+
+  } else {
+
+    item.type = "button";
+
+    item.addEventListener("click", () => {
+
+      openPage(page.title);
+
+    });
+
+  }
+
+  exploreGrid.appendChild(item);
+
+});
+
+
+/* ========================================
+   06. HERO BUTTONS
+======================================== */
+
+document.querySelectorAll("[data-page]")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      openPage(button.dataset.page);
+
+    });
+
+  });
 
 </script>
 
