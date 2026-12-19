@@ -1,51 +1,150 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ACFPTO 2027</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #142B49;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ACFPTO 2027 • Ayutthaya</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,sans-serif;--ink:#0b203f;--paper:#fffdf9;--accent:#db6028;--cta:var(--ink);--label:white;color:var(--ink);background:var(--paper)}body.c{--ink:#090d35;--accent:#ff8157;--paper:#f3f5ff;--cta:#ff926b;--label:#090d35}
+a,button{color:inherit;cursor:pointer;text-decoration:none;font:600 15px/1.4 Arial}button{border:none;background:none;padding:0}a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}header,nav,.logo,.actions,footer,.switch,#tabs{display:flex;align-items:center;gap:clamp(15px,2.5vw,46px)}header,footer{justify-content:space-between;padding:18px 6%}.logo{font-size:clamp(21px,2vw,36px);font-weight:800;letter-spacing:-.055em;gap:10px}.logo svg{width:1.65em}.btn{display:inline-block;padding:14px 23px;background:var(--cta);color:var(--label);border-radius:4px}header .btn{padding:10px 20px}.hero{position:relative;isolation:isolate;padding:6vw 6%;min-height:46vw;display:flex;align-items:center}.art{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}small{display:block;font-weight:bold;font-size:14px;letter-spacing:.13em;text-transform:uppercase}.kicker{font-size:clamp(14px,1.24vw,22px);letter-spacing:.17em}.kicker:before{content:'';display:block;width:62px;height:4px;background:var(--accent);margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:5.6vw;letter-spacing:-.063em;line-height:1.04;margin:1.65vw 0 2.6vw}em{display:block;font:italic 1.08em/1 Georgia;letter-spacing:-.055em}.info{font-size:clamp(16px,1.42vw,26px);display:flex;align-items:center;gap:12px;margin:6px 0}.info svg{width:1.2em;flex-shrink:0}.actions{margin-top:2.6vw}.dates{display:grid;grid-template-columns:1.1fr 1fr 1.2fr 1fr;background:var(--ink);color:white;padding:2.4vw 6%;align-items:center}.dates div{padding-left:2vw;border-left:1px solid #ffffff60}.dates span{display:block;color:#c1dbf2;font-size:15px}.dates h2{font-size:2.2vw}.c header,.c .hero{background:#03042d;color:white}.c .hero{min-height:43vw}.c em{font:inherit;color:#abbfff}.c .dates{background:#dfe6ff;color:var(--ink)}.c .dates div{border-color:#adb8d5}.c .dates span{color:#36497e}.c header{border-bottom:1px solid #fff3}
+section{margin:0 6%;padding:5vw 0;display:grid;grid-template-columns:35% 1fr;border-bottom:1px solid #80808055}h2{font-size:clamp(30px,3vw,60px);letter-spacing:-.045em;line-height:1.15}section p{max-width:710px;font-size:18px;margin-bottom:16px}summary{cursor:pointer;font-weight:bold;padding:12px 0}details{border-top:1px solid #80808055}#tabs{gap:0;margin:18px 0}#tabs button{padding:12px 16px;border:1px solid var(--ink)}[aria-pressed=true]{background:var(--ink);color:white}#rows p{border-bottom:1px solid #80808055;padding-bottom:14px}#rows b{display:inline-block;min-width:90px}footer{flex-wrap:wrap;padding-block:40px 90px}.switch{position:fixed;z-index:5;bottom:12px;right:16px;background:white;color:#122340;gap:4px;border:1px solid #b5bfcb;box-shadow:0 3px 14px #0002;border-radius:30px;padding:4px}.switch a{border-radius:50%;width:32px;text-align:center;line-height:32px}.switch span{font-size:13px;padding:0 8px}.switch [aria-current]{background:#102445;color:white}dialog{width:min(92%,530px);border:none;padding:32px;color:var(--ink);background:var(--paper)}dialog::backdrop{background:#10163099}dialog p{margin:20px 0}label{display:block;margin:16px 0}input,select,textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid #aaa;background:white;color:#17233a}textarea{height:95px}.close{float:right;font-size:23px}#menu{display:none}
+@media(max-width:980px){nav{gap:14px}.dates{grid-template-columns:1fr 1fr;gap:22px}.dates h2{font-size:26px}.hero{padding-block:5vw}.info{max-width:49vw}}
+@media(max-width:800px){header{flex-wrap:wrap;gap:8px}#menu{display:block}nav{display:none;flex-wrap:wrap;width:100%;padding-top:12px}nav.open{display:flex}.hero,.c .hero{display:block;padding:40px 6% 0}.hero{background:#bdd7ed}.c .hero .art{object-position:center 65%}h1{font-size:9.65vw;margin:22px 0}.kicker{letter-spacing:.09em}.info{max-width:none;line-height:1.4}.actions{margin-top:24px;flex-wrap:wrap}.btn{padding:12px 14px}.actions>*{font-size:14px}.dates,section{display:block;padding-block:32px}.dates div{border:none;padding:12px 0 0}.dates span{display:inline-block;margin-left:8px}section h2{margin-bottom:22px}#tabs button{padding:10px}section p{font-size:16px}}
 
-    main {
-      padding: 30px;
-      max-width: 800px;
-    }
+body.c{--ink:#102342;--paper:#fafaf7;--accent:#f5c84c;--cta:#f5c84c;--label:#091830}
+.c header,.c footer{background:#091830;color:#fafaf7}
+.c .hero{background:#102342;color:#fafaf7;overflow:hidden}
+.c em,.c .logo span{color:#f5c84c}
+.c .kicker{color:#ffe398}
+.c .btn:hover{background:#ffe398;color:#091830;text-decoration:none}
+.c .dates{background:#fafaf7;border-bottom:1px solid #10234222}
+.c .dates div{border-color:#c6cdd5}
+.c .dates span{color:#465973}
 
-    h1 {
-      font-size: clamp(40px, 8vw, 80px);
-      color: #D4AF63;
-      margin: 20px 0;
-    }
+#surface{display:none}
+.c #surface{display:block;position:absolute;right:-3%;width:54%;top:50%;transform:translateY(-50%);z-index:0;pointer-events:none;height:auto;aspect-ratio:800/620}
+.c .actions a{border-bottom:1px solid #f5c84c;padding-block:6px}
+.c #tabs [aria-pressed=true]{color:#ffe398}
+@media(max-width:800px){.c #surface{position:relative;transform:none;width:114%;right:7%;margin:-1% 0 -9%;mask-image:none}.c h1{font-size:9.45vw}.c .hero{overflow:hidden}}
+@media(prefers-reduced-motion:no-preference){.orbit{transform-origin:395px 359px;animation:wave 4s ease-out infinite}@keyframes wave{from{transform:scale(.45);opacity:.85}to{transform:scale(2.3);opacity:0}}}
+#surface{transition:translate .65s ease-out}
+#calendar{margin:0 0 8px 2.45em;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.c #calendar{color:#ffe398}
+#copyAddress{margin:15px 20px}
+#mine{padding:9px 16px;border:1px solid;border-radius:24px;margin-bottom:18px}
+#scheduleNote{margin-bottom:8px;font-size:14px}
+.session{display:grid;grid-template-columns:80px 1fr 44px;gap:10px;align-items:center;border-bottom:1px solid #80808050;padding:13px 0;font-size:17px}
+.session button{font-size:26px;border-radius:50%;height:44px;line-height:1;transition:transform .2s}
+.session button:hover{transform:scale(1.12);text-decoration:none}
+.session button[aria-pressed=true]{color:#ffce46;background:var(--ink)}
+#counter{font-size:14px;text-align:right;display:block}
+dialog{max-height:90dvh}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.arrive,dialog[open],#review:not(:empty),.session,details[open]>p{animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.c .hero h1{animation:rise .6s ease-out}
+.btn{transition:transform .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+}
 
-    h2 {
-      font-size: 24px;
-      font-weight: 400;
-      line-height: 1.5;
-    }
+.tu-name{display:none}
+.tu header{border-top:4px solid #ffd34a;position:relative}
+.tu header:before{content:"";position:absolute;top:-4px;left:0;width:27%;height:4px;background:#e83a40}
+.tu .tu-name{display:block;margin-right:auto;padding-left:15px;border-left:1px solid #ffffff60;line-height:1.1;font-weight:bold;font-size:15px}
+.tu .logo circle{fill:#ff514d}
+.tu .kicker:before{border-left:26px solid #ef4146}
+.tu .dates h2:after{content:"";display:block;margin-top:14px;width:48px;height:4px;background:#f5c84c;border-left:26px solid #e83a40}
 
-    p {
-      color: #CBD5E1;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>ACFPTO 2027</h1>
-    <h2>
-      The 13th Asian Conference on<br>
-      Fixed Point Theory and Optimization
-    </h2>
-    <p>Website Coming Soon</p>
-  </main>
-</body>
-</html>
+
+
+
+.tu footer{border-top:3px solid #f5c84c}
+.switch a{width:36px;line-height:36px}
+@media(max-width:1100px){.tu header{flex-wrap:wrap;gap:12px}.tu nav{gap:15px}}
+@media(max-width:800px){.tu .tu-name{font-size:12px;padding-left:8px}.tu .logo{font-size:17px;gap:5px}.tu header{gap:7px;padding:15px 4%}.tu #menu{font-size:13px}.switch{right:6px}.switch a{width:33px}.switch span{padding:0 4px}}
+@media(prefers-reduced-motion:no-preference){
+.pulse{transform-box:fill-box;transform-origin:center;animation:ripple 3s ease-out infinite}
+@keyframes ripple{from{transform:scale(.65)}to{transform:scale(2);opacity:0}}
+.flow{transform-origin:402px 315px;animation:drift 7s ease-in-out infinite alternate}
+.flow.f1{animation-direction:alternate-reverse}
+@keyframes drift{from{transform:scaleY(.92)}to{transform:scaleY(1.08)}}}
+.tu h1,.tu h1 em{font-family:Arial,sans-serif;font-style:normal;font-weight:600;letter-spacing:-.055em}
+.tu h1 em{font-size:1em;line-height:1.08}
+.switch span{font-size:14px;font-weight:600}
+@media(max-width:390px){.switch span{max-width:100px;font-size:12px;line-height:1.1}.switch{right:5px}}
+
+.tu header{gap:18px;flex-wrap:wrap}
+.tu .tu-name{font:600 15px/1.4 Arial,sans-serif;letter-spacing:0}
+.tu .tu-name span{color:#ffda70;font-weight:400;font-size:14px}
+.tu nav{gap:clamp(14px,1.8vw,34px)}
+.tu .logo{white-space:nowrap}
+.tu footer{font-size:14px;padding-bottom:40px}
+@media(max-width:1250px){.tu header{padding-inline:4%}.tu nav{width:100%;justify-content:flex-end;border-top:1px solid #ffffff29;padding-top:12px;gap:26px}.tu .tu-name{margin-left:auto;margin-right:0;text-align:right;border:none}}
+@media(max-width:800px){.tu header{gap:10px;padding:14px 5%}.tu .tu-name{order:2;flex-basis:100%;text-align:left;margin:0;border-top:1px solid #ffffff2b;padding:9px 0 0;font-size:clamp(13px,3.6vw,15px)}.tu nav{order:3;justify-content:flex-start;gap:16px}.tu #menu{font-size:15px}.tu .logo{font-size:21px}.tu .dates span{display:block;margin:0}.tu .info{max-width:none}}
+
+.hero>div:first-child{position:relative;z-index:1}
+.c #surface{right:0;width:49%;height:auto;pointer-events:none;z-index:0}
+@media(max-width:800px){.c #surface{width:108%;right:4%;margin:4px auto -4vw}}
+
+html{overscroll-behavior-y:none}
+body{overflow-wrap:break-word}
+dialog{overflow:auto;max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+@media(max-width:800px){
+ html{scroll-behavior:auto}.arrive{animation:none}
+ .tu footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));align-items:flex-start;flex-direction:column;gap:12px}
+ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+ .session{grid-template-columns:62px minmax(0,1fr) 44px;gap:8px;overflow-wrap:anywhere}
+ #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #tabs button{padding:10px 2px;min-height:44px}
+ .tu nav,.actions{flex-wrap:wrap}
+ .tu #surface{top:auto}
+ dialog{padding:24px 18px}
+}
+
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#c6cdd5;border:1px solid #c6cdd5}.quick-grid a{background:var(--paper);padding:22px;display:block;font-size:18px}.quick-grid a:hover{background:#f3ead2;text-decoration:none}.quick-grid span{display:block;font-size:13px;font-weight:400;color:#465973;margin-top:6px}.notice{font-size:14px;color:#465973}.c .hero{min-height: min(46vw,650px)}@media(max-width:800px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid a{padding:16px;font-size:16px}.c .hero{min-height:0}.tu nav:not(.open){display:none}}
+</style></head>
+<body class="c tu c1">
+<header id="home"><a class="logo" href="#home"><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="5"><path d="M3 37Q12 4 29 4H57M13 37Q20 14 31 14H57M24 37Q28 24 34 24H57"/><circle cx="50" cy="35" r="4" fill="var(--accent)" stroke="none"/></svg><span style="color:inherit">ACFPTO <span>2027</span></span></a><span class="tu-name">Department of Mathematics and Statistics<br><span>Thammasat University</span></span><button id="menu" aria-expanded="false">Menu ☰</button><nav><a href="#about">Overview</a><a href="#speakers">Speakers</a><a href="#programme">Programme</a><a href="#venue">Venue</a><button onclick="location.hash='registration'">Registration</button><a class="btn" href="#portal">Sign In</a></nav></header>
+<main><div class="hero"><div><small class="kicker">The 13th Asian Conference on</small><h1>Fixed Point Theory <em>and Optimization</em></h1>
+<p class="info"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18"/></svg>25–27 March 2027</p>
+<p class="info"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 22Q4 13 4 9a8 8 0 1 1 16 0Q20 13 12 22Z"/><circle cx="12" cy="9" r="3"/></svg>The Cavalli Casa Resort, Ayutthaya, Thailand</p>
+<div class="actions"><button class="btn" onclick="location.hash='submission'">Submit Abstract</button><a href="#programme">View Programme</a></div></div><svg xmlns="http://www.w3.org/2000/svg" id="surface" width="800" height="620" aria-hidden="true" viewBox="0 0 800 620"><ellipse transform="rotate(-24 405 320)" cx="405" cy="320" rx="20" ry="11.200000000000001" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="1"/><ellipse transform="rotate(-24 405 320)" cx="406.9" cy="319.2" rx="30" ry="16.8" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.979"/><ellipse transform="rotate(-24 405 320)" cx="408.8" cy="318.4" rx="40" ry="22.400000000000002" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.958"/><ellipse transform="rotate(-24 405 320)" cx="410.7" cy="317.6" rx="50" ry="28.000000000000004" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.937"/><ellipse transform="rotate(-24 405 320)" cx="412.6" cy="316.8" rx="60" ry="33.6" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.916"/><ellipse transform="rotate(-24 405 320)" cx="414.5" cy="316" rx="70" ry="39.2" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.895"/><ellipse transform="rotate(-24 405 320)" cx="416.4" cy="315.2" rx="80" ry="44.800000000000004" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.874"/><ellipse transform="rotate(-24 405 320)" cx="418.3" cy="314.4" rx="90" ry="50.400000000000006" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.853"/><ellipse transform="rotate(-24 405 320)" cx="420.2" cy="313.6" rx="100" ry="56.00000000000001" fill="none" stroke="#ff5651" stroke-width="3" opacity="0.832"/><ellipse transform="rotate(-24 405 320)" cx="422.1" cy="312.8" rx="110" ry="61.60000000000001" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.8109999999999999"/><ellipse transform="rotate(-24 405 320)" cx="424" cy="312" rx="120" ry="67.2" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.79"/><ellipse transform="rotate(-24 405 320)" cx="425.9" cy="311.2" rx="130" ry="72.80000000000001" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.769"/><ellipse transform="rotate(-24 405 320)" cx="427.8" cy="310.4" rx="140" ry="78.4" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.748"/><ellipse transform="rotate(-24 405 320)" cx="429.7" cy="309.6" rx="150" ry="84.00000000000001" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.727"/><ellipse transform="rotate(-24 405 320)" cx="431.6" cy="308.8" rx="160" ry="89.60000000000001" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.706"/><ellipse transform="rotate(-24 405 320)" cx="433.5" cy="308" rx="170" ry="95.2" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.685"/><ellipse transform="rotate(-24 405 320)" cx="435.4" cy="307.2" rx="180" ry="100.80000000000001" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.6639999999999999"/><ellipse transform="rotate(-24 405 320)" cx="437.3" cy="306.4" rx="190" ry="106.4" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.643"/><ellipse transform="rotate(-24 405 320)" cx="439.2" cy="305.6" rx="200" ry="112.00000000000001" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.622"/><ellipse transform="rotate(-24 405 320)" cx="441.1" cy="304.8" rx="210" ry="117.60000000000001" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.601"/><ellipse transform="rotate(-24 405 320)" cx="443" cy="304" rx="220" ry="123.20000000000002" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.58"/><ellipse transform="rotate(-24 405 320)" cx="444.9" cy="303.2" rx="230" ry="128.8" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.5589999999999999"/><ellipse transform="rotate(-24 405 320)" cx="446.8" cy="302.4" rx="240" ry="134.4" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.538"/><ellipse transform="rotate(-24 405 320)" cx="448.7" cy="301.6" rx="250" ry="140" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.5169999999999999"/><ellipse transform="rotate(-24 405 320)" cx="450.6" cy="300.8" rx="260" ry="145.60000000000002" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.496"/><ellipse transform="rotate(-24 405 320)" cx="452.5" cy="300" rx="270" ry="151.20000000000002" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.475"/><ellipse transform="rotate(-24 405 320)" cx="454.4" cy="299.2" rx="280" ry="156.8" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.45399999999999996"/><ellipse transform="rotate(-24 405 320)" cx="456.3" cy="298.4" rx="290" ry="162.4" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.43299999999999994"/><ellipse transform="rotate(-24 405 320)" cx="458.2" cy="297.6" rx="300" ry="168.00000000000003" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.4119999999999999"/><ellipse transform="rotate(-24 405 320)" cx="460.1" cy="296.8" rx="310" ry="173.60000000000002" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.391"/><ellipse transform="rotate(-24 405 320)" cx="462" cy="296" rx="320" ry="179.20000000000002" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.37"/><ellipse transform="rotate(-24 405 320)" cx="463.9" cy="295.2" rx="330" ry="184.8" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.349"/><ellipse transform="rotate(-24 405 320)" cx="465.8" cy="294.4" rx="340" ry="190.4" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.32799999999999996"/><ellipse transform="rotate(-24 405 320)" cx="467.7" cy="293.6" rx="350" ry="196.00000000000003" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.30699999999999994"/><ellipse transform="rotate(-24 405 320)" cx="469.6" cy="292.8" rx="360" ry="201.60000000000002" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.2859999999999999"/><ellipse transform="rotate(-24 405 320)" cx="471.5" cy="292" rx="370" ry="207.20000000000002" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.2649999999999999"/><ellipse transform="rotate(-24 405 320)" cx="473.4" cy="291.2" rx="380" ry="212.8" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.244"/><ellipse transform="rotate(-24 405 320)" cx="475.3" cy="290.4" rx="390" ry="218.40000000000003" fill="none" stroke="#ffd34a" stroke-width="1.15" opacity="0.22299999999999998"/><path d="M118 181L639 249L265 433L490 354L384 287L405 320" fill="none" stroke="#fff" stroke-width="1.8" opacity="1"/><circle cx="118" cy="181" r="5" fill="white"/><circle cx="639" cy="249" r="5" fill="white"/><circle cx="265" cy="433" r="5" fill="white"/><circle cx="490" cy="354" r="5" fill="white"/><circle cx="384" cy="287" r="5" fill="white"/><circle class="pulse" cx="405" cy="320" r="17" fill="none" stroke="#ff5651" stroke-width="2"/><circle cx="405" cy="320" r="8" fill="#ff5651" stroke="#102342" stroke-width="3"/></svg></div>
+<div class="dates"><h2>Important Dates</h2><div><b>Abstract Submission</b><span>To be announced</span></div><div><b>Notification of Acceptance</b><span>To be announced</span></div><div><b>Registration</b><span>To be announced</span></div></div>
+<section id="about"><h2>Overview</h2><div><p>Join researchers and graduate students in Ayutthaya for three days of talks and discussion on fixed point theory, optimization and their applications.</p><p>Hosted by the Department of Mathematics and Statistics, Thammasat University.</p></div></section>
+<section id="quick-links"><h2>Conference<br>Information</h2><div class="quick-grid"><a href="#speakers">Speakers <span>Invited speakers and talks</span></a><a href="#programme">Programme <span>Conference schedule</span></a><a href="#committee">Committee <span>Conference organization</span></a><a href="#registration">Registration <span>Participation and fees</span></a><a href="#submission">Abstract Submission <span>Guidelines and deadlines</span></a><a href="#venue">Venue <span>Location and travel</span></a><a href="#portal">Participant Portal <span>Participant services</span></a><a href="#contact">Contact <span>Conference enquiries</span></a></div></section>
+<section id="speakers"><h2>Speakers</h2><p>Invited speakers will be announced once confirmed.</p></section>
+<section id="programme"><h2>Programme</h2><p>The detailed conference programme will be announced.</p></section>
+<section id="committee"><h2>Committee</h2><p>Committee details will be announced.</p></section>
+<section id="registration"><h2>Registration</h2><p>Registration dates, fees and instructions will be announced.</p></section>
+<section id="submission"><h2>Abstract Submission</h2><p>Submission guidelines and deadlines will be announced.</p></section>
+<section id="portal"><h2>Participant Portal</h2><p>The participant portal is not yet open.</p></section>
+<section id="contact"><h2>Contact</h2><p>Department of Mathematics and Statistics, Thammasat University. Conference contact details will be announced.</p></section>
+<section id="venue"><h2>Venue</h2><div><p><strong>The Cavalli Casa Resort</strong><br>Phra Nakhon Si Ayutthaya District,<br>Phra Nakhon Si Ayutthaya 13000, Thailand</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Cavalli+Casa+Resort+Ayutthaya+Thailand" target="_blank" rel="noopener">Open in Google Maps</a></div></section></main>
+<footer><div><b>Department of Mathematics and Statistics</b><br>Thammasat University</div><span>ACFPTO 2027 · Ayutthaya, Thailand</span><a href="#home">Back to top</a></footer>
+
+<script>const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+$('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const graph=$('#surface')
+$('.hero').addEventListener('pointermove',e=>{
+ if(reduce.matches||e.pointerType!=='mouse'||!document.body.matches('.c'))return
+ const rect=graph.getBoundingClientRect()
+ graph.style.translate=Math.max(-13,Math.min(13,(e.clientX-rect.left-rect.width/2)*.04))+'px '+((e.clientY-rect.top-rect.height/2)*.05)+'px'
+})
+$('.hero').onpointerleave=()=>graph.style.translate=''
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add('arrive');observer.unobserve(entry.target)}
+ }),{threshold:.08})
+ all('section,.dates').forEach(el=>observer.observe(el))
+}
+$('#venue>div').insertAdjacentHTML('beforeend','<button id="copyAddress">Copy address</button><div id="copyStatus" role="status"></div>')
+$('#copyAddress').onclick=async()=>{
+ const el=$('#venue p')
+ try{await navigator.clipboard.writeText(el.innerText);$('#copyStatus').textContent='Address copied.'}
+ catch{const range=document.createRange();range.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(range);$('#copyStatus').textContent='Address selected. Use Copy on your device.'}
+}
+$('.hero .info').insertAdjacentHTML('afterend','<button id="calendar">Add to calendar (.ics)</button>')
+$('#calendar').onclick=()=>{
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ACFPTO//Preview//EN','BEGIN:VEVENT','UID:acfpto-20270325-preview@demo.invalid','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART;VALUE=DATE:20270325','DTEND;VALUE=DATE:20270328','SUMMARY:ACFPTO 2027 (tentative)','STATUS:TENTATIVE','LOCATION:The Cavalli Casa Resort\\, Ayutthaya\\, Thailand','END:VEVENT','END:VCALENDAR','']
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='ACFPTO-2027.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+</script></body></html>
