@@ -566,7 +566,7 @@ window.ACFPTO_CONFIG = {
 
       href: "registration.html#fees",
 
-      ready: false
+      ready: true
 
     },
 
@@ -577,7 +577,7 @@ window.ACFPTO_CONFIG = {
 
       href: "registration.html",
 
-      ready: false
+      ready: true
 
     },
 
