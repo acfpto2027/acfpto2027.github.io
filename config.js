@@ -1,3 +1,4 @@
+
 /* =========================================
    ACFPTO 2027
    GLOBAL WEBSITE CONFIGURATION
@@ -16,11 +17,8 @@ window.ACFPTO_CONFIG = {
   conference: {
 
     acronym: "ACFPTO",
-
     year: 2027,
-
     edition: "13th",
-
     shortName: "ACFPTO 2027",
 
     fullName:
@@ -32,17 +30,11 @@ window.ACFPTO_CONFIG = {
       "ACFPTO 2027 welcomes researchers, academics and graduate students working in fixed point theory, optimization and related applications.",
 
     dateLabel: "25–27 March 2027",
-
     startDate: "2027-03-25",
-
     endDate: "2027-03-27",
-
     timezone: "Asia/Bangkok",
-
     city: "Ayutthaya",
-
     country: "Thailand",
-
     website: "https://acfpto2027.github.io/"
 
   },
@@ -66,13 +58,10 @@ window.ACFPTO_CONFIG = {
     country: "Thailand",
 
     departmentWebsite: "",
-
     universityWebsite: "",
 
     departmentLogo: "",
-
     facultyLogo: "",
-
     universityLogo: ""
 
   },
@@ -86,12 +75,11 @@ window.ACFPTO_CONFIG = {
 
     name: "The Cavalli Casa Resort",
 
-    address: "Phra Nakhon Si Ayutthaya, Thailand",
+    address:
+      "Phra Nakhon Si Ayutthaya, Thailand",
 
     postalCode: "13000",
-
     city: "Ayutthaya",
-
     country: "Thailand",
 
     hotelWebsite: "",
@@ -105,7 +93,6 @@ window.ACFPTO_CONFIG = {
     hotelImage: "",
 
     accommodation: [],
-
     transportation: []
 
   },
@@ -113,12 +100,6 @@ window.ACFPTO_CONFIG = {
 
   /* =======================================
      04. GOOGLE CALENDAR
-
-     All-day event:
-     25–27 March 2027
-
-     Google Calendar uses an exclusive
-     ending date, so the end is 28 March.
   ======================================== */
 
   calendar: {
@@ -141,8 +122,6 @@ window.ACFPTO_CONFIG = {
 
   /* =======================================
      05. IMPORTANT DATES
-
-     Update when officially confirmed.
   ======================================== */
 
   dates: {
@@ -257,6 +236,7 @@ window.ACFPTO_CONFIG = {
        biography: "",
        abstract: ""
      }
+
   ======================================== */
 
   speakers: [],
@@ -278,6 +258,7 @@ window.ACFPTO_CONFIG = {
        location: "",
        type: "ceremony"
      }
+
   ======================================== */
 
   programme: [],
@@ -285,19 +266,98 @@ window.ACFPTO_CONFIG = {
 
   /* =======================================
      11. ORGANIZING COMMITTEE
+
+     Empty groups are hidden automatically.
+
+     Member example:
+
+     {
+       title: "Prof. Dr.",
+       name: "Full Name",
+       role: "Conference Chair",
+       affiliation: "University Name",
+       country: "Thailand"
+     }
+
   ======================================== */
 
   committee: {
 
-    chairs: [],
+    groups: [
 
-    scientificCommittee: [],
+      {
 
-    organizingCommittee: [],
+        key: "chairs",
 
-    internationalAdvisoryCommittee: [],
+        title: "Conference Chairs",
 
-    secretariat: []
+        layout: "leaders",
+
+        members: []
+
+      },
+
+      {
+
+        key: "advisory",
+
+        title: "International Advisory Committee",
+
+        layout: "list",
+
+        members: []
+
+      },
+
+      {
+
+        key: "scientific",
+
+        title: "Scientific Committee",
+
+        layout: "list",
+
+        members: []
+
+      },
+
+      {
+
+        key: "international",
+
+        title: "International Organizing Committee",
+
+        layout: "list",
+
+        members: []
+
+      },
+
+      {
+
+        key: "local",
+
+        title: "Local Organizing Committee",
+
+        layout: "local",
+
+        members: []
+
+      },
+
+      {
+
+        key: "secretariat",
+
+        title: "Conference Secretariat",
+
+        layout: "local",
+
+        members: []
+
+      }
+
+    ]
 
   },
 
@@ -315,6 +375,7 @@ window.ACFPTO_CONFIG = {
        description: "",
        href: "submission.html"
      }
+
   ======================================== */
 
   announcements: [],
@@ -325,6 +386,7 @@ window.ACFPTO_CONFIG = {
 
      Enable only after confirmation
      from the conference organizers.
+
   ======================================== */
 
   publication: {
@@ -342,14 +404,6 @@ window.ACFPTO_CONFIG = {
 
   /* =======================================
      14. ORGANIZERS AND PARTNERS
-
-     Example:
-
-     {
-       name: "Organization Name",
-       logo: "assets/images/partners/logo.png",
-       website: ""
-     }
   ======================================== */
 
   partners: [],
@@ -389,9 +443,9 @@ window.ACFPTO_CONFIG = {
      17. PARTICIPANT PORTAL
 
      Public configuration only.
-
      Authentication must be handled
      by a secure backend.
+
   ======================================== */
 
   portal: {
@@ -422,14 +476,15 @@ window.ACFPTO_CONFIG = {
   /* =======================================
      18. PAGE AVAILABILITY
 
-     Change ready to true only when the
-     relevant page has been completed
-     and published.
+     ready: true  = Page available
+     ready: false = Page not available
 
-     layout.js reads these settings.
   ======================================== */
 
   pages: {
+
+
+    /* ABOUT */
 
     about: {
 
@@ -441,6 +496,19 @@ window.ACFPTO_CONFIG = {
 
     },
 
+
+    committee: {
+
+      title: "Organizing Committee",
+
+      href: "committee.html",
+
+      ready: true
+
+    },
+
+
+    /* PROGRAMME */
 
     programme: {
 
@@ -464,16 +532,7 @@ window.ACFPTO_CONFIG = {
     },
 
 
-    committee: {
-
-      title: "Organizing Committee",
-
-      href: "committee.html",
-
-      ready: false
-
-    },
-
+    /* ABSTRACT SUBMISSION */
 
     guidelines: {
 
@@ -499,6 +558,8 @@ window.ACFPTO_CONFIG = {
     },
 
 
+    /* REGISTRATION */
+
     fees: {
 
       title: "Registration Fees",
@@ -520,6 +581,8 @@ window.ACFPTO_CONFIG = {
 
     },
 
+
+    /* VENUE & TRAVEL */
 
     accommodation: {
 
@@ -543,6 +606,8 @@ window.ACFPTO_CONFIG = {
     },
 
 
+    /* CONTACT */
+
     contact: {
 
       title: "Contact",
@@ -553,6 +618,8 @@ window.ACFPTO_CONFIG = {
 
     },
 
+
+    /* PARTICIPANT PORTAL */
 
     login: {
 
