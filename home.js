@@ -1,3 +1,4 @@
+
 /* =========================================
    ACFPTO 2027
    HOME PAGE CONTROLLER
@@ -19,6 +20,9 @@
 
   const CONFIG = window.ACFPTO_CONFIG;
 
+  const LAYOUT = window.ACFPTO_LAYOUT;
+
+
   if (!CONFIG) {
 
     console.error("ACFPTO configuration was not loaded.");
@@ -27,8 +31,6 @@
 
   }
 
-
-  const LAYOUT = window.ACFPTO_LAYOUT;
 
   if (!LAYOUT) {
 
@@ -51,6 +53,17 @@
   function getElement(id) {
 
     return document.getElementById(id);
+
+  }
+
+
+  function text(value) {
+
+    return typeof value === "string"
+
+      ? value.trim()
+
+      : "";
 
   }
 
@@ -90,7 +103,8 @@
 
   function safeURL(value) {
 
-    if (!value) return null;
+    if (!text(value)) return null;
+
 
     try {
 
@@ -102,14 +116,19 @@
 
       );
 
+
       if (
+
         url.protocol !== "https:" &&
+
         url.protocol !== "http:"
+
       ) {
 
         return null;
 
       }
+
 
       return url.href;
 
@@ -126,17 +145,20 @@
 
     const element = document.createElement(tag);
 
+
     if (className) {
 
       element.className = className;
 
     }
 
+
     if (content !== undefined) {
 
       element.textContent = content;
 
     }
+
 
     return element;
 
@@ -202,40 +224,56 @@
     ].filter(Boolean).join(", ");
 
 
-    setText(
+    if (location) {
 
-      "conferenceLocation",
+      setText(
 
-      location
+        "conferenceLocation",
 
-    );
+        location
 
+      );
 
-    setText(
-
-      "venueName",
-
-      venue.name || ""
-
-    );
+    }
 
 
-    setText(
+    if (venue.name) {
 
-      "venueAddress",
+      setText(
 
-      venue.address || ""
+        "venueName",
 
-    );
+        venue.name
+
+      );
+
+    }
 
 
-    setText(
+    if (venue.address) {
 
-      "destinationName",
+      setText(
 
-      venue.city || ""
+        "venueAddress",
 
-    );
+        venue.address
+
+      );
+
+    }
+
+
+    if (venue.city) {
+
+      setText(
+
+        "destinationName",
+
+        venue.city
+
+      );
+
+    }
 
   }
 
@@ -260,9 +298,13 @@
 
 
     if (
+
       !featureEnabled("showGoogleCalendar") ||
+
       !calendar.title ||
+
       !calendar.dates
+
     ) {
 
       link.hidden = true;
@@ -359,8 +401,8 @@
   /* =======================================
      05. ORIGINAL MATHEMATICAL GRAPHIC
 
-     Original 38 contour ellipses:
-     geometry and iteration path preserved.
+     Original 38 contour ellipses.
+     All original geometry preserved.
   ======================================== */
 
   function renderMathematicalGraphic() {
@@ -385,8 +427,11 @@
 
 
     if (
+
       !contours ||
+
       !featureEnabled("showMathematicalGraphic")
+
     ) {
 
       return;
@@ -398,6 +443,7 @@
 
 
     for (let i = 0; i < 38; i++) {
+
 
       const ellipse =
 
@@ -482,18 +528,27 @@
 
   /* =======================================
      06. IMPORTANT DATES
+
+     Use the same date sources as
+     the Call for Abstracts page.
   ======================================== */
 
   function renderImportantDates() {
 
     const dates = CONFIG.dates || {};
 
+    const submission = CONFIG.submission || {};
+
 
     setText(
 
       "abstractDeadline",
 
-      dates.abstract || "To be announced"
+      submission.deadline ||
+
+      dates.abstract ||
+
+      "To be announced"
 
     );
 
@@ -502,7 +557,11 @@
 
       "acceptanceDeadline",
 
-      dates.acceptance || "To be announced"
+      submission.acceptanceDate ||
+
+      dates.acceptance ||
+
+      "To be announced"
 
     );
 
@@ -511,7 +570,9 @@
 
       "registrationDeadline",
 
-      dates.registration || "To be announced"
+      dates.registration ||
+
+      "To be announced"
 
     );
 
@@ -549,7 +610,7 @@
 
     const topics = Array.isArray(CONFIG.topics)
 
-      ? CONFIG.topics.filter(Boolean)
+      ? CONFIG.topics.filter(topic => text(topic))
 
       : [];
 
@@ -596,6 +657,8 @@
 
   /* =======================================
      08. QUICK ACCESS ICONS
+
+     Original icons preserved.
   ======================================== */
 
   const QUICK_ICONS = {
@@ -603,11 +666,8 @@
     programme: `
 
       <rect x="3" y="5"
-
             width="18"
-
             height="16"
-
             rx="2"/>
 
       <path d="M7 2v6M17 2v6M3 10h18
@@ -619,11 +679,8 @@
     speakers: `
 
       <rect x="9" y="2"
-
             width="6"
-
             height="13"
-
             rx="3"/>
 
       <path d="M5 10v2
@@ -683,6 +740,8 @@
 
   /* =======================================
      09. QUICK ACCESS CONFIGURATION
+
+     Updated links to completed pages.
   ======================================== */
 
   const QUICK_ACCESS = [
@@ -728,11 +787,11 @@
 
     {
 
-      title: "Abstract Submission",
+      title: "Call for Abstracts",
 
       href: "submission.html",
 
-      page: "guidelines",
+      page: null,
 
       icon: "submission"
 
@@ -756,7 +815,7 @@
 
       title: "Venue & Accommodation",
 
-      href: "index.html#venue",
+      href: "venue.html",
 
       page: null,
 
@@ -791,6 +850,7 @@
 
 
     QUICK_ACCESS.forEach(item => {
+
 
       const link = createNode(
 
@@ -875,11 +935,26 @@
 
     setVisible("explore", true);
 
+
+    /* Synchronize links with layout.js */
+
+    if (
+
+      typeof LAYOUT.synchronizePageLinks === "function"
+
+    ) {
+
+      LAYOUT.synchronizePageLinks(grid);
+
+    }
+
   }
 
 
   /* =======================================
      11. INVITED SPEAKERS
+
+     Display a maximum of three speakers.
   ======================================== */
 
   function renderSpeakers() {
@@ -894,7 +969,15 @@
 
     const speakers = Array.isArray(CONFIG.speakers)
 
-      ? CONFIG.speakers.filter(item => item.name)
+      ? CONFIG.speakers.filter(item =>
+
+          item &&
+
+          typeof item === "object" &&
+
+          text(item.name)
+
+        )
 
       : [];
 
@@ -916,6 +999,7 @@
 
     speakers.slice(0, 3).forEach(speaker => {
 
+
       const card = createNode(
 
         "article",
@@ -930,6 +1014,7 @@
 
       if (photoURL) {
 
+
         const image = createNode(
 
           "img",
@@ -939,11 +1024,11 @@
         );
 
 
-        image.src = photoURL;
-
         image.alt = speaker.name;
 
         image.loading = "lazy";
+
+        image.decoding = "async";
 
 
         image.addEventListener("error", () => {
@@ -951,6 +1036,9 @@
           image.remove();
 
         });
+
+
+        image.src = photoURL;
 
 
         card.appendChild(image);
@@ -1040,6 +1128,8 @@
 
   /* =======================================
      12. LATEST ANNOUNCEMENTS
+
+     Display a maximum of three items.
   ======================================== */
 
   function renderAnnouncements() {
@@ -1056,7 +1146,15 @@
 
       Array.isArray(CONFIG.announcements)
 
-        ? CONFIG.announcements.filter(item => item.title)
+        ? CONFIG.announcements.filter(item =>
+
+            item &&
+
+            typeof item === "object" &&
+
+            text(item.title)
+
+          )
 
         : [];
 
@@ -1077,6 +1175,7 @@
 
 
     announcements.slice(0, 3).forEach(item => {
+
 
       const row = createNode(
 
@@ -1115,7 +1214,8 @@
       const href = safeURL(item.href);
 
 
-      if (href) {
+      if (href || item.page) {
+
 
         const link = createNode(
 
@@ -1126,7 +1226,14 @@
         );
 
 
-        link.href = href;
+        link.href = href || "#";
+
+
+        if (item.page) {
+
+          link.dataset.page = item.page;
+
+        }
 
 
         link.setAttribute(
@@ -1174,14 +1281,14 @@
 
     const description =
 
-      information.description || "";
+      text(information.description);
 
 
     const shouldShow =
 
       featureEnabled("showPublication") &&
 
-      description.trim().length > 0;
+      description.length > 0;
 
 
     setVisible(
@@ -1250,6 +1357,8 @@
     );
 
 
+    /* Google Maps Link */
+
     const mapLink =
 
       getElement("venueMapLink") ||
@@ -1281,6 +1390,8 @@
     }
 
 
+    /* Destination Image */
+
     const visual =
 
       document.querySelector(".venue-visual");
@@ -1291,37 +1402,53 @@
       safeURL(venue.destinationImage);
 
 
-    if (visual && imageURL) {
-
-      const image = new Image();
+    if (!visual) return;
 
 
-      image.onload = () => {
+    function useFallback() {
 
-        visual.style.backgroundImage =
+      visual.style.backgroundImage =
 
-          `linear-gradient(
-             0deg,
-             rgba(9,24,46,.75),
-             rgba(9,24,46,.05) 80%
-           ),
-           url(${JSON.stringify(imageURL)})`;
-
-      };
-
-
-      image.onerror = () => {
-
-        visual.style.backgroundImage =
-
-          "linear-gradient(135deg,#263b53,#102340)";
-
-      };
-
-
-      image.src = imageURL;
+        "linear-gradient(135deg,#263b53,#102340)";
 
     }
+
+
+    if (!imageURL) {
+
+      useFallback();
+
+      return;
+
+    }
+
+
+    const image = new Image();
+
+
+    image.onload = () => {
+
+      visual.style.backgroundImage =
+
+        `linear-gradient(
+
+           0deg,
+
+           rgba(9,24,46,.75),
+
+           rgba(9,24,46,.05) 80%
+
+         ),
+
+         url(${JSON.stringify(imageURL)})`;
+
+    };
+
+
+    image.onerror = useFallback;
+
+
+    image.src = imageURL;
 
   }
 
@@ -1342,6 +1469,7 @@
 
   }) {
 
+
     const grid = getElement(gridId);
 
     if (!grid) return;
@@ -1352,7 +1480,15 @@
 
     const organizations = Array.isArray(data)
 
-      ? data
+      ? data.filter(item =>
+
+          item &&
+
+          typeof item === "object" &&
+
+          text(item.name)
+
+        )
 
       : [];
 
@@ -1374,9 +1510,11 @@
 
     organizations.forEach(item => {
 
+
       const logoURL = safeURL(item.logo);
 
-      if (!item.name || !logoURL) return;
+
+      if (!logoURL) return;
 
 
       const card = createNode(
@@ -1390,11 +1528,12 @@
 
       const image = createNode("img");
 
-      image.src = logoURL;
 
       image.alt = item.name;
 
       image.loading = "lazy";
+
+      image.decoding = "async";
 
 
       image.addEventListener("error", () => {
@@ -1427,13 +1566,16 @@
 
       if (website) {
 
+
         const link = createNode("a");
+
 
         link.href = website;
 
         link.target = "_blank";
 
         link.rel = "noopener noreferrer";
+
 
         link.setAttribute(
 
@@ -1448,7 +1590,9 @@
 
         card.appendChild(link);
 
+
       } else {
+
 
         card.appendChild(image);
 
@@ -1458,6 +1602,9 @@
       card.appendChild(name);
 
       grid.appendChild(card);
+
+
+      image.src = logoURL;
 
     });
 
@@ -1508,7 +1655,74 @@
 
 
   /* =======================================
-     16. INITIALIZE HOME PAGE
+     16. SYNCHRONIZE HOME PAGE LINKS
+  ======================================== */
+
+  function synchronizeHomeLinks() {
+
+
+    /* Correct the main Submit Abstract links */
+
+    document.querySelectorAll('a[data-page="submit"]')
+
+      .forEach(link => {
+
+        link.href = LAYOUT.siteURL(
+
+          "portal/abstracts.html"
+
+        );
+
+      });
+
+
+    /* Correct the Submission Guidelines links */
+
+    document.querySelectorAll('a[data-page="guidelines"]')
+
+      .forEach(link => {
+
+        link.href = LAYOUT.siteURL(
+
+          "submission.html#guidelines"
+
+        );
+
+      });
+
+
+    /* Correct the View Programme links */
+
+    document.querySelectorAll('a[data-page="programme"]')
+
+      .forEach(link => {
+
+        link.href = LAYOUT.siteURL(
+
+          "programme.html"
+
+        );
+
+      });
+
+
+    /* Synchronize page availability with layout.js */
+
+    if (
+
+      typeof LAYOUT.synchronizePageLinks === "function"
+
+    ) {
+
+      LAYOUT.synchronizePageLinks(document);
+
+    }
+
+  }
+
+
+  /* =======================================
+     17. INITIALIZE HOME PAGE
   ======================================== */
 
   function initializeHome() {
@@ -1537,6 +1751,11 @@
 
     renderSponsors();
 
+
+    /* Final link synchronization */
+
+    synchronizeHomeLinks();
+
   }
 
 
@@ -1557,5 +1776,6 @@
     initializeHome();
 
   }
+
 
 })();
