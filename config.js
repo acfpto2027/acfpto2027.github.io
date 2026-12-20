@@ -516,7 +516,7 @@ window.ACFPTO_CONFIG = {
 
       href: "programme.html",
 
-      ready: false
+      ready: true
 
     },
 
