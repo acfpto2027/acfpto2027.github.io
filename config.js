@@ -614,7 +614,7 @@ window.ACFPTO_CONFIG = {
 
       href: "contact.html",
 
-      ready: false
+      ready: true
 
     },
 
