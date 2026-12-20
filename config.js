@@ -540,7 +540,7 @@ window.ACFPTO_CONFIG = {
 
       href: "submission.html#guidelines",
 
-      ready: false
+      ready: true
 
     },
 
