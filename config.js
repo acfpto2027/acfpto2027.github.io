@@ -437,7 +437,7 @@ window.ACFPTO_CONFIG = {
 
       href: "about.html",
 
-      ready: false
+      ready: true
 
     },
 
