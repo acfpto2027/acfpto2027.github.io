@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>About the Conference | ACFPTO 2027</title>
+
+  <meta name="description"
+        content="About the 13th Asian Conference on Fixed Point Theory and Optimization, hosted by Thammasat University.">
+
+  <meta name="theme-color" content="#12161c">
+
+  <!-- Google Fonts -->
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <!-- Shared files -->
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="config.js" defer></script>
+
+  <script src="layout.js" defer></script>
+
+  <!-- About page styles -->
+
+  <style>
+
+    .about-page {
+      --about-navy: #102340;
+      --about-gold: #f4c542;
+      --about-text: #475569;
+      --about-line: #e2e6eb;
+      --about-ivory: #f5f4ef;
+      background: #ffffff;
+      color: var(--about-navy);
+    }
+
+    .about-page h1,
+    .about-page h2,
+    .about-page h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    /* PAGE BANNER */
+
+    .about-banner {
+      position: relative;
+      background: var(--about-navy);
+      color: #ffffff;
+      padding: 42px 0 64px;
+      overflow: hidden;
+    }
+
+    .about-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #c1ccda;
+      margin-bottom: 36px;
+    }
+
+    .about-breadcrumb a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .about-breadcrumb a:hover {
+      color: var(--about-gold);
+    }
+
+    .about-banner h1 {
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.15;
+      margin: 0 0 20px;
+    }
+
+    .about-banner-name {
+      max-width: 760px;
+      font-size: clamp(16px, 2vw, 21px);
+      line-height: 1.7;
+      color: #d5dce6;
+      margin: 0;
+    }
+
+    .about-banner-line {
+      width: 54px;
+      height: 4px;
+      background: var(--about-gold);
+      margin: 0 0 25px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .about-section {
+      padding: 80px 0;
+    }
+
+    .about-heading {
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      margin: 0 0 25px;
+    }
+
+    .about-heading::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 3px;
+      margin-top: 18px;
+      background: var(--about-gold);
+    }
+
+    .about-text {
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--about-text);
+      margin: 0 0 20px;
+    }
+
+    /* CONFERENCE OVERVIEW */
+
+    .about-overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    /* CONFERENCE AT A GLANCE */
+
+    .about-facts {
+      background: #f3f5f7;
+      padding: 30px;
+      border-top: 3px solid var(--about-navy);
+    }
+
+    .about-facts h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 0 15px;
+      line-height: 1.4;
+    }
+
+    .about-fact {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 15px;
+      padding: 20px 0;
+      border-bottom: 1px solid #dce1e7;
+    }
+
+    .about-fact:last-child {
+      border-bottom: none;
+      padding-bottom: 5px;
+    }
+
+    .about-fact svg {
+      width: 23px;
+      height: 23px;
+      color: var(--about-navy);
+    }
+
+    .about-fact-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #66758a;
+      margin-bottom: 6px;
+    }
+
+    .about-fact-value {
+      display: block;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    /* CONFERENCE OBJECTIVES */
+
+    .about-objectives {
+      border-top: 1px solid var(--about-line);
+    }
+
+    .about-objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 35px;
+      margin-top: 42px;
+    }
+
+    .about-objective {
+      padding: 0 30px 0 0;
+      border-right: 1px solid var(--about-line);
+    }
+
+    .about-objective:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .about-objective-icon {
+      display: flex;
+      width: 50px;
+      height: 50px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      background: #f0f3f7;
+      color: var(--about-navy);
+    }
+
+    .about-objective-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .about-objective h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+
+    .about-objective p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--about-text);
+      margin: 0;
+    }
+
+    /* HOST ORGANIZATION */
+
+    .about-host-section {
+      background: var(--about-ivory);
+    }
+
+    .about-host-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-host-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #657083;
+      margin: 0 0 18px;
+    }
+
+    .about-host-name {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.035em;
+      margin: 0 0 15px;
+    }
+
+    .about-host-faculty {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--about-text);
+      margin: 0 0 7px;
+    }
+
+    .about-university {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--about-navy);
+      margin: 0;
+    }
+
+    .about-host-description {
+      border-left: 3px solid var(--about-gold);
+      padding-left: 25px;
+    }
+
+    .about-host-description p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--about-text);
+      margin: 0 0 20px;
+    }
+
+    /* LINKS */
+
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--about-navy);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--about-gold);
+      padding: 8px 0;
+      transition: color 0.2s;
+    }
+
+    .about-link:hover {
+      color: #9b761c;
+    }
+
+    .about-link svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .about-overview-grid,
+      .about-host-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .about-section {
+        padding: 55px 0;
+      }
+
+      .about-objectives-grid {
+        gap: 22px;
+      }
+
+      .about-objective {
+        padding-right: 20px;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .about-banner {
+        padding: 28px 0 40px;
+      }
+
+      .about-breadcrumb {
+        font-size: 12px;
+        margin-bottom: 24px;
+      }
+
+      .about-banner h1 {
+        font-size: 34px;
+      }
+
+      .about-banner-name {
+        font-size: 15px;
+      }
+
+      .about-section {
+        padding: 42px 0;
+      }
+
+      .about-heading {
+        margin-bottom: 22px;
+      }
+
+      .about-text {
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .about-facts {
+        padding: 23px;
+      }
+
+      .about-objectives-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .about-objective {
+        border-right: none;
+        border-bottom: 1px solid var(--about-line);
+        padding: 0 0 25px;
+      }
+
+      .about-objective:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .about-objective-icon {
+        margin-bottom: 14px;
+      }
+
+      .about-host-description {
+        padding-left: 18px;
+      }
+
+      .about-host-grid {
+        gap: 28px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body id="top">
+
+  <!-- Shared header -->
+
+  <div id="siteHeader"></div>
+
+  <main class="about-page">
+
+    <!-- =====================================
+         PAGE BANNER
+    ====================================== -->
+
+    <section class="about-banner">
+
+      <div class="container">
+
+        <nav class="about-breadcrumb"
+             aria-label="Breadcrumb">
+
+          <a href="index.html">Home</a>
+
+          <span aria-hidden="true">/</span>
+
+          <span aria-current="page">About</span>
+
+        </nav>
+
+        <div class="about-banner-line"></div>
+
+        <h1>About the Conference</h1>
+
+        <p class="about-banner-name">
+
+          The 13th Asian Conference on
+          Fixed Point Theory and Optimization
+          (ACFPTO 2027)
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         ABOUT ACFPTO
+    ====================================== -->
+
+    <section class="about-section">
+
+      <div class="container about-overview-grid">
+
+        <article>
+
+          <h2 class="about-heading">
+            About ACFPTO
+          </h2>
+
+          <p class="about-text">
+
+            The Asian Conference on Fixed Point Theory
+            and Optimization (ACFPTO) provides an
+            international academic forum for researchers,
+            academics and graduate students to present
+            their research, exchange ideas and discuss
+            recent developments in fixed point theory,
+            optimization and related areas of mathematics.
+
+          </p>
+
+          <p class="about-text">
+
+            The 13th edition of the conference,
+            ACFPTO 2027, will be held in Ayutthaya,
+            Thailand, from 25 to 27 March 2027,
+            hosted by the Department of Mathematics
+            and Statistics, Faculty of Science and
+            Technology, Thammasat University.
+
+          </p>
+
+          <p class="about-text">
+
+            The conference aims to strengthen academic
+            networks and encourage collaboration among
+            researchers working on both theoretical
+            developments and practical applications.
+
+          </p>
+
+          <a class="about-link"
+             href="index.html#conference-topics">
+
+            Explore Conference Topics
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <path d="M5 12h14m-6-6 6 6-6 6"/>
+
+            </svg>
+
+          </a>
+
+        </article>
+
+
+        <!-- Conference at a glance -->
+
+        <aside class="about-facts">
+
+          <h2>Conference at a Glance</h2>
+
+          <!-- Date -->
+
+          <div class="about-fact">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <rect x="3" y="5"
+                    width="18" height="16" rx="2"/>
+
+              <path d="M16 3v4M8 3v4M3 10h18"/>
+
+            </svg>
+
+            <div>
+
+              <span class="about-fact-label">
+                Conference Dates
+              </span>
+
+              <span class="about-fact-value"
+                    id="aboutConferenceDate">
+
+                25–27 March 2027
+
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- Venue -->
+
+          <div class="about-fact">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+
+              <circle cx="12" cy="10" r="3"/>
+
+            </svg>
+
+            <div>
+
+              <span class="about-fact-label">
+                Venue
+              </span>
+
+              <span class="about-fact-value"
+                    id="aboutVenueName">
+
+                The Cavalli Casa Resort
+
+              </span>
+
+              <span class="about-fact-value">
+                Ayutthaya, Thailand
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- Host -->
+
+          <div class="about-fact">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <path d="m2 10 10-5 10 5-10 5-10-5Z"/>
+
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+
+              <path d="M22 10v7"/>
+
+            </svg>
+
+            <div>
+
+              <span class="about-fact-label">
+                Hosted by
+              </span>
+
+              <span class="about-fact-value">
+                Thammasat University
+              </span>
+
+            </div>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         CONFERENCE OBJECTIVES
+    ====================================== -->
+
+    <section class="about-section about-objectives">
+
+      <div class="container">
+
+        <h2 class="about-heading">
+          Conference Objectives
+        </h2>
+
+        <div class="about-objectives-grid">
+
+          <!-- Objective 1 -->
+
+          <article class="about-objective">
+
+            <div class="about-objective-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+                         8.4 8.4 0 0 1-4-.9L3 21l1.9-5.5
+                         a8.4 8.4 0 0 1-.9-4A8.5 8.5 0 0 1
+                         12.5 3h.5a8.5 8.5 0 0 1 8 8Z"/>
+
+              </svg>
+
+            </div>
+
+            <h3>Knowledge Exchange</h3>
+
+            <p>
+
+              To provide a platform for sharing recent
+              research findings, mathematical methods
+              and new developments in fixed point theory
+              and optimization.
+
+            </p>
+
+          </article>
+
+
+          <!-- Objective 2 -->
+
+          <article class="about-objective">
+
+            <div class="about-objective-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <rect x="9" y="2" width="6" height="6"/>
+
+                <rect x="2" y="16" width="6" height="6"/>
+
+                <rect x="16" y="16" width="6" height="6"/>
+
+                <path d="M12 8v4M5 16v-4h14v4"/>
+
+              </svg>
+
+            </div>
+
+            <h3>Research Collaboration</h3>
+
+            <p>
+
+              To promote international collaboration
+              and strengthen academic networks among
+              researchers and institutions across
+              different areas of mathematics.
+
+            </p>
+
+          </article>
+
+
+          <!-- Objective 3 -->
+
+          <article class="about-objective">
+
+            <div class="about-objective-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M12 7c-3-3-7-3-10-2v15
+                         c4-1 7-1 10 2
+                         3-3 6-3 10-2V5
+                         c-3-1-7-1-10 2Z"/>
+
+                <path d="M12 7v15"/>
+
+              </svg>
+
+            </div>
+
+            <h3>Academic Development</h3>
+
+            <p>
+
+              To support early-career researchers and
+              graduate students through academic
+              discussions, research presentations
+              and professional networking.
+
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         HOST ORGANIZATION
+    ====================================== -->
+
+    <section class="about-section about-host-section">
+
+      <div class="container about-host-grid">
+
+        <div>
+
+          <p class="about-host-label">
+            Hosted by
+          </p>
+
+          <h2 class="about-host-name">
+
+            Department of Mathematics
+            and Statistics
+
+          </h2>
+
+          <p class="about-host-faculty">
+            Faculty of Science and Technology
+          </p>
+
+          <p class="about-university">
+            Thammasat University
+          </p>
+
+        </div>
+
+        <div class="about-host-description">
+
+          <p>
+
+            The Department of Mathematics and Statistics,
+            Thammasat University, is pleased to welcome
+            researchers and participants to ACFPTO 2027
+            in Ayutthaya, Thailand.
+
+          </p>
+
+          <a class="about-link"
+             href="committee.html"
+             data-page="committee">
+
+            Organizing Committee
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <path d="M5 12h14m-6-6 6 6-6 6"/>
+
+            </svg>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- Shared footer -->
+
+  <div id="siteFooter"></div>
+
+
+  <!-- Load shared conference information -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const config = window.ACFPTO_CONFIG;
+
+      if (!config) return;
+
+      const dateElement =
+        document.getElementById("aboutConferenceDate");
+
+      const venueElement =
+        document.getElementById("aboutVenueName");
+
+      if (config.conference && config.conference.dateLabel) {
+
+        dateElement.textContent =
+          config.conference.dateLabel;
+
+      }
+
+      if (config.venue && config.venue.name) {
+
+        venueElement.textContent =
+          config.venue.name;
+
+      }
+
+    });
+
+  </script>
+
+</body>
+
+</html>
