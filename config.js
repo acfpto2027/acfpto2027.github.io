@@ -527,7 +527,7 @@ window.ACFPTO_CONFIG = {
 
       href: "speakers.html",
 
-      ready: false
+      ready: true
 
     },
 
