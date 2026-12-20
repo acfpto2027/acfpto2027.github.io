@@ -590,7 +590,7 @@ window.ACFPTO_CONFIG = {
 
       href: "venue.html#accommodation",
 
-      ready: false
+      ready: true
 
     },
 
@@ -601,7 +601,7 @@ window.ACFPTO_CONFIG = {
 
       href: "venue.html#transportation",
 
-      ready: false
+      ready: true
 
     },
 
