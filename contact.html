@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,7 +11,7 @@
   <title>Contact Us | ACFPTO 2027</title>
 
   <meta name="description"
-        content="Contact the ACFPTO 2027 organizing committee for conference information, registration, abstract submission and travel enquiries.">
+        content="Contact the ACFPTO 2027 Conference Secretariat at Thammasat University.">
 
   <!-- SHARED STYLES -->
 
@@ -30,7 +29,7 @@
       --ct-gold: #ddb56b;
       --ct-light-gold: #ffe097;
       --ct-dark-gold: #916624;
-      --ct-ivory: #faf8f3;
+      --ct-ivory: #f8f6f1;
       --ct-border: #e2ddd3;
       --ct-muted: #647084;
 
@@ -118,107 +117,121 @@
     ===================================== */
 
     .ct-content {
-      padding: 55px 0 75px;
-    }
-
-    .ct-section {
-      margin-bottom: 50px;
-      scroll-margin-top: 120px;
-    }
-
-    .ct-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .ct-section-heading {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 25px;
-    }
-
-    .ct-section-heading h2 {
-      color: var(--ct-navy);
-      font-family: inherit;
-      font-size: clamp(25px, 3vw, 33px);
-      line-height: 1.3;
-      font-weight: 750;
-      letter-spacing: -0.6px;
-      margin: 0;
-    }
-
-    .ct-section-heading::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--ct-border);
+      padding: 60px 0 75px;
     }
 
     /* =====================================
-       CONFERENCE SECRETARIAT
+       CONTACT CARD
     ===================================== */
 
     .ct-secretariat {
-      display: grid;
-      grid-template-columns: 72px minmax(0, 1fr);
-      align-items: start;
-      gap: 27px;
-      padding: 36px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 42px 46px;
       background: #ffffff;
       border: 1px solid var(--ct-border);
-      border-top: 3px solid var(--ct-gold);
-    }
-
-    .ct-secretariat-icon {
-      display: grid;
-      place-items: center;
-      width: 72px;
-      height: 72px;
-      background: #f4eee2;
-      color: var(--ct-dark-gold);
-    }
-
-    .ct-secretariat-icon svg {
-      width: 35px;
-      height: 35px;
+      border-top: 4px solid var(--ct-gold);
     }
 
     .ct-secretariat h2 {
       color: var(--ct-navy);
       font-family: inherit;
-      font-size: clamp(24px, 3vw, 31px);
+      font-size: clamp(26px, 3vw, 34px);
       font-weight: 750;
       line-height: 1.3;
-      letter-spacing: -0.5px;
-      margin: 0 0 9px;
+      letter-spacing: -0.7px;
+      margin: 0 0 25px;
     }
 
-    .ct-secretariat-description {
+    .ct-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* =====================================
+       HOST INSTITUTION
+    ===================================== */
+
+    .ct-institution {
+      min-width: 0;
+    }
+
+    .ct-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      background: #f4eee2;
+      color: var(--ct-dark-gold);
+      margin-bottom: 20px;
+    }
+
+    .ct-icon svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .ct-department {
+      color: var(--ct-navy);
+      font-size: 20px;
+      font-weight: 750;
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+
+    .ct-faculty {
       color: var(--ct-muted);
-      font-size: 14px;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .ct-university {
+      color: var(--ct-dark-gold);
+      font-size: 17px;
+      font-weight: 700;
       line-height: 1.7;
-      margin: 0 0 24px;
+      margin: 0;
+    }
+
+    .ct-country {
+      color: var(--ct-muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* =====================================
+       EMAIL CONTACT
+    ===================================== */
+
+    .ct-email-panel {
+      min-width: 0;
+      border-left: 1px solid var(--ct-border);
+      padding-left: 40px;
     }
 
     .ct-email-label {
       color: var(--ct-dark-gold);
       text-transform: uppercase;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       letter-spacing: 1.3px;
-      margin: 0 0 7px;
+      margin: 0 0 9px;
     }
 
     .ct-email-address {
       display: inline-block;
       color: var(--ct-navy);
-      font-size: clamp(20px, 3vw, 30px);
+      font-size: clamp(19px, 2.3vw, 25px);
       font-weight: 750;
-      line-height: 1.4;
-      letter-spacing: -0.5px;
+      line-height: 1.5;
+      letter-spacing: -0.4px;
       text-decoration: none;
       overflow-wrap: anywhere;
-      margin: 0 0 24px;
+      margin: 0 0 25px;
     }
 
     .ct-email-address:hover {
@@ -240,19 +253,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       min-height: 46px;
-      padding: 13px 21px;
+      padding: 13px 19px;
+
       background: var(--ct-navy);
       color: #ffffff;
+
       text-decoration: none;
       border: 1px solid var(--ct-navy);
       border-radius: 0;
+
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
       line-height: 1.4;
+
       cursor: pointer;
+      transition: background 0.2s ease,
+                  color 0.2s ease,
+                  border-color 0.2s ease;
     }
 
     .ct-button:hover {
@@ -264,7 +284,7 @@
     .ct-button-outline {
       background: transparent;
       color: var(--ct-navy);
-      border-color: #ccd0d5;
+      border-color: #d4d5d8;
     }
 
     .ct-button-outline:hover {
@@ -280,17 +300,21 @@
     }
 
     .ct-button:focus-visible,
-    .ct-text-link:focus-visible,
-    .ct-email-address:focus-visible {
-      outline: 2px solid var(--ct-dark-gold);
+    .ct-email-address:focus-visible,
+    .ct-breadcrumb a:focus-visible {
+      outline: 2px solid var(--ct-gold);
       outline-offset: 4px;
     }
+
+    /* =====================================
+       COPY EMAIL STATUS
+    ===================================== */
 
     .ct-copy-status {
       color: var(--ct-dark-gold);
       font-size: 13px;
-      line-height: 1.5;
-      margin: 10px 0 0;
+      line-height: 1.6;
+      margin: 12px 0 0;
     }
 
     .ct-copy-status:empty {
@@ -298,147 +322,26 @@
     }
 
     /* =====================================
-       CONFERENCE ENQUIRIES
-    ===================================== */
-
-    .ct-enquiry-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .ct-enquiry-card {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      min-width: 0;
-      padding: 25px 22px;
-      background: #ffffff;
-      border: 1px solid var(--ct-border);
-    }
-
-    .ct-enquiry-icon {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      color: var(--ct-dark-gold);
-      background: #f4eee2;
-      margin-bottom: 18px;
-    }
-
-    .ct-enquiry-icon svg {
-      width: 24px;
-      height: 24px;
-    }
-
-    .ct-enquiry-card h3 {
-      color: var(--ct-navy);
-      font-family: inherit;
-      font-size: 18px;
-      font-weight: 750;
-      line-height: 1.4;
-      margin: 0 0 11px;
-    }
-
-    .ct-enquiry-card p {
-      color: var(--ct-muted);
-      font-size: 13px;
-      line-height: 1.75;
-      margin: 0 0 20px;
-    }
-
-    .ct-text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--ct-navy);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1px solid var(--ct-gold);
-      padding-bottom: 5px;
-      margin-top: auto;
-    }
-
-    .ct-text-link:hover {
-      color: var(--ct-dark-gold);
-    }
-
-    .ct-text-link svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    /* =====================================
-       HOST INSTITUTION
-    ===================================== */
-
-    .ct-host {
-      display: grid;
-      grid-template-columns: 65px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-      background: var(--ct-navy);
-      color: #ffffff;
-      padding: 35px;
-      border-top: 3px solid var(--ct-gold);
-    }
-
-    .ct-host-icon {
-      display: grid;
-      place-items: center;
-      width: 65px;
-      height: 65px;
-      background: rgba(221,181,107,0.12);
-      color: var(--ct-light-gold);
-    }
-
-    .ct-host-icon svg {
-      width: 34px;
-      height: 34px;
-    }
-
-    .ct-host-label {
-      color: var(--ct-light-gold);
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .ct-host h2 {
-      color: #ffffff;
-      font-family: inherit;
-      font-size: clamp(22px, 3vw, 30px);
-      font-weight: 750;
-      line-height: 1.35;
-      letter-spacing: -0.4px;
-      margin: 0 0 13px;
-    }
-
-    .ct-host p {
-      color: #d4deed;
-      font-size: 15px;
-      line-height: 1.75;
-      margin: 0;
-    }
-
-    .ct-host-university {
-      color: var(--ct-light-gold);
-      font-weight: 700;
-    }
-
-    /* =====================================
        TABLET
     ===================================== */
 
-    @media (max-width: 1000px) {
+    @media (max-width: 900px) {
 
-      .ct-enquiry-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .ct-secretariat {
+        padding: 32px;
+      }
+
+      .ct-contact-grid {
+        gap: 25px;
+      }
+
+      .ct-email-panel {
+        padding-left: 25px;
+      }
+
+      .ct-button {
+        font-size: 13px;
+        padding: 12px 15px;
       }
 
     }
@@ -447,7 +350,7 @@
        MOBILE
     ===================================== */
 
-    @media (max-width: 600px) {
+    @media (max-width: 700px) {
 
       .ct-container {
         width: calc(100% - 36px);
@@ -473,132 +376,93 @@
       }
 
       .ct-content {
-        padding: 34px 0 45px;
-      }
-
-      .ct-section {
-        margin-bottom: 35px;
-      }
-
-      .ct-section-heading {
-        margin-bottom: 19px;
-        gap: 12px;
-      }
-
-      .ct-section-heading h2 {
-        font-size: 25px;
+        padding: 32px 0 45px;
       }
 
       .ct-secretariat {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 23px 19px;
-      }
-
-      .ct-secretariat-icon {
-        width: 48px;
-        height: 48px;
-      }
-
-      .ct-secretariat-icon svg {
-        width: 26px;
-        height: 26px;
+        padding: 26px 22px;
       }
 
       .ct-secretariat h2 {
-        font-size: 23px;
+        font-size: 25px;
+        margin-bottom: 25px;
       }
 
-      .ct-secretariat-description {
-        font-size: 13px;
-        margin-bottom: 20px;
+      .ct-contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
       }
 
-      .ct-email-address {
-        font-size: 23px;
-        letter-spacing: -0.6px;
-        margin-bottom: 19px;
-      }
-
-      .ct-actions {
-        gap: 8px;
-      }
-
-      .ct-button {
-        padding: 12px 15px;
-        font-size: 12px;
-        min-height: 44px;
-      }
-
-      .ct-button svg {
-        width: 15px;
-        height: 15px;
-      }
-
-      .ct-enquiry-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .ct-enquiry-card {
-        padding: 17px 13px;
-      }
-
-      .ct-enquiry-icon {
-        width: 37px;
-        height: 37px;
+      .ct-icon {
+        width: 45px;
+        height: 45px;
         margin-bottom: 15px;
       }
 
-      .ct-enquiry-icon svg {
-        width: 21px;
-        height: 21px;
+      .ct-icon svg {
+        width: 24px;
+        height: 24px;
       }
 
-      .ct-enquiry-card h3 {
-        font-size: 16px;
+      .ct-department {
+        font-size: 18px;
         margin-bottom: 9px;
       }
 
-      .ct-enquiry-card p {
-        font-size: 12px;
-        margin-bottom: 15px;
+      .ct-faculty,
+      .ct-country {
+        font-size: 14px;
       }
 
-      .ct-text-link {
-        font-size: 12px;
+      .ct-university {
+        font-size: 16px;
       }
 
-      .ct-host {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 25px 22px;
+      .ct-email-panel {
+        border-left: 0;
+        border-top: 1px solid var(--ct-border);
+        padding-left: 0;
+        padding-top: 25px;
       }
 
-      .ct-host-icon {
-        width: 47px;
-        height: 47px;
+      .ct-email-address {
+        font-size: 21px;
+        margin-bottom: 20px;
       }
 
-      .ct-host-icon svg {
-        width: 26px;
-        height: 26px;
+      .ct-actions {
+        gap: 9px;
       }
 
-      .ct-host h2 {
-        font-size: 22px;
-      }
-
-      .ct-host p {
+      .ct-button {
+        min-height: 46px;
+        padding: 12px 15px;
         font-size: 13px;
       }
 
     }
 
-    @media (max-width: 340px) {
+    @media (max-width: 360px) {
 
-      .ct-enquiry-grid {
+      .ct-secretariat {
+        padding: 22px 17px;
+      }
+
+      .ct-actions {
+        display: grid;
         grid-template-columns: 1fr;
+      }
+
+      .ct-button {
+        width: 100%;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .ct-button {
+        transition: none;
       }
 
     }
@@ -630,9 +494,9 @@
 
           <a href="index.html">Home</a>
 
-          <span>/</span>
+          <span aria-hidden="true">/</span>
 
-          <span>Contact</span>
+          <span aria-current="page">Contact</span>
 
         </nav>
 
@@ -657,46 +521,99 @@
     </section>
 
     <!-- =====================================
-         MAIN CONTENT
+         CONFERENCE SECRETARIAT
     ====================================== -->
 
     <div class="ct-container ct-content">
 
-      <!-- CONFERENCE SECRETARIAT -->
+      <section class="ct-secretariat"
+               id="secretariat"
+               aria-labelledby="secretariatHeading">
 
-      <section class="ct-section" id="secretariat">
+        <h2 id="secretariatHeading">
 
-        <div class="ct-secretariat">
+          Conference Secretariat
 
-          <div class="ct-secretariat-icon">
+        </h2>
 
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.6"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 aria-hidden="true">
+        <div class="ct-contact-grid">
 
-              <rect x="3" y="5"
-                    width="18" height="14"
-                    rx="1"></rect>
+          <!-- HOST INSTITUTION -->
 
-              <path d="m3 6 9 7 9-7"></path>
+          <div class="ct-institution"
+               id="host">
 
-            </svg>
+            <div class="ct-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.6"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="m2 9 10-6 10 6H2Z"></path>
+
+                <path d="M4 21h16M3 18h18"></path>
+
+                <path d="M6 9v9M10 9v9M14 9v9M18 9v9"></path>
+
+              </svg>
+
+            </div>
+
+            <h3 class="ct-department">
+
+              Department of Mathematics
+              and Statistics
+
+            </h3>
+
+            <p class="ct-faculty">
+
+              Faculty of Science and Technology
+
+            </p>
+
+            <p class="ct-university">
+
+              Thammasat University
+
+            </p>
+
+            <p class="ct-country">
+
+              Thailand
+
+            </p>
 
           </div>
 
-          <div>
+          <!-- OFFICIAL EMAIL -->
 
-            <h2>Conference Secretariat</h2>
+          <div class="ct-email-panel">
 
-            <p class="ct-secretariat-description">
+            <div class="ct-icon">
 
-              ACFPTO 2027 Organizing Committee
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.6"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
 
-            </p>
+                <rect x="3" y="5"
+                      width="18"
+                      height="14"
+                      rx="1"></rect>
+
+                <path d="m3 6 9 7 9-7"></path>
+
+              </svg>
+
+            </div>
 
             <div class="ct-email-label">
 
@@ -713,6 +630,8 @@
             </a>
 
             <div class="ct-actions">
+
+              <!-- SEND EMAIL -->
 
               <a class="ct-button"
                  href="mailto:acfpto2027@gmail.com?subject=ACFPTO%202027%20-%20General%20Enquiry">
@@ -733,6 +652,8 @@
 
               </a>
 
+              <!-- COPY EMAIL -->
+
               <button type="button"
                       class="ct-button ct-button-outline"
                       id="copyEmailButton">
@@ -746,7 +667,8 @@
                      aria-hidden="true">
 
                   <rect x="8" y="8"
-                        width="12" height="12"
+                        width="12"
+                        height="12"
                         rx="1"></rect>
 
                   <path d="M16 8V4H4v12h4"></path>
@@ -774,288 +696,6 @@
 
       </section>
 
-      <!-- =====================================
-           CONFERENCE ENQUIRIES
-      ====================================== -->
-
-      <section class="ct-section" id="enquiries">
-
-        <div class="ct-section-heading">
-
-          <h2>Conference Enquiries</h2>
-
-        </div>
-
-        <div class="ct-enquiry-grid">
-
-          <!-- GENERAL ENQUIRIES -->
-
-          <article class="ct-enquiry-card">
-
-            <div class="ct-enquiry-icon">
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.6"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <circle cx="12" cy="12" r="9"></circle>
-
-                <path d="M12 11v5M12 7h.01"></path>
-
-              </svg>
-
-            </div>
-
-            <h3>General Enquiries</h3>
-
-            <p>
-              General information about the conference,
-              organizing committee and programme.
-            </p>
-
-            <a class="ct-text-link"
-               href="mailto:acfpto2027@gmail.com?subject=ACFPTO%202027%20-%20General%20Enquiry">
-
-              Contact Us
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <path d="M7 17 17 7M7 7h10v10"></path>
-
-              </svg>
-
-            </a>
-
-          </article>
-
-          <!-- ABSTRACT SUBMISSION -->
-
-          <article class="ct-enquiry-card">
-
-            <div class="ct-enquiry-icon">
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.6"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <path d="M14 2H5v20h14V7Z"></path>
-
-                <path d="M14 2v5h5M8 12h8M8 16h8"></path>
-
-              </svg>
-
-            </div>
-
-            <h3>Abstract Submission</h3>
-
-            <p>
-              Submission guidelines, abstract review,
-              presentation and acceptance enquiries.
-            </p>
-
-            <a class="ct-text-link"
-               href="mailto:acfpto2027@gmail.com?subject=ACFPTO%202027%20-%20Abstract%20Submission">
-
-              Contact Us
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <path d="M7 17 17 7M7 7h10v10"></path>
-
-              </svg>
-
-            </a>
-
-          </article>
-
-          <!-- REGISTRATION AND PAYMENT -->
-
-          <article class="ct-enquiry-card">
-
-            <div class="ct-enquiry-icon">
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.6"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <rect x="2" y="5"
-                      width="20" height="14"
-                      rx="2"></rect>
-
-                <path d="M2 10h20M6 15h4"></path>
-
-              </svg>
-
-            </div>
-
-            <h3>Registration & Payment</h3>
-
-            <p>
-              Registration fees, payment instructions,
-              registration status and related enquiries.
-            </p>
-
-            <a class="ct-text-link"
-               href="mailto:acfpto2027@gmail.com?subject=ACFPTO%202027%20-%20Registration%20and%20Payment">
-
-              Contact Us
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <path d="M7 17 17 7M7 7h10v10"></path>
-
-              </svg>
-
-            </a>
-
-          </article>
-
-          <!-- VENUE AND TRAVEL -->
-
-          <article class="ct-enquiry-card">
-
-            <div class="ct-enquiry-icon">
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.6"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-
-                <circle cx="12" cy="10" r="2.5"></circle>
-
-              </svg>
-
-            </div>
-
-            <h3>Venue & Travel</h3>
-
-            <p>
-              Conference venue, accommodation, travel
-              and invitation letter enquiries.
-            </p>
-
-            <a class="ct-text-link"
-               href="mailto:acfpto2027@gmail.com?subject=ACFPTO%202027%20-%20Venue%20and%20Travel">
-
-              Contact Us
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <path d="M7 17 17 7M7 7h10v10"></path>
-
-              </svg>
-
-            </a>
-
-          </article>
-
-        </div>
-
-      </section>
-
-      <!-- =====================================
-           HOST INSTITUTION
-      ====================================== -->
-
-      <section class="ct-section" id="host">
-
-        <div class="ct-host">
-
-          <div class="ct-host-icon">
-
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.6"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 aria-hidden="true">
-
-              <path d="m2 9 10-6 10 6H2ZM4 21h16M3 18h18M6 9v9M10 9v9M14 9v9M18 9v9"></path>
-
-            </svg>
-
-          </div>
-
-          <div>
-
-            <div class="ct-host-label">
-
-              Host Institution
-
-            </div>
-
-            <h2>
-
-              Department of Mathematics and Statistics
-
-            </h2>
-
-            <p>
-
-              Faculty of Science and Technology
-
-            </p>
-
-            <p>
-
-              <span class="ct-host-university">
-
-                Thammasat University
-
-              </span>
-
-              , Thailand
-
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
     </div>
 
   </main>
@@ -1073,69 +713,59 @@
   <script src="config.js" defer></script>
   <script src="layout.js" defer></script>
 
+  <!-- =====================================
+       COPY EMAIL FUNCTION
+  ====================================== -->
+
   <script>
 
-    /* =====================================
-       CONTACT EMAIL
-    ===================================== */
-
-    const conferenceContactEmail =
-      "acfpto2027@gmail.com";
-
-    /* =====================================
-       COPY EMAIL FUNCTION
-    ===================================== */
-
     document.addEventListener(
-
       "DOMContentLoaded",
-
       function () {
 
-        const button = document.getElementById(
-          "copyEmailButton"
-        );
+        const emailLink =
+          document.getElementById("conferenceEmail");
 
-        const label = document.getElementById(
-          "copyEmailLabel"
-        );
+        const button =
+          document.getElementById("copyEmailButton");
 
-        const status = document.getElementById(
-          "copyEmailStatus"
-        );
+        const label =
+          document.getElementById("copyEmailLabel");
 
-        if (!button || !label || !status) {
+        const status =
+          document.getElementById("copyEmailStatus");
+
+        if (!emailLink || !button ||
+            !label || !status) {
 
           return;
 
         }
 
+        const email = emailLink.textContent.trim();
+
         let resetTimer;
 
         button.addEventListener(
-
           "click",
-
           async function () {
 
             clearTimeout(resetTimer);
 
             try {
 
-              if (navigator.clipboard &&
-                  window.isSecureContext) {
-
-                await navigator.clipboard.writeText(
-                  conferenceContactEmail
-                );
-
-              } else {
+              if (!navigator.clipboard ||
+                  !window.isSecureContext) {
 
                 throw new Error(
                   "Clipboard unavailable"
                 );
 
               }
+
+              await navigator.clipboard.writeText(
+                email
+              );
 
               label.textContent = "Copied!";
 
@@ -1152,7 +782,6 @@
             }
 
             resetTimer = setTimeout(
-
               function () {
 
                 label.textContent = "Copy Email";
@@ -1160,17 +789,13 @@
                 status.textContent = "";
 
               },
-
               3500
-
             );
 
           }
-
         );
 
       }
-
     );
 
   </script>
