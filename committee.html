@@ -9,12 +9,16 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-  <title>Organizing Committee | ACFPTO 2027</title>
+  <title>
+    Organizing Committee | ACFPTO 2027
+  </title>
 
   <meta name="description"
-        content="Organizing Committee of the 13th Asian Conference on Fixed Point Theory and Optimization.">
+        content="Organizing Committee of ACFPTO 2027, 26–28 March 2027, Ayutthaya, Thailand.">
 
-  <meta name="theme-color" content="#12161c">
+  <meta name="theme-color"
+        content="#15171b">
+
 
   <!-- Google Fonts -->
 
@@ -28,9 +32,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-  <!-- Shared files -->
+
+  <!-- Shared styles -->
 
   <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="theme.css">
 
   <script src="config.js" defer></script>
 
@@ -39,363 +46,405 @@
 
   <style>
 
-    .committee-page {
-      --c-navy: #102340;
-      --c-gold: #f4c542;
-      --c-text: #475569;
-      --c-line: #e2e6eb;
-      --c-light: #f3f5f7;
-      --c-ivory: #f5f4ef;
+    /* =====================================
+       COMMITTEE PAGE
+    ====================================== */
 
+    .committee-page main {
       background: #ffffff;
-      color: var(--c-navy);
-    }
-
-    .committee-page h1,
-    .committee-page h2,
-    .committee-page h3 {
-      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #101f3b;
     }
 
 
-    /* PAGE BANNER */
+    /* Page banner */
 
     .committee-banner {
-      padding: 42px 0 64px;
-      background: var(--c-navy);
+      background: #101f3b;
       color: #ffffff;
+      padding: 64px 0;
     }
 
     .committee-breadcrumb {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 36px;
-      font-size: 14px;
-      color: #c1ccda;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #d0d4dc;
     }
 
     .committee-breadcrumb a {
-      color: inherit;
+      color: #ffe097;
       text-decoration: none;
     }
 
-    .committee-breadcrumb a:hover {
-      color: var(--c-gold);
-    }
-
-    .committee-banner-line {
-      width: 54px;
-      height: 4px;
-      background: var(--c-gold);
-      margin-bottom: 25px;
+    .committee-eyebrow {
+      margin: 0 0 14px;
+      color: #ffe097;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
     }
 
     .committee-banner h1 {
-      margin: 0 0 20px;
-      font-size: clamp(32px, 5vw, 60px);
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      line-height: 1.15;
+      margin: 0 0 18px;
+      color: #ffffff;
+      font-size: clamp(34px, 5vw, 58px);
+      letter-spacing: -0.035em;
+      line-height: 1.18;
     }
 
-    .committee-banner p {
-      max-width: 760px;
+    .committee-banner-meta {
       margin: 0;
-      font-size: clamp(16px, 2vw, 21px);
-      line-height: 1.7;
-      color: #d5dce6;
+      color: #d0d4dc;
+      font-size: 16px;
+      line-height: 1.6;
     }
 
 
-    /* MAIN CONTENT */
+    /* Main content */
 
     .committee-content {
-      padding: 65px 0 80px;
+      padding: 48px 0 60px;
     }
 
+    .committee-layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      align-items: start;
+      gap: 42px;
+    }
+
+    .committee-content h2 {
+      color: #101f3b;
+    }
+
+
+    /* Committee navigation */
+
+    .committee-sidebar {
+      border-top: 3px solid #b88736;
+      background: #faf8f3;
+      padding: 22px 20px;
+    }
+
+    .committee-sidebar h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+
+    .committee-menu {
+      display: grid;
+      gap: 0;
+    }
+
+    .committee-menu a {
+      display: block;
+      padding: 13px 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #101f3b;
+      text-decoration: none;
+      border-bottom: 1px solid #e1d9cb;
+    }
+
+    .committee-menu a:last-child {
+      border-bottom: 0;
+    }
+
+    .committee-menu a:hover {
+      color: #8b1d36;
+    }
+
+
+    /* Empty state */
+
+    .committee-notice {
+      background: #faf8f3;
+      border-left: 3px solid #b88736;
+      padding: 20px 22px;
+      margin: 0 0 30px;
+    }
+
+    .committee-notice h2 {
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+
+    .committee-notice p {
+      margin: 0;
+      color: #657083;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+
+    /* Committee sections */
+
     .committee-group {
-      margin-bottom: 65px;
+      padding: 0 0 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #e4e7ec;
+      scroll-margin-top: 160px;
     }
 
     .committee-group:last-child {
+      padding-bottom: 0;
       margin-bottom: 0;
+      border-bottom: 0;
     }
 
-    .committee-heading {
-      margin: 0 0 30px;
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.35;
+    .committee-group h2 {
+      display: block;
+      margin: 0 0 20px;
+      font-size: clamp(21px, 2.6vw, 28px);
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      font-weight: 700;
     }
 
-    .committee-heading::after {
+    .committee-group h2::after {
       content: "";
       display: block;
-      width: 40px;
-      height: 3px;
-      margin-top: 15px;
-      background: var(--c-gold);
+      background: #b88736;
+      width: 36px;
+      height: 2px;
+      margin-top: 12px;
+    }
+
+    .committee-pending {
+      color: #788293;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
     }
 
 
-    /* CONFERENCE CHAIRS */
+    /* Conference Chairs */
 
     .committee-leaders {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
     .committee-leader {
-      padding: 28px;
-      background: var(--c-light);
-      border-top: 3px solid var(--c-navy);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: #faf8f3;
+      border-top: 2px solid #b88736;
+      padding: 24px;
     }
 
-    .committee-role {
-      margin-bottom: 12px;
+    .committee-photo {
+      display: block;
+      width: 100px;
+      height: 120px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 0;
+      margin-bottom: 18px;
+      background: #ece8df;
+    }
+
+    .committee-member-role {
+      margin: 0 0 7px;
+      color: #8b1d36;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #64748b;
+      line-height: 1.5;
+      font-weight: 600;
     }
 
-    .committee-name {
-      margin: 0 0 8px;
-      font-size: 19px;
+    .committee-member-name {
+      margin: 0;
+      color: #101f3b;
+      font-size: 18px;
       font-weight: 700;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
 
-    .committee-affiliation {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--c-text);
-    }
-
-    .committee-leader-country {
-      margin-top: 8px;
-      font-size: 14px;
-      color: var(--c-text);
-    }
-
-
-    /* COMMITTEE MEMBER LIST */
-
-    .committee-list {
-      border-top: 1px solid var(--c-line);
-    }
-
-    .committee-member {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(100px, 180px);
-      align-items: center;
-      gap: 20px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--c-line);
-    }
-
-    .committee-member .committee-name {
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
-
-    .committee-member .committee-role {
-      margin-bottom: 5px;
-      font-size: 11px;
-    }
-
-    .committee-country {
-      text-align: right;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #64748b;
-    }
-
-
-    /* LOCAL COMMITTEE */
-
-    .committee-local-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 40px;
-    }
-
-    .committee-local-member {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--c-line);
-    }
-
-    .committee-local-member .committee-name {
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
-
-
-    /* EMPTY STATE */
-
-    .committee-notice {
-      padding: 32px;
-      border-left: 4px solid var(--c-gold);
-      background: var(--c-light);
-    }
-
-    .committee-notice h2 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .committee-notice p {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.8;
-      color: var(--c-text);
-    }
-
-
-    /* HOST ORGANIZATION */
-
-    .committee-host {
-      padding: 60px 0;
-      background: var(--c-ivory);
-    }
-
-    .committee-host-label {
-      margin: 0 0 15px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #657083;
-    }
-
-    .committee-host h2 {
-      max-width: 800px;
-      margin: 0 0 15px;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.4;
-    }
-
-    .committee-faculty {
-      margin: 0 0 6px;
-      font-size: 17px;
-      line-height: 1.7;
-      color: var(--c-text);
-    }
-
-    .committee-university {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .committee-about-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 25px;
-      padding: 8px 0;
-      border-bottom: 2px solid var(--c-gold);
-      color: var(--c-navy);
-      font-size: 15px;
-      font-weight: 700;
+    .committee-member-name a {
+      color: inherit;
       text-decoration: none;
     }
 
-    .committee-about-link:hover {
-      color: #96731e;
+    .committee-member-name a:hover {
+      color: #8b1d36;
+      text-decoration: underline;
     }
 
-    .committee-about-link svg {
-      width: 17px;
-      height: 17px;
+    .committee-affiliation {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: #657083;
+      line-height: 1.6;
     }
 
-
-    /* RESPONSIVE */
-
-    @media (max-width: 900px) {
-
-      .committee-content {
-        padding: 50px 0;
-      }
-
-      .committee-group {
-        margin-bottom: 45px;
-      }
-
+    .committee-country {
+      display: block;
+      margin-top: 4px;
+      color: #956620;
+      font-size: 13px;
+      font-weight: 500;
     }
 
 
-    @media (max-width: 600px) {
+    /* Other committee members */
+
+    .committee-members {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+      row-gap: 0;
+    }
+
+    .committee-member {
+      min-width: 0;
+      border-bottom: 1px solid #e6e8eb;
+      padding: 17px 0;
+    }
+
+    .committee-member .committee-member-name {
+      font-size: 16px;
+    }
+
+
+    /* Host information */
+
+    .committee-host {
+      background: #faf8f3;
+      border-top: 1px solid #e7e2d9;
+      padding: 36px 0;
+    }
+
+    .committee-host h2 {
+      margin: 0 0 13px;
+      color: #101f3b;
+      font-size: 25px;
+    }
+
+    .committee-host p {
+      color: #657083;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .committee-host-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 20px;
+      color: #ffffff;
+      background: #101f3b;
+      padding: 12px 19px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 0;
+    }
+
+    .committee-host-link:hover {
+      background: #ddb56b;
+      color: #101f3b;
+    }
+
+
+    /* Mobile */
+
+    @media (max-width: 800px) {
 
       .committee-banner {
-        padding: 28px 0 40px;
-      }
-
-      .committee-breadcrumb {
-        margin-bottom: 24px;
-        font-size: 12px;
-        gap: 8px;
+        padding: 35px 0 38px;
       }
 
       .committee-banner h1 {
         font-size: 34px;
       }
 
-      .committee-banner p {
-        font-size: 15px;
+      .committee-banner-meta {
+        font-size: 14px;
+      }
+
+      .committee-breadcrumb {
+        margin-bottom: 20px;
       }
 
       .committee-content {
-        padding: 35px 0 45px;
+        padding: 30px 0 36px;
       }
 
-      .committee-heading {
-        margin-bottom: 24px;
+      .committee-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .committee-sidebar {
+        padding: 18px;
+      }
+
+      .committee-sidebar h2 {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      .committee-menu {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+      }
+
+      .committee-menu a {
+        font-size: 13px;
+        padding: 10px 0;
       }
 
       .committee-leaders,
-      .committee-local-grid {
-        grid-template-columns: minmax(0, 1fr);
+      .committee-members {
+        grid-template-columns: 1fr;
+      }
+
+      .committee-group {
+        padding-bottom: 25px;
+        margin-bottom: 25px;
+      }
+
+      .committee-group h2 {
+        font-size: 22px;
+      }
+
+      .committee-group {
+        scroll-margin-top: 110px;
       }
 
       .committee-leader {
-        padding: 22px;
-      }
-
-      .committee-member {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 6px;
-        padding: 18px 0;
-      }
-
-      .committee-country {
-        text-align: left;
-        font-size: 13px;
-      }
-
-      .committee-notice {
-        padding: 24px;
+        padding: 20px;
       }
 
       .committee-host {
-        padding: 40px 0;
+        padding: 28px 0;
       }
 
-      .committee-faculty {
-        font-size: 16px;
+    }
+
+
+    @media (max-width: 350px) {
+
+      .committee-menu {
+        grid-template-columns: 1fr;
       }
 
+    }
+
+
+    .committee-page [hidden] {
+      display: none !important;
     }
 
   </style>
@@ -403,14 +452,15 @@
 </head>
 
 
-<body id="top">
+<body id="top" class="committee-page">
 
-  <!-- Shared Header -->
+
+  <!-- Shared header -->
 
   <div id="siteHeader"></div>
 
 
-  <main class="committee-page">
+  <main>
 
 
     <!-- =====================================
@@ -428,30 +478,33 @@
 
           <span aria-hidden="true">/</span>
 
-          <a href="about.html"
-             data-page="about">
-
-            About
-
-          </a>
+          <a href="about.html">About</a>
 
           <span aria-hidden="true">/</span>
 
-          <span aria-current="page">
-            Organizing Committee
-          </span>
+          <span>Organizing Committee</span>
 
         </nav>
 
-        <div class="committee-banner-line"></div>
 
-        <h1>Organizing Committee</h1>
+        <p class="committee-eyebrow">
 
-        <p>
+          ACFPTO 2027
 
-          The 13th Asian Conference on
-          Fixed Point Theory and Optimization
-          (ACFPTO 2027)
+        </p>
+
+
+        <h1>
+
+          Organizing Committee
+
+        </h1>
+
+
+        <p class="committee-banner-meta"
+           id="committeeBannerMeta">
+
+          26–28 March 2027 · Ayutthaya, Thailand
 
         </p>
 
@@ -461,31 +514,58 @@
 
 
     <!-- =====================================
-         COMMITTEE MEMBERS
+         COMMITTEE CONTENT
     ====================================== -->
 
     <section class="committee-content">
 
-      <div class="container">
-
-        <!-- Committee data generated from config.js -->
-
-        <div id="committeeGroups"></div>
+      <div class="container committee-layout">
 
 
-        <!-- Display only when data is unavailable -->
+        <!-- Committee navigation -->
 
-        <div id="committeeNotice"
-             class="committee-notice">
+        <aside class="committee-sidebar">
 
-          <h2>Committee Members</h2>
+          <h2>Committees</h2>
 
-          <p>
+          <nav id="committeeMenu"
+               class="committee-menu"
+               aria-label="Committee sections">
 
-            The full list of conference committee
-            members will be announced in due course.
+          </nav>
 
-          </p>
+        </aside>
+
+
+        <!-- Committee members -->
+
+        <div class="committee-main">
+
+
+          <div class="committee-notice"
+               id="committeeNotice">
+
+            <h2>
+
+              Committee Members
+
+            </h2>
+
+            <p>
+
+              The full list of committee members
+              will be announced soon.
+
+            </p>
+
+          </div>
+
+
+          <div id="committeeGroups">
+
+            <!-- Generated from config.js -->
+
+          </div>
 
         </div>
 
@@ -495,52 +575,52 @@
 
 
     <!-- =====================================
-         HOST ORGANIZATION
+         HOST INSTITUTION
     ====================================== -->
 
     <section class="committee-host">
 
       <div class="container">
 
-        <p class="committee-host-label">
-          Hosted by
-        </p>
-
         <h2>
 
-          Department of Mathematics and Statistics
+          Host Institution
 
         </h2>
 
-        <p class="committee-faculty">
 
-          Faculty of Science and Technology
+        <p>
+
+          <strong id="committeeDepartment">
+
+            Department of Mathematics and Statistics
+
+          </strong>
+
+          <br>
+
+          <span id="committeeFaculty">
+
+            Faculty of Science and Technology
+
+          </span>
+
+          <br>
+
+          <span id="committeeUniversity">
+
+            Thammasat University
+
+          </span>
 
         </p>
 
-        <p class="committee-university">
 
-          Thammasat University
+        <a href="contact.html"
+           data-page="contact"
+           class="committee-host-link">
 
-        </p>
-
-        <a class="committee-about-link"
-           href="about.html"
-           data-page="about">
-
-          About the Conference
-
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="2"
-               stroke-linecap="round"
-               stroke-linejoin="round"
-               aria-hidden="true">
-
-            <path d="M5 12h14m-6-6 6 6-6 6"/>
-
-          </svg>
+          Contact the Secretariat
 
         </a>
 
@@ -552,370 +632,487 @@
   </main>
 
 
-  <!-- Shared Footer -->
+  <!-- Shared Footer and Hosted by -->
 
   <div id="siteFooter"></div>
 
 
   <!-- =====================================
-       COMMITTEE PAGE SCRIPT
+       COMMITTEE PAGE CONTROLLER
   ====================================== -->
 
   <script>
 
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener(
 
-      const config = window.ACFPTO_CONFIG || {};
+      "DOMContentLoaded",
 
-      const container =
-        document.getElementById("committeeGroups");
+      () => {
 
-      const notice =
-        document.getElementById("committeeNotice");
+        "use strict";
 
 
-      /* Committee group definitions */
+        const CONFIG =
+          window.ACFPTO_CONFIG || {};
 
-      const definitions = [
+        const LAYOUT =
+          window.ACFPTO_LAYOUT;
 
-        {
-          key: "chairs",
-          title: "Conference Chairs",
-          layout: "leaders"
-        },
+        const conference =
+          CONFIG.conference || {};
 
-        {
-          key: "advisory",
-          title: "Advisory Committee",
-          layout: "list"
-        },
+        const host =
+          CONFIG.host || {};
 
-        {
-          key: "scientific",
-          title: "Scientific Committee",
-          layout: "list"
-        },
-
-        {
-          key: "international",
-          title: "International Organizing Committee",
-          layout: "list"
-        },
-
-        {
-          key: "local",
-          title: "Local Organizing Committee",
-          layout: "local"
-        },
-
-        {
-          key: "secretariat",
-          title: "Conference Secretariat",
-          layout: "local"
-        }
-
-      ];
+        const committee =
+          CONFIG.committee || {};
 
 
-      /* Safe DOM element creation */
+        function setText(id, value) {
 
-      function createElement(tag, className, text) {
+          const element =
+            document.getElementById(id);
 
-        const element = document.createElement(tag);
-
-        if (className) {
-          element.className = className;
-        }
-
-        if (text) {
-          element.textContent = text;
-        }
-
-        return element;
-
-      }
-
-
-      /* Normalize committee members */
-
-      function normalizeMember(member) {
-
-        if (typeof member === "string") {
-
-          return {
-            name: member.trim(),
-            role: "",
-            affiliation: "",
-            country: ""
-          };
-
-        }
-
-        if (!member || typeof member !== "object") {
-          return null;
-        }
-
-        const academicTitle =
-          String(member.title || member.academicTitle || "").trim();
-
-        const name =
-          String(member.name || member.fullName || "").trim();
-
-        return {
-
-          name: [academicTitle, name]
-            .filter(Boolean)
-            .join(" "),
-
-          role: String(member.role || "").trim(),
-
-          affiliation: String(
-            member.affiliation ||
-            member.institution ||
-            member.university ||
-            ""
-          ).trim(),
-
-          country: String(member.country || "").trim()
-
-        };
-
-      }
-
-
-      /* Read committee groups from config.js */
-
-      function getGroups() {
-
-        const data = config.committee || {};
-
-        if (Array.isArray(data.groups)) {
-
-          return data.groups.map(function (group) {
-
-            const definition = definitions.find(function (item) {
-              return item.key === group.key;
-            });
-
-            return {
-
-              title:
-                group.title ||
-                (definition && definition.title) ||
-                "Committee Members",
-
-              layout:
-                group.layout ||
-                (definition && definition.layout) ||
-                "list",
-
-              members:
-                Array.isArray(group.members)
-                  ? group.members
-                  : []
-
-            };
-
-          });
+          if (element && value) {
+            element.textContent = value;
+          }
 
         }
 
 
-        if (Array.isArray(data)) {
+        function createNode(tag, className, content) {
 
-          return [{
-            title: "Organizing Committee",
-            layout: "list",
-            members: data
-          }];
+          const element =
+            document.createElement(tag);
 
-        }
+          if (className) {
+            element.className = className;
+          }
 
+          if (content !== undefined) {
+            element.textContent = content;
+          }
 
-        return definitions.map(function (definition) {
-
-          return {
-
-            title: definition.title,
-
-            layout: definition.layout,
-
-            members:
-              Array.isArray(data[definition.key])
-                ? data[definition.key]
-                : []
-
-          };
-
-        });
-
-      }
-
-
-      /* Render individual committee member */
-
-      function createMember(member, layout) {
-
-        const className =
-          layout === "leaders"
-            ? "committee-leader"
-            : layout === "local"
-              ? "committee-local-member"
-              : "committee-member";
-
-        const article =
-          createElement("article", className);
-
-        const information =
-          createElement("div");
-
-
-        if (member.role) {
-
-          information.appendChild(
-
-            createElement(
-              "p",
-              "committee-role",
-              member.role
-            )
-
-          );
+          return element;
 
         }
 
 
-        information.appendChild(
+        function safeURL(value) {
 
-          createElement(
-            "h3",
-            "committee-name",
-            member.name
-          )
+          if (!value) return null;
 
+          try {
+
+            const base = LAYOUT
+              ? LAYOUT.siteURL()
+              : document.baseURI;
+
+            const url = new URL(value, base);
+
+            if (
+              url.protocol !== "https:" &&
+              url.protocol !== "http:"
+            ) {
+              return null;
+            }
+
+            return url.href;
+
+          } catch {
+
+            return null;
+
+          }
+
+        }
+
+
+        /* Conference information */
+
+        const bannerMeta = [
+
+          conference.dateLabel,
+
+          [
+            conference.city,
+            conference.country
+          ].filter(Boolean).join(", ")
+
+        ].filter(Boolean).join(" · ");
+
+
+        setText(
+          "committeeBannerMeta",
+          bannerMeta
+        );
+
+        setText(
+          "committeeDepartment",
+          host.department
+        );
+
+        setText(
+          "committeeFaculty",
+          host.faculty
+        );
+
+        setText(
+          "committeeUniversity",
+          host.university
         );
 
 
-        if (member.affiliation) {
+        /* Default committee structure */
 
-          information.appendChild(
+        const defaultGroups = [
 
-            createElement(
-              "p",
-              "committee-affiliation",
-              member.affiliation
-            )
+          {
+            key: "chairs",
+            title: "Conference Chairs",
+            layout: "leaders",
+            members: []
+          },
+
+          {
+            key: "advisory",
+            title: "International Advisory Committee",
+            layout: "list",
+            members: []
+          },
+
+          {
+            key: "scientific",
+            title: "Scientific Committee",
+            layout: "list",
+            members: []
+          },
+
+          {
+            key: "international",
+            title: "International Organizing Committee",
+            layout: "list",
+            members: []
+          },
+
+          {
+            key: "local",
+            title: "Local Organizing Committee",
+            layout: "local",
+            members: []
+          },
+
+          {
+            key: "secretariat",
+            title: "Conference Secretariat",
+            layout: "local",
+            members: []
+          }
+
+        ];
+
+
+        const groups =
+          Array.isArray(committee.groups) &&
+          committee.groups.length > 0
+
+            ? committee.groups
+
+            : defaultGroups;
+
+
+        const menu =
+          document.getElementById("committeeMenu");
+
+        const content =
+          document.getElementById("committeeGroups");
+
+        const notice =
+          document.getElementById("committeeNotice");
+
+
+        if (!menu || !content) return;
+
+
+        /* Create committee members */
+
+        function createMember(member, isLeader) {
+
+          const card = createNode(
+
+            "article",
+
+            isLeader
+              ? "committee-leader"
+              : "committee-member"
 
           );
 
-        }
+
+          const photoURL = safeURL(member.photo);
 
 
-        article.appendChild(information);
+          if (isLeader && photoURL) {
 
-
-        if (member.country) {
-
-          const countryClass =
-            layout === "list"
-              ? "committee-country"
-              : "committee-leader-country";
-
-          article.appendChild(
-
-            createElement(
-              "div",
-              countryClass,
-              member.country
-            )
-
-          );
-
-        }
-
-        return article;
-
-      }
-
-
-      /* Render all available committee groups */
-
-      function renderCommittee() {
-
-        const groups = getGroups();
-
-        let totalMembers = 0;
-
-        container.replaceChildren();
-
-
-        groups.forEach(function (group) {
-
-          const members = group.members
-            .map(normalizeMember)
-            .filter(function (member) {
-              return member && member.name;
-            });
-
-
-          /* Hide empty groups */
-
-          if (!members.length) return;
-
-
-          const section =
-            createElement("section", "committee-group");
-
-
-          section.appendChild(
-
-            createElement(
-              "h2",
-              "committee-heading",
-              group.title
-            )
-
-          );
-
-
-          const layoutClass =
-            group.layout === "leaders"
-              ? "committee-leaders"
-              : group.layout === "local"
-                ? "committee-local-grid"
-                : "committee-list";
-
-
-          const list =
-            createElement("div", layoutClass);
-
-
-          members.forEach(function (member) {
-
-            list.appendChild(
-              createMember(member, group.layout)
+            const photo = createNode(
+              "img",
+              "committee-photo"
             );
+
+            photo.alt = member.name;
+
+            photo.loading = "lazy";
+
+            photo.decoding = "async";
+
+            photo.addEventListener(
+              "error",
+              () => photo.remove()
+            );
+
+            photo.src = photoURL;
+
+            card.appendChild(photo);
+
+          }
+
+
+          if (member.role) {
+
+            card.appendChild(
+
+              createNode(
+                "p",
+                "committee-member-role",
+                member.role
+              )
+
+            );
+
+          }
+
+
+          const name = createNode(
+            "h3",
+            "committee-member-name"
+          );
+
+
+          const profileURL = safeURL(
+            member.website ||
+            member.profileURL
+          );
+
+
+          if (profileURL) {
+
+            const link = createNode(
+              "a",
+              "",
+              member.name
+            );
+
+            link.href = profileURL;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            name.appendChild(link);
+
+          } else {
+
+            name.textContent = member.name;
+
+          }
+
+
+          card.appendChild(name);
+
+
+          const affiliation =
+
+            member.affiliation ||
+
+            member.institution ||
+
+            member.university;
+
+
+          if (affiliation) {
+
+            card.appendChild(
+
+              createNode(
+                "p",
+                "committee-affiliation",
+                affiliation
+              )
+
+            );
+
+          }
+
+
+          if (member.country) {
+
+            card.appendChild(
+
+              createNode(
+                "span",
+                "committee-country",
+                member.country
+              )
+
+            );
+
+          }
+
+
+          return card;
+
+        }
+
+
+        /* Render all committee groups */
+
+        let memberCount = 0;
+
+
+        groups.filter(Boolean)
+          .forEach((group, index) => {
+
+
+            const groupKey = String(
+
+              group.key ||
+              `group-${index + 1}`
+
+            ).replace(/[^a-zA-Z0-9_-]/g, "");
+
+
+            const groupId =
+              `committee-${groupKey}-${index}`;
+
+
+            const title =
+              group.title ||
+              "Committee";
+
+
+            const navLink = createNode(
+              "a",
+              "",
+              title
+            );
+
+            navLink.href = "#" + groupId;
+
+            menu.appendChild(navLink);
+
+
+            const section = createNode(
+              "section",
+              "committee-group"
+            );
+
+            section.id = groupId;
+
+
+            section.appendChild(
+
+              createNode(
+                "h2",
+                "",
+                title
+              )
+
+            );
+
+
+            const members =
+              Array.isArray(group.members)
+
+                ? group.members.filter(
+                    member => member && member.name
+                  )
+
+                : [];
+
+
+            memberCount += members.length;
+
+
+            if (members.length === 0) {
+
+              section.appendChild(
+
+                createNode(
+                  "p",
+                  "committee-pending",
+                  "To be announced"
+                )
+
+              );
+
+            } else {
+
+              const isLeader =
+                group.layout === "leaders";
+
+
+              const grid = createNode(
+
+                "div",
+
+                isLeader
+                  ? "committee-leaders"
+                  : "committee-members"
+
+              );
+
+
+              members.forEach(member => {
+
+                grid.appendChild(
+                  createMember(member, isLeader)
+                );
+
+              });
+
+
+              section.appendChild(grid);
+
+            }
+
+
+            content.appendChild(section);
 
           });
 
 
-          section.appendChild(list);
+        if (notice) {
 
-          container.appendChild(section);
+          notice.hidden =
+            memberCount > 0;
 
-          totalMembers += members.length;
-
-        });
-
-
-        notice.hidden = totalMembers > 0;
-
-      }
+        }
 
 
-      renderCommittee();
+        if (
+          typeof LAYOUT?.synchronizePageLinks ===
+          "function"
+        ) {
 
-    });
+          LAYOUT.synchronizePageLinks();
+
+        }
+
+      },
+
+      { once: true }
+
+    );
 
   </script>
 
