@@ -1,8 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
@@ -11,9 +14,13 @@
   <meta name="description"
         content="Registration fees, procedures and payment information for ACFPTO 2027.">
 
+  <!-- SHARED STYLES -->
+
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
 
   <style>
+
     /* =====================================
        REGISTRATION PAGE
     ===================================== */
@@ -29,6 +36,13 @@
 
       background: var(--reg-ivory);
       color: var(--reg-navy);
+      font-family: inherit;
+    }
+
+    .reg-page *,
+    .reg-page *::before,
+    .reg-page *::after {
+      box-sizing: border-box;
     }
 
     .reg-container {
@@ -36,12 +50,14 @@
       margin: 0 auto;
     }
 
-    /* PAGE BANNER */
+    /* =====================================
+       PAGE BANNER
+    ===================================== */
 
     .reg-banner {
       background: var(--reg-navy);
       color: #ffffff;
-      padding: 35px 0 58px;
+      padding: 35px 0 55px;
       border-bottom: 3px solid var(--reg-gold);
     }
 
@@ -52,7 +68,7 @@
       gap: 10px;
       font-size: 13px;
       color: #b9c4d5;
-      margin-bottom: 38px;
+      margin-bottom: 32px;
     }
 
     .reg-breadcrumb a {
@@ -82,27 +98,32 @@
 
     .reg-banner h1 {
       color: #ffffff;
-      font-size: clamp(34px, 5vw, 58px);
+      font-family: inherit;
+      font-size: clamp(34px, 5vw, 56px);
       line-height: 1.15;
       font-weight: 750;
       letter-spacing: -1.5px;
-      margin: 0 0 18px;
+      margin: 0 0 17px;
     }
 
     .reg-banner-meta {
       color: #dbe2ee;
       font-size: 15px;
+      line-height: 1.6;
       margin: 0;
     }
 
-    /* MAIN CONTENT */
+    /* =====================================
+       MAIN CONTENT
+    ===================================== */
 
     .reg-content {
       padding: 55px 0 75px;
     }
 
     .reg-section {
-      margin-bottom: 55px;
+      margin-bottom: 50px;
+      scroll-margin-top: 120px;
     }
 
     .reg-section-heading {
@@ -114,10 +135,11 @@
 
     .reg-section-heading h2 {
       color: var(--reg-navy);
-      font-size: clamp(25px, 3vw, 32px);
+      font-family: inherit;
+      font-size: clamp(25px, 3vw, 33px);
       line-height: 1.3;
       font-weight: 750;
-      letter-spacing: -0.7px;
+      letter-spacing: -0.6px;
       margin: 0;
     }
 
@@ -128,17 +150,19 @@
       background: var(--reg-border);
     }
 
-    /* REGISTRATION STATUS */
+    /* =====================================
+       REGISTRATION STATUS
+    ===================================== */
 
     .reg-status {
       display: flex;
       align-items: center;
-      gap: 25px;
+      gap: 24px;
       padding: 30px;
-      margin-bottom: 50px;
+      margin-bottom: 45px;
+      background: #ffffff;
       border: 1px solid var(--reg-border);
       border-left: 4px solid var(--reg-gold);
-      background: #ffffff;
     }
 
     .reg-status-icon {
@@ -152,14 +176,16 @@
     }
 
     .reg-status-icon svg {
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
     }
 
     .reg-status h2 {
       color: var(--reg-navy);
       font-size: 23px;
+      font-family: inherit;
       font-weight: 750;
+      line-height: 1.4;
       margin: 0 0 8px;
     }
 
@@ -170,7 +196,9 @@
       margin: 0;
     }
 
-    /* REGISTRATION FEES */
+    /* =====================================
+       REGISTRATION FEES
+    ===================================== */
 
     .reg-table-wrap {
       overflow-x: auto;
@@ -182,6 +210,7 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
+      margin: 0;
     }
 
     .reg-table th {
@@ -190,14 +219,21 @@
       font-size: 14px;
       font-weight: 650;
       padding: 18px 24px;
+      text-align: left;
+    }
+
+    .reg-table th:first-child {
+      width: 60%;
     }
 
     .reg-table td {
-      padding: 22px 24px;
+      background: #ffffff;
+      padding: 21px 24px;
       color: var(--reg-navy);
       border-bottom: 1px solid var(--reg-border);
       font-size: 15px;
-      line-height: 1.5;
+      line-height: 1.6;
+      vertical-align: middle;
     }
 
     .reg-table td:last-child {
@@ -216,7 +252,9 @@
       margin: 14px 0 0;
     }
 
-    /* REGISTRATION PROCESS */
+    /* =====================================
+       REGISTRATION PROCESS
+    ===================================== */
 
     .reg-steps {
       display: grid;
@@ -225,10 +263,10 @@
     }
 
     .reg-step {
+      min-width: 0;
       background: #ffffff;
       border: 1px solid var(--reg-border);
       padding: 26px 22px;
-      min-width: 0;
     }
 
     .reg-step-number {
@@ -240,11 +278,12 @@
       color: var(--reg-light-gold);
       font-size: 15px;
       font-weight: 750;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .reg-step h3 {
       color: var(--reg-navy);
+      font-family: inherit;
       font-size: 18px;
       line-height: 1.4;
       font-weight: 750;
@@ -254,53 +293,38 @@
     .reg-step p {
       color: var(--reg-muted);
       font-size: 13px;
-      line-height: 1.7;
+      line-height: 1.75;
       margin: 0;
     }
 
-    /* INFORMATION CARDS */
-
-    .reg-info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .reg-info-card {
-      background: #ffffff;
-      border: 1px solid var(--reg-border);
-      padding: 28px;
-    }
-
-    .reg-info-card h3 {
-      color: var(--reg-navy);
-      font-size: 20px;
-      font-weight: 750;
-      margin: 0 0 13px;
-    }
-
-    .reg-info-card p {
-      color: var(--reg-muted);
-      font-size: 14px;
-      line-height: 1.8;
-      margin: 0 0 10px;
-    }
-
-    .reg-info-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* PRESENTER INFORMATION */
+    /* =====================================
+       PRESENTER INFORMATION
+    ===================================== */
 
     .reg-presenter {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
       background: #f3eee3;
       border-left: 3px solid var(--reg-gold);
       padding: 28px;
       margin-bottom: 50px;
     }
 
+    .reg-presenter-icon {
+      flex-shrink: 0;
+      color: var(--reg-dark-gold);
+      padding-top: 2px;
+    }
+
+    .reg-presenter-icon svg {
+      width: 29px;
+      height: 29px;
+    }
+
     .reg-presenter h3 {
       color: var(--reg-navy);
+      font-family: inherit;
       font-size: 21px;
       font-weight: 750;
       margin: 0 0 12px;
@@ -310,15 +334,15 @@
       color: #526078;
       font-size: 14px;
       line-height: 1.8;
-      margin: 0 0 18px;
+      margin: 0 0 17px;
     }
 
     .reg-text-link {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       color: var(--reg-navy);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       border-bottom: 1px solid var(--reg-dark-gold);
       padding-bottom: 5px;
@@ -329,7 +353,66 @@
       color: var(--reg-dark-gold);
     }
 
-    /* CONTACT */
+    .reg-text-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================
+       PAYMENT AND POLICIES
+    ===================================== */
+
+    .reg-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .reg-info-card {
+      background: #ffffff;
+      border: 1px solid var(--reg-border);
+      padding: 27px;
+    }
+
+    .reg-info-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      background: #f5eee0;
+      color: var(--reg-dark-gold);
+      margin-bottom: 18px;
+    }
+
+    .reg-info-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .reg-info-card h3 {
+      color: var(--reg-navy);
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 750;
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+
+    .reg-info-card p {
+      color: var(--reg-muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .reg-info-card .reg-text-link {
+      margin-top: 15px;
+    }
+
+    /* =====================================
+       CONTACT
+    ===================================== */
 
     .reg-contact {
       display: flex;
@@ -343,20 +426,23 @@
 
     .reg-contact h3 {
       color: var(--reg-navy);
+      font-family: inherit;
       font-size: 20px;
+      font-weight: 750;
       margin: 0 0 8px;
     }
 
     .reg-contact p {
       color: var(--reg-muted);
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.7;
       margin: 0;
     }
 
     .reg-button {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 12px;
       background: var(--reg-navy);
       color: #ffffff;
@@ -371,7 +457,14 @@
       color: #ffffff;
     }
 
-    /* TABLET */
+    .reg-button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* =====================================
+       TABLET
+    ===================================== */
 
     @media (max-width: 1000px) {
 
@@ -381,7 +474,9 @@
 
     }
 
-    /* MOBILE */
+    /* =====================================
+       MOBILE
+    ===================================== */
 
     @media (max-width: 600px) {
 
@@ -390,26 +485,26 @@
       }
 
       .reg-banner {
-        padding: 25px 0 38px;
+        padding: 25px 0 36px;
       }
 
       .reg-breadcrumb {
-        margin-bottom: 26px;
+        margin-bottom: 25px;
         font-size: 12px;
       }
 
       .reg-banner h1 {
-        font-size: 35px;
+        font-size: 33px;
+        line-height: 1.2;
         letter-spacing: -1px;
       }
 
       .reg-banner-meta {
         font-size: 13px;
-        line-height: 1.6;
       }
 
       .reg-content {
-        padding: 32px 0 45px;
+        padding: 34px 0 45px;
       }
 
       .reg-section {
@@ -417,7 +512,8 @@
       }
 
       .reg-section-heading {
-        margin-bottom: 18px;
+        margin-bottom: 19px;
+        gap: 12px;
       }
 
       .reg-section-heading h2 {
@@ -427,7 +523,7 @@
       .reg-status {
         align-items: flex-start;
         gap: 15px;
-        padding: 20px;
+        padding: 19px 16px;
         margin-bottom: 35px;
       }
 
@@ -442,7 +538,8 @@
       }
 
       .reg-status h2 {
-        font-size: 19px;
+        font-size: 18px;
+        margin-bottom: 7px;
       }
 
       .reg-status p {
@@ -459,6 +556,10 @@
         font-size: 12px;
       }
 
+      .reg-note {
+        font-size: 12px;
+      }
+
       .reg-steps,
       .reg-info-grid {
         grid-template-columns: 1fr;
@@ -469,13 +570,13 @@
         display: grid;
         grid-template-columns: 40px minmax(0, 1fr);
         gap: 15px;
-        padding: 20px;
+        padding: 20px 17px;
       }
 
       .reg-step-number {
-        margin-bottom: 0;
         width: 40px;
         height: 40px;
+        margin-bottom: 0;
       }
 
       .reg-step h3 {
@@ -483,29 +584,61 @@
         margin-bottom: 6px;
       }
 
-      .reg-info-card,
       .reg-presenter {
-        padding: 22px;
-      }
-
-      .reg-presenter {
+        padding: 22px 17px;
+        gap: 14px;
         margin-bottom: 35px;
       }
 
+      .reg-presenter-icon svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      .reg-presenter h3 {
+        font-size: 19px;
+      }
+
+      .reg-presenter p {
+        font-size: 13px;
+      }
+
+      .reg-info-card {
+        padding: 22px;
+      }
+
+      .reg-info-card h3 {
+        font-size: 18px;
+      }
+
+      .reg-info-card p {
+        font-size: 13px;
+      }
+
+      .reg-contact {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
     }
+
   </style>
 
 </head>
 
 <body data-page="registration">
 
-  <!-- SHARED HEADER -->
+  <!-- =====================================
+       SHARED HEADER
+  ====================================== -->
 
   <div id="siteHeader"></div>
 
   <main class="reg-page">
 
-    <!-- PAGE BANNER -->
+    <!-- =====================================
+         PAGE BANNER
+    ====================================== -->
 
     <section class="reg-banner">
 
@@ -515,7 +648,9 @@
              aria-label="Breadcrumb">
 
           <a href="index.html">Home</a>
+
           <span>/</span>
+
           <span>Registration & Fees</span>
 
         </nav>
@@ -523,26 +658,32 @@
         <div class="reg-accent"></div>
 
         <div class="reg-eyebrow">
+
           ACFPTO 2027
+
         </div>
 
         <h1>Registration & Fees</h1>
 
         <p class="reg-banner-meta">
+
           26–28 March 2027 · Ayutthaya, Thailand
+
         </p>
 
       </div>
 
     </section>
 
-    <!-- MAIN CONTENT -->
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
 
     <div class="reg-container reg-content">
 
       <!-- REGISTRATION STATUS -->
 
-      <section class="reg-status">
+      <section class="reg-status" id="registration">
 
         <div class="reg-status-icon">
 
@@ -580,12 +721,16 @@
 
       </section>
 
-      <!-- REGISTRATION FEES -->
+      <!-- =====================================
+           REGISTRATION FEES
+      ====================================== -->
 
       <section class="reg-section" id="fees">
 
         <div class="reg-section-heading">
+
           <h2>Registration Fees</h2>
+
         </div>
 
         <div class="reg-table-wrap">
@@ -604,13 +749,19 @@
             <tbody>
 
               <tr>
+
                 <td>Regular Participant</td>
+
                 <td>To be announced</td>
+
               </tr>
 
               <tr>
+
                 <td>Student Participant</td>
+
                 <td>To be announced</td>
+
               </tr>
 
             </tbody>
@@ -620,21 +771,30 @@
         </div>
 
         <p class="reg-note">
+
           Registration categories, fees and deadlines
           will be confirmed by the organizing committee.
+
         </p>
 
       </section>
 
-      <!-- HOW TO REGISTER -->
+      <!-- =====================================
+           HOW TO REGISTER
+      ====================================== -->
 
-      <section class="reg-section" id="how-to-register">
+      <section class="reg-section"
+               id="how-to-register">
 
         <div class="reg-section-heading">
+
           <h2>How to Register</h2>
+
         </div>
 
         <div class="reg-steps">
+
+          <!-- STEP 01 -->
 
           <article class="reg-step">
 
@@ -654,6 +814,8 @@
 
           </article>
 
+          <!-- STEP 02 -->
+
           <article class="reg-step">
 
             <div class="reg-step-number">02</div>
@@ -671,6 +833,8 @@
 
           </article>
 
+          <!-- STEP 03 -->
+
           <article class="reg-step">
 
             <div class="reg-step-number">03</div>
@@ -680,14 +844,15 @@
               <h3>Make Payment</h3>
 
               <p>
-                Follow the official payment
-                instructions provided by the
-                organizing committee.
+                Follow the official payment instructions
+                provided by the organizing committee.
               </p>
 
             </div>
 
           </article>
+
+          <!-- STEP 04 -->
 
           <article class="reg-step">
 
@@ -699,8 +864,8 @@
 
               <p>
                 Receive confirmation once your
-                registration and payment have
-                been verified.
+                registration and payment have been
+                verified.
               </p>
 
             </div>
@@ -711,31 +876,69 @@
 
       </section>
 
-      <!-- INFORMATION FOR PRESENTERS -->
+      <!-- =====================================
+           INFORMATION FOR PRESENTERS
+      ====================================== -->
 
       <section class="reg-presenter">
 
-        <h3>Presenting Your Research?</h3>
+        <div class="reg-presenter-icon">
 
-        <p>
-          Participants who wish to present their
-          research should follow the abstract
-          submission guidelines. Abstract submission
-          and conference registration are separate
-          processes.
-        </p>
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.6"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
 
-        <a href="submission.html"
-           class="reg-text-link">
+            <path d="M14 2H5v20h14V7Z"></path>
 
-          Call for Abstracts
-          <span aria-hidden="true">→</span>
+            <path d="M14 2v5h5M8 12h8M8 16h8"></path>
 
-        </a>
+          </svg>
+
+        </div>
+
+        <div>
+
+          <h3>Presenting Your Research?</h3>
+
+          <p>
+            Participants who wish to present their
+            research should follow the abstract submission
+            guidelines.
+
+            Abstract submission and conference registration
+            are separate processes.
+          </p>
+
+          <a href="submission.html"
+             class="reg-text-link">
+
+            Call for Abstracts
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <path d="M4 12h15M13 6l6 6-6 6"></path>
+
+            </svg>
+
+          </a>
+
+        </div>
 
       </section>
 
-      <!-- PAYMENT AND REGISTRATION POLICIES -->
+      <!-- =====================================
+           PAYMENT AND POLICIES
+      ====================================== -->
 
       <section class="reg-section" id="payment">
 
@@ -747,19 +950,64 @@
 
         <div class="reg-info-grid">
 
+          <!-- PAYMENT INFORMATION -->
+
           <article class="reg-info-card">
+
+            <div class="reg-info-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.6"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <rect x="2" y="5"
+                      width="20" height="14"
+                      rx="2"></rect>
+
+                <path d="M2 10h20M6 15h4"></path>
+
+              </svg>
+
+            </div>
 
             <h3>Payment Information</h3>
 
             <p>
-              Accepted payment methods, payment
-              instructions and procedures will be
-              announced before registration opens.
+              Accepted payment methods and official
+              payment instructions will be announced
+              before registration opens.
             </p>
 
           </article>
 
-          <article class="reg-info-card">
+          <!-- CANCELLATION POLICY -->
+
+          <article class="reg-info-card"
+                   id="cancellation">
+
+            <div class="reg-info-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.6"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M3 10a9 9 0 1 1 2 8"></path>
+
+                <path d="M3 4v6h6"></path>
+
+                <path d="M12 7v5l3 2"></path>
+
+              </svg>
+
+            </div>
 
             <h3>Cancellation & Refunds</h3>
 
@@ -771,7 +1019,29 @@
 
           </article>
 
+          <!-- REGISTRATION INCLUSIONS -->
+
           <article class="reg-info-card">
+
+            <div class="reg-info-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.6"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <rect x="5" y="4"
+                      width="14" height="17"
+                      rx="1"></rect>
+
+                <path d="M9 3h6v3H9ZM8 11l2 2 5-5M8 17h8"></path>
+
+              </svg>
+
+            </div>
 
             <h3>Registration Inclusions</h3>
 
@@ -783,21 +1053,56 @@
 
           </article>
 
-          <article class="reg-info-card">
+          <!-- INTERNATIONAL PARTICIPANTS -->
+
+          <article class="reg-info-card"
+                   id="invitation">
+
+            <div class="reg-info-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.6"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <circle cx="12" cy="12" r="9"></circle>
+
+                <ellipse cx="12" cy="12"
+                         rx="4" ry="9"></ellipse>
+
+                <path d="M3 12h18"></path>
+
+              </svg>
+
+            </div>
 
             <h3>International Participants</h3>
 
             <p>
               Information regarding visa support
-              and invitation letter requests will
-              be announced when available.
+              and invitation letter requests
+              will be announced when available.
             </p>
 
             <a href="venue.html"
                class="reg-text-link">
 
               Venue & Travel
-              <span aria-hidden="true">→</span>
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M4 12h15M13 6l6 6-6 6"></path>
+
+              </svg>
 
             </a>
 
@@ -807,7 +1112,9 @@
 
       </section>
 
-      <!-- CONTACT -->
+      <!-- =====================================
+           REGISTRATION ENQUIRIES
+      ====================================== -->
 
       <section class="reg-contact">
 
@@ -816,8 +1123,10 @@
           <h3>Registration Enquiries</h3>
 
           <p>
+
             Contact the organizing committee
             for further information.
+
           </p>
 
         </div>
@@ -826,7 +1135,18 @@
            class="reg-button">
 
           Contact Us
-          <span aria-hidden="true">→</span>
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <path d="M4 12h15M13 6l6 6-6 6"></path>
+
+          </svg>
 
         </a>
 
@@ -836,14 +1156,17 @@
 
   </main>
 
-  <!-- SHARED FOOTER -->
+  <!-- =====================================
+       SHARED FOOTER
+  ====================================== -->
 
   <div id="siteFooter"></div>
 
   <!-- SHARED SCRIPTS -->
 
-  <script src="config.js"></script>
-  <script src="layout.js"></script>
+  <script src="config.js" defer></script>
+  <script src="layout.js" defer></script>
 
 </body>
+
 </html>
