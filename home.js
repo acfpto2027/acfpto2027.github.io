@@ -2,14 +2,13 @@
 /* =====================================================
    ACFPTO 2027
    HOME PAGE CONTROLLER
+
    THEME B — REFINED GOLD
 
-   Updated:
-   - Important Dates comparison table
-   - Early Bird and Regular periods
-   - Call for Abstracts
-   - Official Abstract Templates
-   - Responsive mobile layout
+   Important Dates — Style A
+   Full year in every date
+   Mobile responsive
+   Original mathematical animation retained
 
    Requires:
    config.js, layout.js, style.css, theme.css
@@ -32,10 +31,10 @@
 
   const FEATURES = CONFIG.features || {};
   const DISPLAY = CONFIG.homeDisplay || {};
+
   const SVG_NS = "http://www.w3.org/2000/svg";
 
-  const getLayout = () =>
-    window.ACFPTO_LAYOUT || {};
+  const getLayout = () => window.ACFPTO_LAYOUT || {};
 
 
   /* ===================================================
@@ -47,19 +46,23 @@
   }
 
   function setText(id, value) {
+
     const element = getElement(id);
 
     if (element && value !== undefined) {
       element.textContent = value ?? "";
     }
+
   }
 
   function setVisible(id, visible) {
+
     const element = getElement(id);
 
     if (element) {
       element.hidden = !visible;
     }
+
   }
 
   function featureEnabled(name) {
@@ -67,6 +70,7 @@
   }
 
   function siteURL(path = "") {
+
     const layout = getLayout();
 
     if (typeof layout.siteURL === "function") {
@@ -74,6 +78,7 @@
     }
 
     return new URL(path, window.location.href).href;
+
   }
 
   function safeURL(value) {
@@ -81,6 +86,7 @@
     if (!value) return null;
 
     try {
+
       const url = new URL(value, siteURL());
 
       if (
@@ -93,7 +99,9 @@
       return url.href;
 
     } catch {
+
       return null;
+
     }
 
   }
@@ -140,10 +148,7 @@
 
   function createIcon(path, size = 24) {
 
-    const svg = document.createElementNS(
-      SVG_NS,
-      "svg"
-    );
+    const svg = document.createElementNS(SVG_NS, "svg");
 
     svg.setAttribute("width", size);
     svg.setAttribute("height", size);
@@ -163,11 +168,7 @@
 
   function createPageLink(label, pageKey, href, className) {
 
-    const link = createNode(
-      "a",
-      className,
-      label
-    );
+    const link = createNode("a", className, label);
 
     link.href = safeURL(
       CONFIG.pages?.[pageKey]?.href || href
@@ -194,9 +195,9 @@
 
     style.textContent = `
 
-      /* -----------------------------------------------
-         IMPORTANT DATES — COMPARISON TABLE
-      ----------------------------------------------- */
+      /* ================================================
+         IMPORTANT DATES — STYLE A
+      ================================================= */
 
       #dates {
         background: #ffffff;
@@ -212,6 +213,10 @@
         color: #667085;
       }
 
+      #dates .dates-heading .section-title {
+        margin-bottom: 0;
+      }
+
       .home-dates-panel {
         width: 100%;
         min-width: 0;
@@ -222,8 +227,8 @@
         table-layout: fixed;
         border-collapse: collapse;
         border: 1px solid #dedbd3;
-        color: #101f3b;
         background: #ffffff;
+        color: #101f3b;
       }
 
       .home-date-table col:first-child {
@@ -237,6 +242,7 @@
 
       .home-date-table th,
       .home-date-table td {
+        box-sizing: border-box;
         padding: 20px 18px;
         vertical-align: middle;
         border-bottom: 1px solid #e5e1d8;
@@ -266,31 +272,35 @@
       }
 
       .home-date-table tbody th {
+        text-align: left;
         font-size: 15px;
         font-weight: 650;
-        text-align: left;
         overflow-wrap: break-word;
       }
 
       .home-date-table tbody td {
+        text-align: center;
         font-size: 16px;
         font-weight: 650;
-        text-align: center;
         border-left: 1px solid #e5e1d8;
-      }
-
-      .home-date-table tbody tr:nth-child(even) {
-        background: #faf9f6;
+        white-space: normal;
       }
 
       .home-date-table tbody td:first-of-type {
         color: #80591e;
       }
 
+      .home-date-table tbody tr:nth-child(even) {
+        background: #faf9f6;
+      }
+
+
+      /* Conference dates strip */
+
       .home-conference-dates {
         display: flex;
-        justify-content: center;
         align-items: center;
+        justify-content: center;
         gap: 16px;
         padding: 22px 18px;
         margin-top: 14px;
@@ -308,7 +318,7 @@
         letter-spacing: .1em;
         font-weight: 700;
         color: #687386;
-        margin-bottom: 4px;
+        margin: 0 0 4px;
       }
 
       .home-conference-date-value {
@@ -316,12 +326,13 @@
         font-weight: 750;
         line-height: 1.3;
         color: #101f3b;
+        margin: 0;
       }
 
 
-      /* -----------------------------------------------
-         CALL FOR ABSTRACTS — ACADEMIC EDITORIAL
-      ----------------------------------------------- */
+      /* ================================================
+         CALL FOR ABSTRACTS
+      ================================================= */
 
       #call-for-abstracts {
         background: #faf8f3;
@@ -400,6 +411,9 @@
         color: #536174;
         margin-top: 7px;
       }
+
+
+      /* Abstract templates */
 
       .home-template-card {
         padding: 24px;
@@ -483,10 +497,9 @@
       }
 
 
-      /* -----------------------------------------------
+      /* ================================================
          PLENARY SPEAKERS
-         Preserve existing Home speaker layout
-      ----------------------------------------------- */
+      ================================================= */
 
       #speakerGrid.home-plenary-grid {
         display: grid;
@@ -514,7 +527,9 @@
         background: #ebe8e1;
       }
 
-      #speakerGrid .home-speaker-photo-wrap .speaker-photo {
+      #speakerGrid
+      .home-speaker-photo-wrap
+      .speaker-photo {
         display: block;
         position: absolute;
         inset: 0;
@@ -527,7 +542,9 @@
         opacity: 0;
       }
 
-      #speakerGrid .home-speaker-photo-wrap.is-loaded .speaker-photo {
+      #speakerGrid
+      .home-speaker-photo-wrap.is-loaded
+      .speaker-photo {
         opacity: 1;
       }
 
@@ -541,7 +558,8 @@
         font-weight: 700;
       }
 
-      #speakerGrid .home-speaker-photo-wrap.is-loaded
+      #speakerGrid
+      .home-speaker-photo-wrap.is-loaded
       .home-speaker-placeholder {
         visibility: hidden;
       }
@@ -582,9 +600,9 @@
       }
 
 
-      /* -----------------------------------------------
-         RESPONSIVE DESIGN
-      ----------------------------------------------- */
+      /* ================================================
+         TABLET RESPONSIVE
+      ================================================= */
 
       @media (max-width: 1000px) {
 
@@ -606,6 +624,7 @@
 
       }
 
+
       @media (max-width: 800px) {
 
         #call-for-abstracts .home-call-layout {
@@ -620,14 +639,15 @@
 
       }
 
+
+      /* ================================================
+         MOBILE RESPONSIVE
+      ================================================= */
+
       @media (max-width: 600px) {
 
         #dates .dates-heading {
-          margin-bottom: 15px;
-        }
-
-        #dates .dates-period {
-          font-size: 12px;
+          margin-bottom: 18px;
         }
 
         .home-date-table col:first-child {
@@ -641,11 +661,12 @@
 
         .home-date-table th,
         .home-date-table td {
-          padding: 13px 7px;
+          padding: 13px 6px;
         }
 
         .home-date-table thead th {
-          font-size: 12px;
+          font-size: 13px;
+          line-height: 1.4;
         }
 
         .home-date-table tbody th {
@@ -654,8 +675,9 @@
         }
 
         .home-date-table tbody td {
-          font-size: 13px;
-          line-height: 1.45;
+          font-size: 12px;
+          line-height: 1.5;
+          white-space: normal;
         }
 
         .home-conference-dates {
@@ -668,7 +690,7 @@
         }
 
         .home-conference-label {
-          font-size: 9px;
+          font-size: 10px;
         }
 
         .home-template-card {
@@ -730,19 +752,30 @@
 
       }
 
-      @media (max-width: 340px) {
+
+      @media (max-width: 380px) {
 
         .home-date-table th,
         .home-date-table td {
-          padding: 10px 5px;
-          font-size: 11px;
+          padding: 11px 5px;
+          font-size: 11px !important;
         }
+
+        .home-conference-date-value {
+          font-size: 17px;
+        }
+
+      }
+
+
+      @media (max-width: 340px) {
 
         #speakerGrid.home-plenary-grid {
           grid-template-columns: 1fr;
         }
 
       }
+
 
       @media (prefers-reduced-motion: reduce) {
 
@@ -779,6 +812,7 @@
 
     if (!logo) return;
 
+
     function showFallback() {
 
       logo.hidden = true;
@@ -793,6 +827,7 @@
       }
 
     }
+
 
     function showLogo() {
 
@@ -809,29 +844,40 @@
 
     }
 
+
     const logoURL = safeURL(conference.logo);
 
     if (
       !featureEnabled("showConferenceLogo") ||
       !logoURL
     ) {
+
       showFallback();
       return;
+
     }
 
     logo.alt = [
+
       conference.shortName,
+
       conference.theme,
+
       conference.themeSubtitle
+
     ].filter(Boolean).join(" — ");
 
-    logo.addEventListener("load", showLogo, {
-      once: true
-    });
+    logo.addEventListener(
+      "load",
+      showLogo,
+      { once: true }
+    );
 
-    logo.addEventListener("error", showFallback, {
-      once: true
-    });
+    logo.addEventListener(
+      "error",
+      showFallback,
+      { once: true }
+    );
 
     logo.loading = "eager";
 
@@ -878,25 +924,13 @@
       ].filter(Boolean).join(", ")
     );
 
-    setText(
-      "venueName",
-      venue.name || ""
-    );
+    setText("venueName", venue.name || "");
 
-    setText(
-      "venueAddress",
-      venue.address || ""
-    );
+    setText("venueAddress", venue.address || "");
 
-    setText(
-      "destinationName",
-      venue.city || ""
-    );
+    setText("destinationName", venue.city || "");
 
-    setText(
-      "conferenceTheme",
-      conference.theme || ""
-    );
+    setText("conferenceTheme", conference.theme || "");
 
     setText(
       "conferenceThemeSubtitle",
@@ -932,16 +966,21 @@
       !calendar.title ||
       !calendar.dates
     ) {
+
       link.hidden = true;
       return;
+
     }
+
 
     const url = new URL(
       "https://calendar.google.com/calendar/render"
     );
 
     url.searchParams.set("action", "TEMPLATE");
+
     url.searchParams.set("text", calendar.title);
+
     url.searchParams.set("dates", calendar.dates);
 
     if (calendar.location) {
@@ -957,7 +996,9 @@
     }
 
     link.href = url.href;
+
     link.target = "_blank";
+
     link.rel = "noopener noreferrer";
 
     link.removeAttribute("download");
@@ -969,7 +1010,9 @@
 
   /* ===================================================
      07. ORIGINAL MATHEMATICAL GRAPHIC
-     Preserve the original 38 contour ellipses
+
+     Preserve the original 38 contour ellipses.
+     The animated iteration path remains in index.html.
   =================================================== */
 
   function renderMathematicalGraphic() {
@@ -992,6 +1035,7 @@
 
     contours.replaceChildren();
 
+
     for (let i = 0; i < 38; i++) {
 
       const ellipse = document.createElementNS(
@@ -1000,13 +1044,19 @@
       );
 
       const cx = 405 + i * 1.9;
+
       const cy = 320 - i * 0.8;
+
       const rx = 20 + i * 10;
+
       const ry = rx * 0.56;
 
       ellipse.setAttribute("cx", cx);
+
       ellipse.setAttribute("cy", cy);
+
       ellipse.setAttribute("rx", rx);
+
       ellipse.setAttribute("ry", ry);
 
       ellipse.setAttribute(
@@ -1040,7 +1090,13 @@
 
   /* ===================================================
      08. IMPORTANT DATES
-     STYLE A — COMPARISON TABLE
+
+     FINAL STYLE A
+
+     Activity | Early Bird | Regular
+
+     All dates include the year.
+     No redundant period label.
   =================================================== */
 
   function renderImportantDates() {
@@ -1052,21 +1108,23 @@
     if (!featureEnabled("showImportantDates")) {
 
       section.hidden = true;
-
       return;
 
     }
 
     section.hidden = false;
 
+
     const schedule = CONFIG.schedule || {};
+
     const settings = DISPLAY.importantDates || {};
 
     const early = schedule.early;
+
     const regular = schedule.regular;
 
 
-    /* Fallback for older configuration */
+    /* Fallback for older configurations */
 
     if (!early || !regular) {
 
@@ -1092,7 +1150,7 @@
     }
 
 
-    /* Section heading */
+    /* Important Dates heading */
 
     const heading = section.querySelector(
       ".dates-heading"
@@ -1108,19 +1166,30 @@
 
       title.id = "homeDatesTitle";
 
-      const subtitle = createNode(
-        "p",
-        "dates-period",
-        settings.periodLabel ||
-        "January – March 2027"
-      );
+      heading.replaceChildren(title);
 
-      heading.replaceChildren(title, subtitle);
+
+      /* Display period only if explicitly enabled */
+
+      if (
+        settings.showPeriodLabel !== false &&
+        settings.periodLabel
+      ) {
+
+        const subtitle = createNode(
+          "p",
+          "dates-period",
+          settings.periodLabel
+        );
+
+        heading.appendChild(subtitle);
+
+      }
 
     }
 
 
-    /* Container */
+    /* Replace the previous timeline */
 
     let panel = getElement("homeDatesTable");
 
@@ -1172,17 +1241,22 @@
     const colgroup = createNode("colgroup");
 
     colgroup.append(
+
       createNode("col"),
+
       createNode("col"),
+
       createNode("col")
+
     );
 
     table.appendChild(colgroup);
 
 
-    /* Table header */
+    /* Table headings */
 
     const thead = createNode("thead");
+
     const headerRow = createNode("tr");
 
     const activityHeading = createNode(
@@ -1212,13 +1286,19 @@
       earlyHeading,
       regularHeading
     ].forEach(cell => {
+
       cell.scope = "col";
+
     });
 
     headerRow.append(
+
       activityHeading,
+
       earlyHeading,
+
       regularHeading
+
     );
 
     thead.appendChild(headerRow);
@@ -1226,22 +1306,23 @@
     table.appendChild(thead);
 
 
-    /* Date labels */
+    /* Date labels from config.js */
 
     function label(item) {
 
       return item?.shortLabel ||
-        item?.dateLabel ||
-        "To be announced";
+             item?.dateLabel ||
+             "To be announced";
 
     }
 
 
-    /* Table rows */
+    /* Registration and abstract submission */
 
     const rows = [
 
       {
+
         title:
           settings.registrationLabel ||
           "Registration & Abstract Submission",
@@ -1257,20 +1338,30 @@
             regular.abstractSubmission ||
             regular.registration
           )
+
       },
 
+
+      /* Acceptance notification */
+
       {
+
         title:
           settings.acceptanceLabel ||
           "Acceptance Notification",
 
-        early: label(early.acceptance),
+        early:
+          label(early.acceptance),
 
-        regular: label(regular.acceptance)
+        regular:
+          label(regular.acceptance)
+
       }
 
     ];
 
+
+    /* Payment periods */
 
     if (featureEnabled("showPaymentDates")) {
 
@@ -1280,13 +1371,18 @@
           settings.paymentLabel ||
           "Payment Period",
 
-        early: label(early.payment),
+        early:
+          label(early.payment),
 
-        regular: label(regular.payment)
+        regular:
+          label(regular.payment)
 
       });
 
     }
+
+
+    /* Render rows */
 
     const tbody = createNode("tbody");
 
@@ -1315,9 +1411,13 @@
       );
 
       row.append(
+
         activity,
+
         earlyDate,
+
         regularDate
+
       );
 
       tbody.appendChild(row);
@@ -1329,7 +1429,7 @@
     panel.appendChild(table);
 
 
-    /* Conference dates */
+    /* Conference date strip */
 
     if (settings.showConferenceDates !== false) {
 
@@ -1339,11 +1439,15 @@
       );
 
       const icon = createIcon(
+
         `<rect x="3" y="5"
                width="18" height="16"
                rx="1"/>
+
          <path d="M7 2v6M17 2v6M3 10h18"/>`,
+
         30
+
       );
 
       const copy = createNode("div");
@@ -1375,7 +1479,6 @@
 
   /* ===================================================
      09. CALL FOR ABSTRACTS
-     ACADEMIC EDITORIAL DESIGN
   =================================================== */
 
   function renderCallForAbstracts() {
@@ -1387,20 +1490,22 @@
     if (!featureEnabled("showCallForAbstracts")) {
 
       section.hidden = true;
-
       return;
 
     }
 
     section.hidden = false;
 
+
     const config = CONFIG.callForAbstracts || {};
+
     const submission = CONFIG.submission || {};
+
     const settings = DISPLAY.callForAbstracts || {};
 
-    const container = section.querySelector(
-      ".call-layout"
-    ) || section.querySelector(".container");
+    const container =
+      section.querySelector(".call-layout") ||
+      section.querySelector(".container");
 
     if (!container) return;
 
@@ -1409,9 +1514,7 @@
     container.replaceChildren();
 
 
-    /* -----------------------------------------------
-       Main content
-    ----------------------------------------------- */
+    /* Main content */
 
     const main = createNode(
       "div",
@@ -1441,24 +1544,21 @@
 
     description.id = "conferenceDescription";
 
-    main.append(
-      accent,
-      title,
-      description
-    );
+    main.append(accent, title, description);
 
 
-    /* -----------------------------------------------
-       Opening date
-    ----------------------------------------------- */
+    /* Submission opening date */
 
     const openingISO =
       submission.opensOn ||
       config.opensOn;
 
     const openingDate = openingISO
+
       ? new Date(openingISO + "T00:00:00Z")
+
       : null;
+
 
     if (
       settings.showOpeningDate !== false &&
@@ -1476,10 +1576,7 @@
         "home-call-calendar"
       );
 
-      calendar.setAttribute(
-        "aria-hidden",
-        "true"
-      );
+      calendar.setAttribute("aria-hidden", "true");
 
       const month = createNode(
         "span",
@@ -1525,24 +1622,16 @@
         }).format(openingDate)
       );
 
-      openingInfo.append(
-        openingLabel,
-        dateLabel
-      );
+      openingInfo.append(openingLabel, dateLabel);
 
-      opening.append(
-        calendar,
-        openingInfo
-      );
+      opening.append(calendar, openingInfo);
 
       main.appendChild(opening);
 
     }
 
 
-    /* -----------------------------------------------
-       Submission actions
-    ----------------------------------------------- */
+    /* Submission actions */
 
     const actions = createNode(
       "div",
@@ -1554,7 +1643,7 @@
       const guidelines = createPageLink(
 
         config.guidelinesButtonLabel ||
-        "Submission Guidelines",
+          "Submission Guidelines",
 
         "guidelines",
 
@@ -1589,9 +1678,7 @@
     main.appendChild(actions);
 
 
-    /* -----------------------------------------------
-       Right column
-    ----------------------------------------------- */
+    /* Right column */
 
     const side = createNode(
       "div",
@@ -1602,11 +1689,8 @@
     /* Official Abstract Templates */
 
     const templateURL = safeURL(
-
       submission.template?.folder ||
-
       CONFIG.pages?.templates?.href
-
     );
 
     if (
@@ -1632,12 +1716,17 @@
       );
 
       iconWrap.appendChild(
+
         createIcon(
+
           `<path d="M6 2h8l5 5v15H6z
                    M14 2v6h5
                    M9 13h7M9 17h7"/>`,
+
           28
+
         )
+
       );
 
       const templateCopy = createNode("div");
@@ -1657,13 +1746,19 @@
       );
 
       templateCopy.append(
+
         templateTitle,
+
         templateDescription
+
       );
 
       templateMain.append(
+
         iconWrap,
+
         templateCopy
+
       );
 
       const templateButton = createNode(
@@ -1672,7 +1767,9 @@
       );
 
       templateButton.href = templateURL;
+
       templateButton.target = "_blank";
+
       templateButton.rel = "noopener noreferrer";
 
       const buttonText = createNode(
@@ -1683,13 +1780,19 @@
       );
 
       templateButton.append(
+
         buttonText,
+
         createArrow()
+
       );
 
       templateCard.append(
+
         templateMain,
+
         templateButton
+
       );
 
       side.appendChild(templateCard);
@@ -1700,8 +1803,11 @@
     /* Conference topics */
 
     const topics = Array.isArray(CONFIG.topics)
+
       ? CONFIG.topics.filter(Boolean)
+
       : [];
+
 
     if (topics.length > 0) {
 
@@ -1742,9 +1848,13 @@
         CONFIG.topicsConfirmed === true;
 
       topicsSection.append(
+
         topicsHeading,
+
         topicsList,
+
         topicStatus
+
       );
 
       side.appendChild(topicsSection);
@@ -1763,46 +1873,63 @@
   const QUICK_ICONS = {
 
     programme: `
+
       <rect x="3" y="5"
             width="18" height="16" rx="2"/>
+
       <path d="M7 2v6M17 2v6M3 10h18
                M7 14h3M14 14h3"/>
+
     `,
 
     speakers: `
+
       <rect x="9" y="2"
             width="6" height="13" rx="3"/>
+
       <path d="M5 10v2
                a7 7 0 0 0 14 0v-2
                M12 19v3M8 22h8"/>
+
     `,
 
     registration: `
+
       <circle cx="9" cy="7" r="4"/>
+
       <path d="M2 21v-3
                a7 7 0 0 1 14 0v3
                M19 8v8M15 12h8"/>
+
     `,
 
     submission: `
+
       <path d="M5 2h9l5 5v15H5z
                M14 2v6h5
                M8 13h8M8 17h8"/>
+
     `,
 
     committee: `
+
       <circle cx="9" cy="7" r="3"/>
+
       <path d="M2 21v-3
                a7 7 0 0 1 14 0v3
                M17 4a3 3 0 0 1 0 6
                M18 14q4 1 4 5v2"/>
+
     `,
 
     venue: `
+
       <path d="M12 22Q4 13 4 9
                a8 8 0 1 1 16 0
                Q20 13 12 22Z"/>
+
       <circle cx="12" cy="9" r="3"/>
+
     `
 
   };
@@ -1864,18 +1991,23 @@
     if (!featureEnabled("showQuickAccess")) {
 
       setVisible("explore", false);
-
       return;
 
     }
 
+
     QUICK_ACCESS.forEach(item => {
 
       const link = createPageLink(
+
         "",
+
         item.page,
+
         item.href,
+
         "explore-item"
+
       );
 
       const icon = createNode(
@@ -1884,10 +2016,12 @@
       );
 
       icon.appendChild(
+
         createIcon(
           QUICK_ICONS[item.page] || "",
           24
         )
+
       );
 
       const bottom = createNode(
@@ -1938,8 +2072,11 @@
         : [])
 
     ]
+
       .filter(Boolean)
+
       .map(safeURL)
+
       .filter(Boolean);
 
     return [...new Set(sources)];
@@ -1954,20 +2091,27 @@
       "home-speaker-photo-wrap"
     );
 
-    const initials = String(
-      speaker.name || ""
-    )
+    const initials = String(speaker.name || "")
+
       .replace(
         /^(Assoc\.\s*Prof\.\s*Dr\.|Prof\.|Dr\.)\s*/i,
         ""
       )
+
       .trim()
+
       .split(/\s+/)
+
       .filter(Boolean)
+
       .slice(0, 2)
+
       .map(word => word.charAt(0))
+
       .join("")
+
       .toUpperCase();
+
 
     const placeholder = createNode(
       "div",
@@ -1979,9 +2123,11 @@
 
     wrapper.appendChild(placeholder);
 
+
     const sources = getSpeakerPhotoSources(speaker);
 
     if (!sources.length) return wrapper;
+
 
     const image = createNode(
       "img",
@@ -1989,16 +2135,20 @@
     );
 
     image.alt = speaker.name;
+
     image.loading = "eager";
+
     image.decoding = "async";
 
     let currentSource = 0;
+
 
     image.addEventListener("load", () => {
 
       wrapper.classList.add("is-loaded");
 
     });
+
 
     image.addEventListener("error", () => {
 
@@ -2018,6 +2168,7 @@
 
     });
 
+
     wrapper.appendChild(image);
 
     image.src = sources[0];
@@ -2029,7 +2180,8 @@
 
   /* ===================================================
      13. PLENARY SPEAKERS
-     Show two featured plenary speakers on Home
+
+     Display only two Plenary Speakers on Home.
   =================================================== */
 
   function renderSpeakers() {
@@ -2040,11 +2192,15 @@
 
     grid.replaceChildren();
 
+
     const speakers = Array.isArray(CONFIG.speakers)
+
       ? CONFIG.speakers.filter(
           speaker => speaker && speaker.name
         )
+
       : [];
+
 
     const plenarySpeakers = speakers.filter(
 
@@ -2052,6 +2208,7 @@
         String(speaker.type).toLowerCase() === "plenary"
 
     );
+
 
     if (
       !featureEnabled("showInvitedSpeakers") ||
@@ -2068,6 +2225,7 @@
     grid.classList.add("home-plenary-grid");
 
     const section = getElement("speakers");
+
 
     if (section) {
 
@@ -2088,13 +2246,17 @@
         viewAll.href = siteURL("speakers.html");
 
         viewAll.replaceChildren(
+
           document.createTextNode("View All Speakers "),
+
           createArrow()
+
         );
 
       }
 
     }
+
 
     plenarySpeakers.slice(0, 2).forEach(speaker => {
 
@@ -2111,33 +2273,41 @@
       );
 
       info.appendChild(
+
         createNode(
           "h3",
           "speaker-name",
           speaker.name
         )
+
       );
+
 
       if (speaker.affiliation) {
 
         info.appendChild(
+
           createNode(
             "p",
             "speaker-affiliation",
             speaker.affiliation
           )
+
         );
 
       }
 
+
       if (speaker.country) {
 
         info.appendChild(
+
           createNode(
             "p",
             "speaker-country",
             speaker.country
           )
+
         );
 
       }
@@ -2147,6 +2317,7 @@
       grid.appendChild(card);
 
     });
+
 
     setVisible(
       "speakers",
@@ -2169,6 +2340,7 @@
     list.replaceChildren();
 
     const announcements =
+
       Array.isArray(CONFIG.announcements)
 
         ? CONFIG.announcements.filter(
@@ -2177,16 +2349,17 @@
 
         : [];
 
+
     if (
       !featureEnabled("showAnnouncements") ||
       !announcements.length
     ) {
 
       setVisible("announcements", false);
-
       return;
 
     }
+
 
     announcements.slice(0, 3).forEach(item => {
 
@@ -2211,6 +2384,7 @@
 
       const href = safeURL(item.href);
 
+
       if (href) {
 
         const link = createNode(
@@ -2220,7 +2394,10 @@
 
         link.href = href;
 
-        link.setAttribute("aria-label", item.title);
+        link.setAttribute(
+          "aria-label",
+          item.title
+        );
 
         link.appendChild(createArrow());
 
@@ -2231,6 +2408,7 @@
       list.appendChild(row);
 
     });
+
 
     setVisible(
       "announcements",
@@ -2253,8 +2431,11 @@
     );
 
     const visible =
+
       featureEnabled("showPublication") &&
+
       description.trim().length > 0;
+
 
     setVisible("publication", visible);
 
@@ -2268,6 +2449,7 @@
     const link = getElement("publicationLink");
 
     const href = safeURL(publication.href);
+
 
     if (link) {
 
@@ -2301,19 +2483,27 @@
       featureEnabled("showVenue")
     );
 
+
     const mapLink =
+
       getElement("venueMapLink") ||
+
       document.querySelector(".venue-link");
 
+
     const mapURL = safeURL(venue.mapURL);
+
 
     if (mapLink) {
 
       if (mapURL) {
 
         mapLink.href = mapURL;
+
         mapLink.target = "_blank";
+
         mapLink.rel = "noopener noreferrer";
+
         mapLink.hidden = false;
 
       } else {
@@ -2324,11 +2514,13 @@
 
     }
 
+
     const visual = document.querySelector(
       ".venue-visual"
     );
 
     if (!visual) return;
+
 
     const imageSources = [
 
@@ -2341,17 +2533,23 @@
       "assets/images/cavalli.jpg"
 
     ]
+
       .filter(Boolean)
+
       .map(safeURL)
+
       .filter(Boolean);
+
 
     const sources = [...new Set(imageSources)];
 
     if (!sources.length) return;
 
+
     const image = new Image();
 
     let currentSource = 0;
+
 
     image.onload = () => {
 
@@ -2362,9 +2560,11 @@
           rgba(9,24,46,.75),
           rgba(9,24,46,.05) 80%
         ),
+
         url(${JSON.stringify(sources[currentSource])})`;
 
     };
+
 
     image.onerror = () => {
 
@@ -2393,10 +2593,15 @@
   =================================================== */
 
   function renderOrganizations({
+
     sectionId,
+
     gridId,
+
     data,
+
     feature
+
   }) {
 
     const grid = getElement(gridId);
@@ -2405,9 +2610,13 @@
 
     grid.replaceChildren();
 
+
     const organizations = Array.isArray(data)
+
       ? data
+
       : [];
+
 
     if (
       !featureEnabled(feature) ||
@@ -2415,10 +2624,10 @@
     ) {
 
       setVisible(sectionId, false);
-
       return;
 
     }
+
 
     organizations.forEach(item => {
 
@@ -2428,6 +2637,7 @@
 
       if (!logoURL) return;
 
+
       const card = createNode(
         "div",
         "partner-logo"
@@ -2436,7 +2646,9 @@
       const image = createNode("img");
 
       image.alt = item.name;
+
       image.loading = "lazy";
+
 
       image.addEventListener("error", () => {
 
@@ -2450,6 +2662,7 @@
 
       });
 
+
       const name = createNode(
         "p",
         "",
@@ -2458,15 +2671,21 @@
 
       const website = safeURL(item.website);
 
+
       if (website) {
 
         const link = createNode("a");
 
         link.href = website;
+
         link.target = "_blank";
+
         link.rel = "noopener noreferrer";
 
-        link.setAttribute("aria-label", item.name);
+        link.setAttribute(
+          "aria-label",
+          item.name
+        );
 
         link.appendChild(image);
 
@@ -2478,6 +2697,7 @@
 
       }
 
+
       card.appendChild(name);
 
       grid.appendChild(card);
@@ -2485,6 +2705,7 @@
       image.src = logoURL;
 
     });
+
 
     setVisible(
       sectionId,
