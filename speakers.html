@@ -2,17 +2,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <title>Conference Speakers | ACFPTO 2027</title>
 
   <meta name="description"
         content="Meet the plenary and invited speakers of ACFPTO 2027, Ayutthaya, Thailand.">
 
+  <!-- SHARED STYLES -->
+
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
 
   <style>
+
     /* =====================================
        SPEAKERS PAGE
     ===================================== */
@@ -28,6 +35,13 @@
 
       background: var(--sp-ivory);
       color: var(--sp-navy);
+      font-family: inherit;
+    }
+
+    .speakers-page *,
+    .speakers-page *::before,
+    .speakers-page *::after {
+      box-sizing: border-box;
     }
 
     .sp-container {
@@ -35,12 +49,14 @@
       margin: 0 auto;
     }
 
-    /* PAGE BANNER */
+    /* =====================================
+       PAGE BANNER
+    ===================================== */
 
     .sp-banner {
       background: var(--sp-navy);
-      color: #fff;
-      padding: 35px 0 58px;
+      color: #ffffff;
+      padding: 35px 0 55px;
       border-bottom: 3px solid var(--sp-gold);
     }
 
@@ -51,7 +67,7 @@
       gap: 10px;
       font-size: 13px;
       color: #b9c4d5;
-      margin-bottom: 38px;
+      margin-bottom: 32px;
     }
 
     .sp-breadcrumb a {
@@ -80,48 +96,50 @@
     }
 
     .sp-banner h1 {
-      color: #fff;
-      font-size: clamp(34px, 5vw, 58px);
+      color: #ffffff;
+      font-size: clamp(34px, 5vw, 56px);
       line-height: 1.15;
       letter-spacing: -1.5px;
-      margin: 0 0 18px;
       font-weight: 750;
+      margin: 0 0 17px;
+      font-family: inherit;
     }
 
     .sp-banner-meta {
       color: #dbe2ee;
       font-size: 15px;
       margin: 0;
+      line-height: 1.6;
     }
 
-    /* SECTIONS */
+    /* =====================================
+       MAIN CONTENT
+    ===================================== */
 
     .sp-content {
-      padding: 65px 0 80px;
+      padding: 55px 0 75px;
     }
 
     .sp-section {
-      margin-bottom: 65px;
-    }
-
-    .sp-section:last-child {
-      margin-bottom: 0;
+      margin-bottom: 60px;
+      scroll-margin-top: 120px;
     }
 
     .sp-section-heading {
       display: flex;
       align-items: center;
-      gap: 15px;
-      margin-bottom: 28px;
+      gap: 16px;
+      margin-bottom: 26px;
     }
 
     .sp-section-heading h2 {
-      font-size: clamp(26px, 3vw, 34px);
-      line-height: 1.3;
-      letter-spacing: -0.7px;
       color: var(--sp-navy);
-      margin: 0;
+      font-size: clamp(25px, 3vw, 33px);
+      line-height: 1.3;
+      letter-spacing: -0.6px;
       font-weight: 750;
+      font-family: inherit;
+      margin: 0;
     }
 
     .sp-section-heading::after {
@@ -131,12 +149,14 @@
       background: var(--sp-border);
     }
 
-    /* GRID */
+    /* =====================================
+       SPEAKER GRID
+    ===================================== */
 
     .sp-plenary-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
+      gap: 26px;
     }
 
     .sp-invited-grid {
@@ -145,30 +165,35 @@
       gap: 22px;
     }
 
-    /* SPEAKER CARD */
+    /* =====================================
+       SPEAKER CARD
+    ===================================== */
 
     .sp-card {
       min-width: 0;
-      background: #ffffff;
-      border: 1px solid var(--sp-border);
       display: flex;
       flex-direction: column;
-      transition: box-shadow 0.2s ease,
-                  transform 0.2s ease;
+      background: #ffffff;
+      border: 1px solid var(--sp-border);
+      transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
     }
 
     .sp-card:hover {
-      box-shadow: 0 8px 25px rgba(16, 31, 59, 0.08);
       transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(16,31,59,0.08);
     }
 
     .sp-plenary-grid .sp-card {
-      border-top: 3px solid var(--sp-gold);
       display: grid;
-      grid-template-columns: 42% minmax(0, 1fr);
+      grid-template-columns: 43% minmax(0, 1fr);
+      border-top: 3px solid var(--sp-gold);
     }
 
-    /* SPEAKER PHOTO */
+    /* =====================================
+       SPEAKER PHOTO
+    ===================================== */
 
     .sp-photo {
       position: relative;
@@ -179,7 +204,7 @@
 
     .sp-plenary-grid .sp-photo {
       aspect-ratio: auto;
-      min-height: 245px;
+      min-height: 270px;
     }
 
     .sp-photo img {
@@ -188,76 +213,89 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      max-width: none;
       object-fit: cover;
-      object-position: center 25%;
+      object-position: center 23%;
+      border-radius: 0;
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .sp-photo img[hidden] {
-      display: none;
+    .sp-photo.is-loaded img {
+      opacity: 1;
+    }
+
+    .sp-photo.is-loaded .sp-photo-placeholder {
+      visibility: hidden;
     }
 
     .sp-photo-placeholder {
       position: absolute;
       inset: 0;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: #ebe8e1;
-      color: #a49b8b;
-      font-size: 42px;
-      font-weight: 600;
-      letter-spacing: -2px;
+      color: #aba295;
     }
 
-    .sp-photo-placeholder[hidden] {
-      display: none;
+    .sp-photo-placeholder svg {
+      width: 50px;
+      height: 50px;
+      stroke-width: 1.1;
     }
 
-    /* SPEAKER INFORMATION */
+    /* =====================================
+       SPEAKER INFORMATION
+    ===================================== */
 
     .sp-info {
-      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      flex: 1;
       min-width: 0;
+      padding: 24px 20px;
     }
 
     .sp-plenary-grid .sp-info {
-      padding: 29px 23px;
       justify-content: center;
+      padding: 26px 23px;
     }
 
     .sp-name {
       color: var(--sp-navy);
-      font-size: 20px;
-      line-height: 1.35;
+      font-size: 19px;
+      line-height: 1.4;
       font-weight: 750;
-      margin: 0 0 12px;
+      font-family: inherit;
       overflow-wrap: break-word;
+      margin: 0 0 10px;
     }
 
     .sp-plenary-grid .sp-name {
-      font-size: 25px;
+      font-size: 24px;
     }
 
     .sp-affiliation {
       color: #465268;
-      line-height: 1.65;
       font-size: 14px;
+      line-height: 1.65;
       margin: 0 0 8px;
     }
 
     .sp-country {
       color: var(--sp-gold-dark);
       font-size: 13px;
+      line-height: 1.5;
       font-weight: 700;
-      margin: 0 0 20px;
+      margin: 0 0 19px;
     }
 
     .sp-profile {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       color: var(--sp-navy);
       font-size: 13px;
       font-weight: 700;
@@ -271,14 +309,24 @@
       color: var(--sp-gold-dark);
     }
 
+    .sp-profile svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================
+       LECTURE INFORMATION
+    ===================================== */
+
     .sp-lecture {
-      color: var(--sp-navy);
-      border-top: 1px solid var(--sp-border);
-      padding-top: 15px;
-      margin: 15px 0;
-      font-size: 14px;
-      line-height: 1.5;
       width: 100%;
+      padding-top: 14px;
+      margin: 12px 0 15px;
+      border-top: 1px solid var(--sp-border);
+      color: var(--sp-navy);
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     .sp-lecture strong {
@@ -291,10 +339,10 @@
     }
 
     .sp-details {
+      color: var(--sp-muted);
       font-size: 13px;
       line-height: 1.7;
       margin-bottom: 15px;
-      color: var(--sp-muted);
     }
 
     .sp-details summary {
@@ -307,31 +355,35 @@
       margin: 10px 0;
     }
 
-    /* PROGRAMME LINK */
+    /* =====================================
+       PROGRAMME LINK
+    ===================================== */
 
     .sp-bottom {
-      border-top: 1px solid var(--sp-border);
-      padding-top: 30px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 20px;
+      border-top: 1px solid var(--sp-border);
+      padding-top: 28px;
     }
 
     .sp-bottom p {
       color: var(--sp-muted);
       font-size: 14px;
+      line-height: 1.7;
       margin: 0;
     }
 
     .sp-button {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 12px;
       padding: 14px 22px;
       background: var(--sp-navy);
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
       font-size: 14px;
       font-weight: 700;
@@ -339,12 +391,20 @@
 
     .sp-button:hover {
       background: #263954;
-      color: #fff;
+      color: #ffffff;
     }
 
-    /* TABLET */
+    .sp-button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* =====================================
+       TABLET
+    ===================================== */
 
     @media (max-width: 1000px) {
+
       .sp-invited-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -354,47 +414,52 @@
       }
 
       .sp-plenary-grid .sp-photo {
-        aspect-ratio: 4 / 3.5;
+        aspect-ratio: 4 / 4;
         min-height: 0;
       }
+
     }
 
-    /* MOBILE */
+    /* =====================================
+       MOBILE
+    ===================================== */
 
     @media (max-width: 600px) {
+
       .sp-container {
         width: calc(100% - 36px);
       }
 
       .sp-banner {
-        padding: 25px 0 38px;
+        padding: 25px 0 36px;
       }
 
       .sp-breadcrumb {
-        margin-bottom: 26px;
+        margin-bottom: 25px;
         font-size: 12px;
       }
 
       .sp-banner h1 {
-        font-size: 35px;
+        font-size: 33px;
+        line-height: 1.2;
         letter-spacing: -1px;
       }
 
       .sp-banner-meta {
         font-size: 13px;
-        line-height: 1.6;
       }
 
       .sp-content {
-        padding: 36px 0 45px;
+        padding: 34px 0 45px;
       }
 
       .sp-section {
-        margin-bottom: 42px;
+        margin-bottom: 38px;
       }
 
       .sp-section-heading {
-        margin-bottom: 20px;
+        margin-bottom: 19px;
+        gap: 12px;
       }
 
       .sp-section-heading h2 {
@@ -410,13 +475,13 @@
       .sp-plenary-grid .sp-card,
       .sp-invited-grid .sp-card {
         display: grid;
-        grid-template-columns: 36% minmax(0, 1fr);
+        grid-template-columns: 37% minmax(0, 1fr);
       }
 
       .sp-plenary-grid .sp-photo,
       .sp-invited-grid .sp-photo {
+        min-height: 180px;
         aspect-ratio: auto;
-        min-height: 170px;
       }
 
       .sp-plenary-grid .sp-info,
@@ -426,17 +491,18 @@
 
       .sp-name,
       .sp-plenary-grid .sp-name {
-        font-size: 18px;
+        font-size: 17px;
+        line-height: 1.4;
       }
 
       .sp-affiliation {
         font-size: 12px;
-        line-height: 1.5;
+        line-height: 1.6;
       }
 
       .sp-country {
         font-size: 12px;
-        margin-bottom: 13px;
+        margin-bottom: 14px;
       }
 
       .sp-profile {
@@ -444,26 +510,38 @@
       }
 
       .sp-bottom {
-        align-items: flex-start;
         flex-direction: column;
+        align-items: flex-start;
       }
+
+      .sp-bottom p {
+        font-size: 13px;
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .sp-card {
+
+      .sp-card,
+      .sp-photo img {
         transition: none;
       }
 
       .sp-card:hover {
         transform: none;
       }
+
     }
+
   </style>
+
 </head>
 
 <body data-page="speakers">
 
-  <!-- SHARED HEADER -->
+  <!-- =====================================
+       SHARED HEADER
+  ====================================== -->
 
   <div id="siteHeader"></div>
 
@@ -472,19 +550,25 @@
     <!-- PAGE BANNER -->
 
     <section class="sp-banner">
+
       <div class="sp-container">
 
-        <nav class="sp-breadcrumb" aria-label="Breadcrumb">
+        <nav class="sp-breadcrumb"
+             aria-label="Breadcrumb">
+
           <a href="index.html">Home</a>
           <span>/</span>
           <a href="programme.html">Programme</a>
           <span>/</span>
           <span>Speakers</span>
+
         </nav>
 
         <div class="sp-accent"></div>
 
-        <div class="sp-eyebrow">ACFPTO 2027</div>
+        <div class="sp-eyebrow">
+          ACFPTO 2027
+        </div>
 
         <h1>Conference Speakers</h1>
 
@@ -493,6 +577,7 @@
         </p>
 
       </div>
+
     </section>
 
     <!-- MAIN CONTENT -->
@@ -504,7 +589,9 @@
       <section class="sp-section" id="plenary">
 
         <div class="sp-section-heading">
+
           <h2>Plenary Speakers</h2>
+
         </div>
 
         <div class="sp-plenary-grid"
@@ -517,7 +604,9 @@
       <section class="sp-section" id="invited">
 
         <div class="sp-section-heading">
+
           <h2>Invited Speakers</h2>
+
         </div>
 
         <div class="sp-invited-grid"
@@ -525,23 +614,37 @@
 
       </section>
 
-      <!-- PROGRAMME LINK -->
+      <!-- CONFERENCE PROGRAMME -->
 
       <div class="sp-bottom">
 
         <p>
-          Lecture titles and abstracts will be announced
-          in due course.
+          Lecture titles and abstracts will be
+          announced in due course.
         </p>
 
         <a href="programme.html" class="sp-button">
+
           Conference Programme
-          <span aria-hidden="true">→</span>
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <path d="M4 12h15M13 6l6 6-6 6"></path>
+
+          </svg>
+
         </a>
 
       </div>
 
     </div>
+
   </main>
 
   <!-- SHARED FOOTER -->
@@ -550,95 +653,158 @@
 
   <!-- SHARED SCRIPTS -->
 
-  <script src="config.js"></script>
-  <script src="layout.js"></script>
+  <script src="config.js" defer></script>
+  <script src="layout.js" defer></script>
 
   <script>
+
     /* =====================================
        SPEAKER DATA
     ===================================== */
 
     const speakerData = [
 
+      /* PLENARY SPEAKER 01 */
+
       {
         type: "plenary",
+
         name: "Prof. Boris Mordukhovich",
-        initials: "BM",
+
         affiliation: "Wayne State University",
+
         country: "United States of America",
+
         photo: "assets/images/speakers/boris-mordukhovich.jpg",
-        photoURL: "https://borismordukhovich.com/wp-content/uploads/2020/02/about-page.jpg",
+
+        photoURLs: [
+          "https://borismordukhovich.com/wp-content/plugins/autothumb/image.php?h=438&hash=3bfa7f316106050d57b71aa1ab77eef9&src=%2Fwp-content%2Fuploads%2F2020%2F02%2Fabout-page.jpg&w=408&zc=1",
+          "https://borismordukhovich.com/wp-content/uploads/2020/02/about-page.jpg"
+        ],
+
         website: "https://borismordukhovich.com/",
+
         lectureTitle: "",
         biography: "",
         abstract: ""
       },
+
+      /* PLENARY SPEAKER 02 */
 
       {
         type: "plenary",
+
         name: "Prof. Sompong Dhompongsa",
-        initials: "SD",
+
         affiliation: "",
+
         country: "Thailand",
+
         photo: "assets/images/speakers/sompong-dhompongsa.jpg",
-        photoURL: "https://farm2.static.flickr.com/1253/1037088218_85d34897b9_m.jpg",
+
+        photoURLs: [
+          "https://farm2.static.flickr.com/1253/1037088218_85d34897b9_m.jpg",
+          "https://careglobalnetwork.com/upload/researcher/sompong.avif"
+        ],
+
         website: "https://www.gotoknow.org/posts/117298",
+
         lectureTitle: "",
         biography: "",
         abstract: ""
       },
 
+      /* INVITED SPEAKER 01 */
+
       {
         type: "invited",
+
         name: "Dr. Nguyễn Văn Dũng",
-        initials: "ND",
+
         affiliation: "Dong Thap University",
+
         country: "Vietnam",
+
         photo: "assets/images/speakers/nguyen-van-dung.jpg",
-        photoURL: "",
+
+        photoURLs: [
+          "https://mit.dthu.edu.vn/public/uploads/lecturer_1790496763_322.jpg"
+        ],
+
         website: "https://scholar.google.com/citations?user=yz0GUAoAAAAJ&hl=en",
+
         lectureTitle: "",
         biography: "",
         abstract: ""
       },
 
+      /* INVITED SPEAKER 02 */
+
       {
         type: "invited",
+
         name: "Prof. Yeol Je Cho",
-        initials: "YC",
+
         affiliation: "Gyeongsang National University",
+
         country: "South Korea",
+
         photo: "assets/images/speakers/yeol-je-cho.jpg",
-        photoURL: "",
+
+        photoURLs: [
+          "https://optimizecoe.science.cmu.ac.th/img/r/cho-yeol-je-590b74-512.webp"
+        ],
+
         website: "https://scholar.google.com/citations?user=TCEaSd4AAAAJ&hl=en",
+
         lectureTitle: "",
         biography: "",
         abstract: ""
       },
 
+      /* INVITED SPEAKER 03 */
+
       {
         type: "invited",
+
         name: "Dr. Parin Chaipunya",
-        initials: "PC",
+
         affiliation: "King Mongkut's University of Technology Thonburi",
+
         country: "Thailand",
+
         photo: "assets/images/speakers/parin-chaipunya.jpg",
-        photoURL: "https://math.kmutt.ac.th/wp-content/uploads/2024/08/Screenshot-2569-01-24-at-10.35.53-PM.png",
+
+        photoURLs: [
+          "https://math.kmutt.ac.th/wp-content/uploads/2024/08/Screenshot-2569-01-24-at-10.35.53-PM.png"
+        ],
+
         website: "https://math.kmutt.ac.th/ดร-ปรินทร์-ไชยปัญญา/",
+
         lectureTitle: "",
         biography: "",
         abstract: ""
       },
 
+      /* INVITED SPEAKER 04 */
+
       {
         type: "invited",
+
         name: "Assoc. Prof. Dr. Prasit Cholamjiak",
-        initials: "PC",
+
         affiliation: "University of Phayao",
+
         country: "Thailand",
+
         photo: "assets/images/speakers/prasit-cholamjiak.jpg",
-        photoURL: "",
+
+        photoURLs: [
+          "https://optimizecoe.science.cmu.ac.th/img/r/prasit-39aba6-640.webp"
+        ],
+
         website: "https://scholar.google.com/citations?user=eIi2fTUAAAAJ&hl=th",
+
         lectureTitle: "",
         biography: "",
         abstract: ""
@@ -647,157 +813,254 @@
     ];
 
     /* =====================================
-       RENDER SPEAKERS
+       ICONS
+    ===================================== */
+
+    const spIcons = {
+
+      user: `
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+          <circle cx="12" cy="8" r="4"></circle>
+
+          <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+
+        </svg>
+      `,
+
+      external: `
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+          <path d="M7 17 17 7M7 7h10v10"></path>
+
+        </svg>
+      `
+
+    };
+
+    /* =====================================
+       CREATE SPEAKER PHOTO
+    ===================================== */
+
+    function createSpeakerPhoto(speaker) {
+
+      const photo = document.createElement("div");
+
+      photo.className = "sp-photo";
+
+      const placeholder = document.createElement("div");
+
+      placeholder.className = "sp-photo-placeholder";
+
+      placeholder.innerHTML = spIcons.user;
+
+      placeholder.setAttribute("aria-hidden", "true");
+
+      photo.appendChild(placeholder);
+
+      const imageSources = [
+
+        speaker.photo,
+
+        ...(speaker.photoURLs || [])
+
+      ].filter(Boolean);
+
+      if (!imageSources.length) {
+
+        return photo;
+
+      }
+
+      const img = document.createElement("img");
+
+      img.alt = speaker.name;
+
+      img.loading = "eager";
+
+      img.decoding = "async";
+
+      let currentSource = 0;
+
+      img.addEventListener("load", function () {
+
+        photo.classList.add("is-loaded");
+
+      });
+
+      img.addEventListener("error", function () {
+
+        photo.classList.remove("is-loaded");
+
+        currentSource++;
+
+        if (currentSource < imageSources.length) {
+
+          img.src = imageSources[currentSource];
+
+        } else {
+
+          img.remove();
+
+        }
+
+      });
+
+      photo.appendChild(img);
+
+      img.src = imageSources[0];
+
+      return photo;
+
+    }
+
+    /* =====================================
+       CREATE SPEAKER CARD
     ===================================== */
 
     function createSpeakerCard(speaker) {
 
       const card = document.createElement("article");
+
       card.className = "sp-card";
 
-      // Photo container
-
-      const photo = document.createElement("div");
-      photo.className = "sp-photo";
-
-      const placeholder = document.createElement("div");
-      placeholder.className = "sp-photo-placeholder";
-      placeholder.textContent = speaker.initials || "";
-      placeholder.setAttribute("aria-hidden", "true");
-
-      photo.appendChild(placeholder);
-
-      // Try local photo first, then external photo.
-
-      const photoSources = [
-        speaker.photo,
-        speaker.photoURL
-      ].filter(Boolean);
-
-      if (photoSources.length) {
-
-        const img = document.createElement("img");
-
-        img.alt = speaker.name;
-        img.loading = "lazy";
-        img.hidden = true;
-        img.referrerPolicy = "no-referrer";
-
-        let sourceIndex = 0;
-
-        img.addEventListener("load", function () {
-          img.hidden = false;
-          placeholder.hidden = true;
-        });
-
-        img.addEventListener("error", function () {
-
-          sourceIndex++;
-
-          if (sourceIndex < photoSources.length) {
-            img.src = photoSources[sourceIndex];
-          } else {
-            img.hidden = true;
-            placeholder.hidden = false;
-          }
-
-        });
-
-        photo.appendChild(img);
-        img.src = photoSources[0];
-      }
-
-      // Speaker information
+      const photo = createSpeakerPhoto(speaker);
 
       const info = document.createElement("div");
+
       info.className = "sp-info";
 
+      /* SPEAKER NAME */
+
       const name = document.createElement("h3");
+
       name.className = "sp-name";
+
       name.textContent = speaker.name;
 
       info.appendChild(name);
 
+      /* AFFILIATION */
+
       if (speaker.affiliation) {
 
         const affiliation = document.createElement("p");
+
         affiliation.className = "sp-affiliation";
+
         affiliation.textContent = speaker.affiliation;
 
         info.appendChild(affiliation);
+
       }
+
+      /* COUNTRY */
 
       if (speaker.country) {
 
         const country = document.createElement("p");
+
         country.className = "sp-country";
+
         country.textContent = speaker.country;
 
         info.appendChild(country);
+
       }
 
-      // Lecture title, when available
+      /* LECTURE TITLE */
 
       if (speaker.lectureTitle) {
 
         const lecture = document.createElement("div");
+
         lecture.className = "sp-lecture";
 
         const label = document.createElement("strong");
+
         label.textContent = "Lecture Title";
 
         const title = document.createElement("span");
+
         title.textContent = speaker.lectureTitle;
 
         lecture.append(label, title);
+
         info.appendChild(lecture);
+
       }
 
-      // Biography, when available
+      /* BIOGRAPHY */
 
       if (speaker.biography) {
 
         const details = document.createElement("details");
+
         details.className = "sp-details";
 
         const summary = document.createElement("summary");
+
         summary.textContent = "Biography";
 
         const text = document.createElement("p");
+
         text.textContent = speaker.biography;
 
         details.append(summary, text);
+
         info.appendChild(details);
+
       }
 
-      // Abstract, when available
+      /* LECTURE ABSTRACT */
 
       if (speaker.abstract) {
 
         const details = document.createElement("details");
+
         details.className = "sp-details";
 
         const summary = document.createElement("summary");
+
         summary.textContent = "Lecture Abstract";
 
         const text = document.createElement("p");
+
         text.textContent = speaker.abstract;
 
         details.append(summary, text);
+
         info.appendChild(details);
+
       }
 
-      // Academic Profile
+      /* ACADEMIC PROFILE */
 
       if (speaker.website) {
 
         const link = document.createElement("a");
 
         link.className = "sp-profile";
+
         link.href = speaker.website;
+
         link.target = "_blank";
+
         link.rel = "noopener noreferrer";
-        link.textContent = "Academic Profile ↗";
+
+        link.innerHTML =
+          "Academic Profile " + spIcons.external;
 
         link.setAttribute(
           "aria-label",
@@ -805,12 +1068,18 @@
         );
 
         info.appendChild(link);
+
       }
 
       card.append(photo, info);
 
       return card;
+
     }
+
+    /* =====================================
+       RENDER SPEAKER LIST
+    ===================================== */
 
     function renderSpeakers() {
 
@@ -822,7 +1091,14 @@
         "invitedSpeakers"
       );
 
+      if (!plenary || !invited) {
+
+        return;
+
+      }
+
       plenary.replaceChildren();
+
       invited.replaceChildren();
 
       speakerData.forEach(function (speaker) {
@@ -830,9 +1106,13 @@
         const card = createSpeakerCard(speaker);
 
         if (speaker.type === "plenary") {
+
           plenary.appendChild(card);
+
         } else if (speaker.type === "invited") {
+
           invited.appendChild(card);
+
         }
 
       });
