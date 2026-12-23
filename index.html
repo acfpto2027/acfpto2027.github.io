@@ -9,7 +9,9 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-  <title>ACFPTO 2027 | Fixed Point Theory and Optimization</title>
+  <title>
+    ACFPTO 2027 | Fixed Point Theory and Optimization
+  </title>
 
   <meta name="description"
         content="The 13th Asian Conference on Fixed Point Theory and Optimization, 26–28 March 2027, Ayutthaya, Thailand. Timeless Foundations, Limitless Frontiers.">
@@ -20,7 +22,10 @@
   <link rel="canonical"
         href="https://acfpto2027.github.io/">
 
-  <!-- Google Fonts -->
+
+  <!-- =====================================
+       GOOGLE FONTS
+  ====================================== -->
 
   <link rel="preconnect"
         href="https://fonts.googleapis.com">
@@ -35,36 +40,223 @@
 
   <!-- =====================================
        STYLESHEETS
-       Update version when CSS changes
   ====================================== -->
 
   <link rel="stylesheet"
-        href="style.css?v=20261223-3">
+        href="style.css?v=20261223-5">
 
   <link rel="stylesheet"
-        href="theme.css?v=20261223-3">
+        href="theme.css?v=20261223-5">
 
 
   <!-- =====================================
        JAVASCRIPT
-       Update version when scripts change
+
+       Updated version to prevent old cache
   ====================================== -->
 
-  <script src="config.js?v=20261223-3" defer></script>
+  <script src="config.js?v=20261223-5"
+          defer></script>
 
-  <script src="layout.js?v=20261223-3" defer></script>
+  <script src="layout.js?v=20261223-5"
+          defer></script>
 
-  <script src="home.js?v=20261223-3" defer></script>
+  <script src="home.js?v=20261223-5"
+          defer></script>
 
+
+  <!-- =====================================
+       FALLBACK STYLES
+       Preserve the table before JS loads
+  ====================================== -->
 
   <style>
+
+    .home-page [hidden] {
+      display: none !important;
+    }
+
+    #dates {
+      background: #ffffff;
+    }
+
+    #dates .dates-heading {
+      margin-bottom: 22px;
+    }
+
+    #dates .dates-heading .section-title {
+      margin-bottom: 0;
+    }
+
+    .home-dates-panel {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .home-date-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      border: 1px solid #dedbd3;
+      background: #ffffff;
+      color: #101f3b;
+    }
+
+    .home-date-table col:first-child {
+      width: 40%;
+    }
+
+    .home-date-table col:nth-child(2),
+    .home-date-table col:nth-child(3) {
+      width: 30%;
+    }
+
+    .home-date-table th,
+    .home-date-table td {
+      padding: 20px 18px;
+      vertical-align: middle;
+      border-bottom: 1px solid #e5e1d8;
+      line-height: 1.5;
+    }
+
+    .home-date-table thead th {
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .home-date-table .date-activity-heading {
+      background: #f5f3ee;
+      text-align: left;
+      color: #101f3b;
+    }
+
+    .home-date-table .date-early-heading {
+      background: #ddb56b;
+      color: #101f3b;
+    }
+
+    .home-date-table .date-regular-heading {
+      background: #101f3b;
+      color: #ffffff;
+    }
+
+    .home-date-table tbody th {
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+
+    .home-date-table tbody td {
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      border-left: 1px solid #e5e1d8;
+    }
+
+    .home-date-table tbody tr:nth-child(even) {
+      background: #faf9f6;
+    }
+
+    .home-date-table tbody td:first-of-type {
+      color: #80591e;
+    }
+
+    .home-conference-dates {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 22px 18px;
+      margin-top: 14px;
+      background: #f5f2eb;
+    }
+
+    .home-conference-dates > svg {
+      flex-shrink: 0;
+      color: #a77b35;
+    }
+
+    .home-conference-label {
+      color: #687386;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      margin: 0 0 4px;
+    }
+
+    .home-conference-date-value {
+      color: #101f3b;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    @media (max-width: 800px) {
+
+      .home-date-table th,
+      .home-date-table td {
+        padding: 16px 12px;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      #dates .dates-heading {
+        margin-bottom: 18px;
+      }
+
+      .home-date-table th,
+      .home-date-table td {
+        padding: 13px 6px;
+      }
+
+      .home-date-table thead th {
+        font-size: 13px;
+      }
+
+      .home-date-table tbody th,
+      .home-date-table tbody td {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .home-conference-dates {
+        padding: 16px 10px;
+        gap: 12px;
+      }
+
+      .home-conference-label {
+        font-size: 10px;
+      }
+
+      .home-conference-date-value {
+        font-size: 18px;
+      }
+
+    }
+
+    @media (max-width: 380px) {
+
+      .home-date-table th,
+      .home-date-table td {
+        padding: 11px 5px;
+        font-size: 11px !important;
+      }
+
+      .home-conference-date-value {
+        font-size: 17px;
+      }
+
+    }
 
     @media (prefers-reduced-motion: reduce) {
 
       .moving-iteration-point {
-
         display: none;
-
       }
 
     }
@@ -74,14 +266,18 @@
 </head>
 
 
+
 <body id="top" class="home-page">
 
 
   <!-- =====================================
        SHARED HEADER
+
+       Generated by layout.js
   ====================================== -->
 
   <div id="siteHeader"></div>
+
 
 
   <main>
@@ -113,16 +309,26 @@
           <div class="conference-logo-wrap">
 
             <img id="conferenceLogo"
+
                  class="conference-logo"
+
                  src="assets/images/logos/acfpto2027-logo-dark.png"
+
                  alt="ACFPTO 2027 — Timeless Foundations, Limitless Frontiers. Advancing Fixed Point Theory and Optimization for a Changing World."
+
                  width="1945"
+
                  height="809"
+
                  fetchpriority="high"
+
                  decoding="async">
 
           </div>
 
+
+
+          <!-- Conference information -->
 
           <div class="event-info">
 
@@ -161,10 +367,16 @@
                 </span>
 
 
+                <!-- Google Calendar -->
+
                 <a id="calendarLink"
+
                    class="calendar-link"
+
                    href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=ACFPTO%202027&amp;dates=20270326%2F20270329&amp;location=The%20Cavalli%20Casa%20Resort%2C%20Ayutthaya%2C%20Thailand"
+
                    target="_blank"
+
                    rel="noopener noreferrer">
 
                   Add to Google Calendar
@@ -191,6 +403,7 @@
             </div>
 
 
+
             <!-- Conference location -->
 
             <div class="event-row">
@@ -213,7 +426,6 @@
 
               </svg>
 
-
               <span id="conferenceLocation">
 
                 The Cavalli Casa Resort,
@@ -226,12 +438,15 @@
           </div>
 
 
+
           <!-- Main actions -->
 
           <div class="hero-actions">
 
             <a class="button-gold"
+
                href="portal/abstracts.html"
+
                data-page="submit">
 
               Submit Abstract
@@ -255,7 +470,9 @@
 
 
             <a class="hero-text-link"
+
                href="programme.html"
+
                data-page="programme">
 
               View Programme
@@ -267,39 +484,54 @@
         </div>
 
 
+
         <!-- ==================================
-             MATHEMATICAL GRAPHIC
-             Original Animated Contour
+             ORIGINAL MATHEMATICAL GRAPHIC
+
+             Preserve the original contours
+             and moving iteration point.
         =================================== -->
 
         <div class="hero-visual">
 
           <svg class="math-art"
+
                viewBox="0 0 800 620"
+
                xmlns="http://www.w3.org/2000/svg"
+
                role="img"
+
                aria-label="Mathematical illustration of an iterative sequence converging to a fixed point">
 
 
-            <!-- Contours generated by home.js -->
+            <!-- 38 contours generated by home.js -->
 
             <g id="originalContours"></g>
 
 
-            <!-- Iteration path -->
+
+            <!-- Original iteration path -->
 
             <path id="iterationPath"
+
                   d="M118 181
                      L639 249
                      L265 433
                      L490 354
                      L384 287
                      L405 320"
+
                   fill="none"
+
                   stroke="#ffffff"
+
                   stroke-width="1.8"
+
                   stroke-linecap="round"
+
                   stroke-linejoin="round"/>
+
 
 
             <!-- Iteration points -->
@@ -319,18 +551,27 @@
             </g>
 
 
-            <!-- Animated convergence point -->
+
+            <!-- Moving convergence point -->
 
             <circle class="moving-iteration-point"
+
                     r="6.5"
+
                     fill="#ffe097"
+
                     stroke="#ffffff"
+
                     stroke-width="1">
 
               <animateMotion
+
                 dur="6s"
+
                 repeatCount="indefinite"
+
                 calcMode="linear"
+
                 path="M118 181
                       L639 249
                       L265 433
@@ -341,24 +582,37 @@
             </circle>
 
 
+
             <!-- Fixed point pulse -->
 
             <circle class="fixed-point-pulse"
+
                     cx="405"
+
                     cy="320"
+
                     r="17"
+
                     fill="none"
+
                     stroke="#ff5651"
+
                     stroke-width="2"/>
+
 
 
             <!-- Fixed point -->
 
             <circle cx="405"
+
                     cy="320"
+
                     r="8"
+
                     fill="#ff5651"
+
                     stroke="#101f3b"
+
                     stroke-width="3"/>
 
           </svg>
@@ -370,8 +624,16 @@
     </section>
 
 
+
     <!-- =====================================
          02. IMPORTANT DATES
+
+         FINAL STYLE A
+
+         Early Bird — Gold
+         Regular — Navy
+
+         Full year in every date
     ====================================== -->
 
     <section id="dates"
@@ -379,9 +641,13 @@
 
       <div class="container">
 
+
+        <!-- Section heading -->
+
         <div class="dates-heading">
 
-          <h2 class="section-title">
+          <h2 id="homeDatesTitle"
+              class="section-title">
 
             Important Dates
 
@@ -390,73 +656,188 @@
         </div>
 
 
-        <div class="timeline">
+
+        <!-- Important Dates Table -->
+
+        <div id="homeDatesTable"
+             class="home-dates-panel">
 
 
-          <!-- Abstract submission -->
-
-          <article class="timeline-item">
-
-            <span class="timeline-dot"
-                  aria-hidden="true"></span>
-
-            <h3>
-
-              Abstract Submission
-
-            </h3>
-
-            <p id="abstractDeadline">
-
-              To be announced
-
-            </p>
-
-          </article>
+          <table class="home-date-table"
+                 aria-label="Conference important dates by registration period">
 
 
-          <!-- Acceptance notification -->
+            <colgroup>
 
-          <article class="timeline-item">
+              <col>
 
-            <span class="timeline-dot"
-                  aria-hidden="true"></span>
+              <col>
 
-            <h3>
+              <col>
 
-              Acceptance Notification
-
-            </h3>
-
-            <p id="acceptanceDeadline">
-
-              To be announced
-
-            </p>
-
-          </article>
+            </colgroup>
 
 
-          <!-- Registration -->
 
-          <article class="timeline-item">
+            <!-- Table headings -->
 
-            <span class="timeline-dot"
-                  aria-hidden="true"></span>
+            <thead>
 
-            <h3>
+              <tr>
 
-              Registration
+                <th scope="col"
+                    class="date-activity-heading">
 
-            </h3>
+                  Activity
 
-            <p id="registrationDeadline">
+                </th>
 
-              To be announced
+                <th scope="col"
+                    class="date-early-heading">
 
-            </p>
+                  Early Bird
 
-          </article>
+                </th>
+
+                <th scope="col"
+                    class="date-regular-heading">
+
+                  Regular
+
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+
+            <tbody>
+
+
+              <!-- Registration and Abstract Submission -->
+
+              <tr>
+
+                <th scope="row">
+
+                  Registration &amp; Abstract Submission
+
+                </th>
+
+                <td>
+
+                  7–31 Jan 2027
+
+                </td>
+
+                <td>
+
+                  1–28 Feb 2027
+
+                </td>
+
+              </tr>
+
+
+
+              <!-- Acceptance Notification -->
+
+              <tr>
+
+                <th scope="row">
+
+                  Acceptance Notification
+
+                </th>
+
+                <td>
+
+                  By 1 Feb 2027
+
+                </td>
+
+                <td>
+
+                  By 1 Mar 2027
+
+                </td>
+
+              </tr>
+
+
+
+              <!-- Payment Period -->
+
+              <tr>
+
+                <th scope="row">
+
+                  Payment Period
+
+                </th>
+
+                <td>
+
+                  1–28 Feb 2027
+
+                </td>
+
+                <td>
+
+                  1–10 Mar 2027
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+
+
+          <!-- Conference Dates -->
+
+          <div class="home-conference-dates">
+
+            <svg width="30"
+                 height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <rect x="3"
+                    y="5"
+                    width="18"
+                    height="16"
+                    rx="1"/>
+
+              <path d="M7 2v6M17 2v6M3 10h18"/>
+
+            </svg>
+
+            <div>
+
+              <p class="home-conference-label">
+
+                CONFERENCE DATES
+
+              </p>
+
+              <p class="home-conference-date-value">
+
+                26–28 March 2027
+
+              </p>
+
+            </div>
+
+          </div>
 
         </div>
 
@@ -465,17 +846,27 @@
     </section>
 
 
+
     <!-- =====================================
          03. CALL FOR ABSTRACTS
+
+         Academic Editorial Design
+         Abstract Templates
     ====================================== -->
 
     <section id="call-for-abstracts"
              class="call-section">
 
-      <div class="container call-layout">
+      <div class="container call-layout home-call-layout">
 
 
-        <div>
+        <!-- Abstract Submission -->
+
+        <div class="home-call-main">
+
+          <div class="home-call-accent"
+               aria-hidden="true"></div>
+
 
           <h2 class="section-title call-title">
 
@@ -487,19 +878,70 @@
           <p id="conferenceDescription"
              class="call-description">
 
-            Researchers, academics and graduate
-            students are invited to submit their
-            original research in fixed point theory,
-            optimization and related areas of
-            mathematics.
+            Share your research in fixed point theory,
+            optimization and related mathematical
+            applications.
 
           </p>
 
 
+
+          <!-- Submission opening date -->
+
+          <div class="home-call-opening">
+
+            <div class="home-call-calendar"
+                 aria-hidden="true">
+
+              <span class="home-call-month">
+
+                January
+
+              </span>
+
+              <strong class="home-call-day">
+
+                07
+
+              </strong>
+
+              <span class="home-call-year">
+
+                2027
+
+              </span>
+
+            </div>
+
+
+            <div>
+
+              <p class="home-call-opening-label">
+
+                Submission Opens
+
+              </p>
+
+              <p class="home-call-opening-date">
+
+                7 January 2027
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Submission buttons -->
+
           <div class="call-actions">
 
             <a class="button-navy"
+
                href="submission.html#guidelines"
+
                data-page="guidelines">
 
               Submission Guidelines
@@ -513,7 +955,7 @@
                    stroke-width="2"
                    aria-hidden="true">
 
-                <path d="M5 12h14m-6-6 6 6-6 6"/>
+                <path d="M7 17 17 7M7 7h10v10"/>
 
               </svg>
 
@@ -521,7 +963,9 @@
 
 
             <a class="text-link"
+
                href="portal/abstracts.html"
+
                data-page="submit">
 
               Submit Abstract
@@ -546,35 +990,128 @@
         </div>
 
 
-        <!-- Conference topics -->
 
-        <div id="conference-topics">
+        <!-- Right column -->
 
-          <h3 class="topics-heading">
-
-            Conference Topics
-
-          </h3>
+        <div class="home-call-side">
 
 
-          <ul id="topicsList"
-              class="topics-list">
+          <!-- Official Abstract Templates -->
 
-            <li>Fixed Point Theory</li>
+          <div class="home-template-card">
 
-            <li>Optimization Theory</li>
+            <div class="home-template-main">
 
-            <li>Related Mathematical Applications</li>
+              <div class="home-template-icon"
+                   aria-hidden="true">
 
-          </ul>
+                <svg width="28"
+                     height="28"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                  <path d="M6 2h8l5 5v15H6z
+                           M14 2v6h5
+                           M9 13h7M9 17h7"/>
+
+                </svg>
+
+              </div>
 
 
-          <p id="topicStatus"
-             class="topic-status">
+              <div>
 
-            Further topics will be announced.
+                <h3 class="home-template-title">
 
-          </p>
+                  Official Abstract Templates
+
+                </h3>
+
+                <p class="home-template-description">
+
+                  Prepare your abstract using the
+                  official conference template.
+
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <a class="home-template-button"
+
+               href="https://drive.google.com/drive/folders/1IEPkBOl1zjGL9m1BfPonTnCBzqDu48jP?usp=drive_link"
+
+               target="_blank"
+
+               rel="noopener noreferrer">
+
+              <span>
+
+                Get Abstract Templates
+
+              </span>
+
+              <svg width="20"
+                   height="20"
+                   viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.8"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M7 17 17 7M7 7h10v10"/>
+
+              </svg>
+
+            </a>
+
+          </div>
+
+
+
+          <!-- Conference Topics -->
+
+          <div id="conference-topics">
+
+            <h3 class="topics-heading">
+
+              Conference Topics
+
+            </h3>
+
+            <ul id="topicsList"
+                class="topics-list">
+
+              <li>
+                Fixed Point Theory
+              </li>
+
+              <li>
+                Optimization Theory
+              </li>
+
+              <li>
+                Related Mathematical Applications
+              </li>
+
+            </ul>
+
+            <p id="topicStatus"
+               class="topic-status">
+
+              Further topics will be announced.
+
+            </p>
+
+          </div>
 
         </div>
 
@@ -583,8 +1120,11 @@
     </section>
 
 
+
     <!-- =====================================
          04. PLENARY SPEAKERS
+
+         Two featured Plenary Speakers.
          Generated by home.js
     ====================================== -->
 
@@ -604,7 +1144,9 @@
 
 
           <a class="text-link"
+
              href="speakers.html"
+
              data-page="speakers">
 
             View All Speakers
@@ -629,16 +1171,20 @@
         </div>
 
 
+
         <!-- Plenary speaker cards -->
 
         <div id="speakerGrid"
              class="speaker-grid">
+
+          <!-- Generated by home.js -->
 
         </div>
 
       </div>
 
     </section>
+
 
 
     <!-- =====================================
@@ -669,8 +1215,11 @@
     </section>
 
 
+
     <!-- =====================================
          06. ANNOUNCEMENTS
+
+         Automatically hidden when empty
     ====================================== -->
 
     <section id="announcements"
@@ -685,8 +1234,11 @@
 
         </h2>
 
+
         <div id="announcementList"
              class="announcement-list">
+
+          <!-- Generated by home.js -->
 
         </div>
 
@@ -695,8 +1247,11 @@
     </section>
 
 
+
     <!-- =====================================
          07. PUBLICATION OPPORTUNITIES
+
+         Automatically hidden when empty
     ====================================== -->
 
     <section id="publication"
@@ -711,6 +1266,7 @@
 
         </h2>
 
+
         <div>
 
           <p id="publicationDescription"
@@ -720,9 +1276,13 @@
 
 
           <a id="publicationLink"
+
              class="publication-link text-link"
+
              target="_blank"
+
              rel="noopener noreferrer"
+
              hidden>
 
             Learn more
@@ -736,6 +1296,7 @@
     </section>
 
 
+
     <!-- =====================================
          08. CONFERENCE VENUE
     ====================================== -->
@@ -746,13 +1307,17 @@
       <div class="container venue-layout">
 
 
-        <!-- Ayutthaya image -->
+        <!-- Ayutthaya Image -->
 
         <div class="venue-visual">
 
           <div class="venue-visual-text">
 
-            <p>Thailand</p>
+            <p>
+
+              Thailand
+
+            </p>
 
             <h2 id="destinationName">
 
@@ -765,7 +1330,8 @@
         </div>
 
 
-        <!-- Venue information -->
+
+        <!-- Venue Information -->
 
         <div class="venue-copy">
 
@@ -786,15 +1352,21 @@
           <p id="venueAddress"
              class="venue-address">
 
-            Phra Nakhon Si Ayutthaya, Thailand
+            139/1-2 Moo 2, Ban Ko,
+            Phra Nakhon Si Ayutthaya 13000,
+            Thailand
 
           </p>
 
 
           <a id="venueMapLink"
+
              class="venue-link text-link"
+
              href="https://www.google.com/maps/search/?api=1&amp;query=The+Cavalli+Casa+Resort+Ayutthaya"
+
              target="_blank"
+
              rel="noopener noreferrer">
 
             View on Google Maps
@@ -821,8 +1393,11 @@
     </section>
 
 
+
     <!-- =====================================
          09. CONFERENCE PARTNERS
+
+         Automatically hidden when empty
     ====================================== -->
 
     <section id="partners"
@@ -841,6 +1416,8 @@
         <div id="partnerGrid"
              class="partner-grid">
 
+          <!-- Generated by home.js -->
+
         </div>
 
       </div>
@@ -848,8 +1425,11 @@
     </section>
 
 
+
     <!-- =====================================
          10. SPONSORS
+
+         Automatically hidden when empty
     ====================================== -->
 
     <section id="sponsors"
@@ -868,6 +1448,8 @@
         <div id="sponsorGrid"
              class="partner-grid">
 
+          <!-- Generated by home.js -->
+
         </div>
 
       </div>
@@ -878,8 +1460,10 @@
   </main>
 
 
+
   <!-- =====================================
        SHARED FOOTER
+
        Generated by layout.js
   ====================================== -->
 
