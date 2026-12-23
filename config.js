@@ -1,4 +1,3 @@
-
 /* =====================================================
    ACFPTO 2027
    GLOBAL WEBSITE CONFIGURATION
@@ -6,8 +5,6 @@
    THEME B — REFINED GOLD
    Conference: 26–28 March 2027
    Ayutthaya, Thailand
-
-   Public conference information only.
 ===================================================== */
 
 window.ACFPTO_CONFIG = {
@@ -41,8 +38,15 @@ window.ACFPTO_CONFIG = {
     description:
       "ACFPTO 2027 welcomes researchers, academics and graduate students working in fixed point theory, optimization and related applications.",
 
+    /* Main logo — Home page */
+
     logo:
       "assets/images/logos/acfpto2027-logo-dark.png",
+
+    /* Academic logo — Inner pages and Participant Portal */
+
+    academicLogo:
+      "assets/images/logos/acfpto2027-logo-academic-final.png",
 
     dateLabel: "26–28 March 2027",
 
@@ -154,9 +158,6 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      05. IMPORTANT DATES
-
-     Summary for existing page controllers.
-     All displayed dates include the year.
   =================================================== */
 
   dates: {
@@ -427,8 +428,6 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      09. CALL FOR ABSTRACTS
-
-     Home page display
   =================================================== */
 
   callForAbstracts: {
@@ -558,9 +557,7 @@ window.ACFPTO_CONFIG = {
   speakers: [
 
 
-    /* -------------------------------------------------
-       PLENARY SPEAKER 01
-    ------------------------------------------------- */
+    /* PLENARY SPEAKER 01 */
 
     {
 
@@ -600,9 +597,7 @@ window.ACFPTO_CONFIG = {
     },
 
 
-    /* -------------------------------------------------
-       PLENARY SPEAKER 02
-    ------------------------------------------------- */
+    /* PLENARY SPEAKER 02 */
 
     {
 
@@ -642,9 +637,7 @@ window.ACFPTO_CONFIG = {
     },
 
 
-    /* -------------------------------------------------
-       INVITED SPEAKER 01
-    ------------------------------------------------- */
+    /* INVITED SPEAKER 01 */
 
     {
 
@@ -684,9 +677,7 @@ window.ACFPTO_CONFIG = {
     },
 
 
-    /* -------------------------------------------------
-       INVITED SPEAKER 02
-    ------------------------------------------------- */
+    /* INVITED SPEAKER 02 */
 
     {
 
@@ -726,9 +717,7 @@ window.ACFPTO_CONFIG = {
     },
 
 
-    /* -------------------------------------------------
-       INVITED SPEAKER 03
-    ------------------------------------------------- */
+    /* INVITED SPEAKER 03 */
 
     {
 
@@ -767,9 +756,7 @@ window.ACFPTO_CONFIG = {
     },
 
 
-    /* -------------------------------------------------
-       INVITED SPEAKER 04
-    ------------------------------------------------- */
+    /* INVITED SPEAKER 04 */
 
     {
 
@@ -1150,7 +1137,13 @@ window.ACFPTO_CONFIG = {
 
   features: {
 
+    /* Main logo — Home */
+
     showConferenceLogo: true,
+
+    /* Academic logo — Inner page banners */
+
+    showAcademicLogo: true,
 
     showGoogleCalendar: true,
 
