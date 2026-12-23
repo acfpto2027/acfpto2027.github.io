@@ -1,2059 +1,849 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-  <title>Registration &amp; Fees | ACFPTO 2027</title>
+  <title>Registration & Fees | ACFPTO 2027</title>
 
   <meta name="description"
-        content="Registration information and conference fees for ACFPTO 2027, 25–27 March 2027, Ayutthaya, Thailand.">
+        content="Registration fees, procedures and payment information for ACFPTO 2027.">
 
-  <meta name="theme-color" content="#12161c">
-
-
-  <!-- Google Fonts -->
-
-  <link rel="preconnect"
-        href="https://fonts.googleapis.com">
-
-  <link rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-
-  <!-- Shared Files -->
-
-  <link rel="stylesheet" href="style.css">
-
-  <script src="config.js" defer></script>
-
-  <script src="layout.js" defer></script>
-
+  <link rel="stylesheet" href="theme.css">
 
   <style>
+    /* =====================================
+       REGISTRATION PAGE
+    ===================================== */
 
-    .registration-page {
-      --r-navy: #102340;
-      --r-gold: #f4c542;
-      --r-text: #475569;
-      --r-line: #e2e6eb;
-      --r-light: #f3f5f7;
-      --r-ivory: #f5f4ef;
+    .reg-page {
+      --reg-navy: #101f3b;
+      --reg-gold: #ddb56b;
+      --reg-light-gold: #ffe097;
+      --reg-dark-gold: #916624;
+      --reg-ivory: #faf8f3;
+      --reg-border: #e2ddd3;
+      --reg-muted: #647084;
 
-      background: #ffffff;
-      color: var(--r-navy);
+      background: var(--reg-ivory);
+      color: var(--reg-navy);
     }
 
-    .registration-page h1,
-    .registration-page h2,
-    .registration-page h3 {
-      font-family: "Plus Jakarta Sans", sans-serif;
+    .reg-container {
+      width: min(1200px, calc(100% - 64px));
+      margin: 0 auto;
     }
-
-    .registration-page section[id] {
-      scroll-margin-top: 130px;
-    }
-
 
     /* PAGE BANNER */
 
     .reg-banner {
-      padding: 42px 0 64px;
-      background: var(--r-navy);
+      background: var(--reg-navy);
       color: #ffffff;
+      padding: 35px 0 58px;
+      border-bottom: 3px solid var(--reg-gold);
     }
 
     .reg-breadcrumb {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 36px;
-      font-size: 14px;
-      color: #c1ccda;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #b9c4d5;
+      margin-bottom: 38px;
     }
 
     .reg-breadcrumb a {
-      color: inherit;
+      color: #d8e0ec;
       text-decoration: none;
     }
 
     .reg-breadcrumb a:hover {
-      color: var(--r-gold);
+      color: var(--reg-light-gold);
     }
 
-    .reg-banner-line {
-      width: 54px;
-      height: 4px;
-      margin-bottom: 25px;
-      background: var(--r-gold);
+    .reg-accent {
+      width: 52px;
+      height: 3px;
+      background: var(--reg-gold);
+      margin-bottom: 17px;
+    }
+
+    .reg-eyebrow {
+      color: var(--reg-light-gold);
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
     }
 
     .reg-banner h1 {
-      margin: 0 0 20px;
-      font-size: clamp(32px, 5vw, 60px);
-      font-weight: 800;
-      letter-spacing: -0.045em;
+      color: #ffffff;
+      font-size: clamp(34px, 5vw, 58px);
       line-height: 1.15;
+      font-weight: 750;
+      letter-spacing: -1.5px;
+      margin: 0 0 18px;
     }
 
-    .reg-banner p {
+    .reg-banner-meta {
+      color: #dbe2ee;
+      font-size: 15px;
       margin: 0;
-      font-size: clamp(16px, 2vw, 21px);
-      line-height: 1.7;
-      color: #d5dce6;
     }
 
+    /* MAIN CONTENT */
 
-    /* GENERAL SECTIONS */
+    .reg-content {
+      padding: 55px 0 75px;
+    }
 
     .reg-section {
-      padding: 65px 0;
+      margin-bottom: 55px;
     }
 
-    .reg-heading {
-      margin: 0 0 27px;
-      font-size: clamp(25px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.35;
+    .reg-section-heading {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 25px;
     }
 
-    .reg-heading::after {
+    .reg-section-heading h2 {
+      color: var(--reg-navy);
+      font-size: clamp(25px, 3vw, 32px);
+      line-height: 1.3;
+      font-weight: 750;
+      letter-spacing: -0.7px;
+      margin: 0;
+    }
+
+    .reg-section-heading::after {
       content: "";
-      display: block;
-      width: 40px;
-      height: 3px;
-      margin-top: 16px;
-      background: var(--r-gold);
+      flex: 1;
+      height: 1px;
+      background: var(--reg-border);
     }
-
-    .reg-text {
-      color: var(--r-text);
-      font-size: 17px;
-      line-height: 1.8;
-      margin: 0 0 20px;
-    }
-
-
-    /* OVERVIEW */
-
-    .reg-overview-grid {
-      display: grid;
-      grid-template-columns:
-        minmax(0, 1.4fr)
-        minmax(0, 1fr);
-
-      gap: 60px;
-      align-items: start;
-    }
-
-    .reg-event-info {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 25px;
-    }
-
-    .reg-event-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 13px;
-
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.6;
-    }
-
-    .reg-event-row svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-    }
-
 
     /* REGISTRATION STATUS */
-
-    .reg-status-panel {
-      padding: 30px;
-      background: var(--r-light);
-      border-top: 3px solid var(--r-navy);
-    }
 
     .reg-status {
       display: flex;
       align-items: center;
-      gap: 9px;
-      margin-bottom: 18px;
-
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #64748b;
+      gap: 25px;
+      padding: 30px;
+      margin-bottom: 50px;
+      border: 1px solid var(--reg-border);
+      border-left: 4px solid var(--reg-gold);
+      background: #ffffff;
     }
 
-    .reg-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #94a3b8;
+    .reg-status-icon {
       flex-shrink: 0;
-    }
-
-    .reg-status.is-open {
-      color: #166534;
-    }
-
-    .reg-status.is-open .reg-status-dot {
-      background: #16a34a;
-    }
-
-    .reg-status-panel h2 {
-      margin: 0 0 12px;
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    .reg-status-panel p {
-      margin: 0 0 22px;
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--r-text);
-    }
-
-    .reg-action {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-
-      width: 100%;
-      min-height: 50px;
-      padding: 14px 20px;
-
-      border: none;
-      border-radius: 0;
-
-      background: var(--r-gold);
-      color: var(--r-navy);
-
-      font: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-
-      cursor: pointer;
-    }
-
-    .reg-action:hover {
-      background: #e8b631;
-    }
-
-    .reg-action:disabled {
-      background: #e0e4e9;
-      color: #64748b;
-      cursor: not-allowed;
-    }
-
-    .reg-action svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    .reg-small-note {
-      display: block;
-      margin-top: 13px;
-
-      font-size: 12px;
-      line-height: 1.6;
-      text-align: center;
-      color: #64748b;
-    }
-
-
-    /* REGISTRATION DATES */
-
-    .reg-dates-section {
-      padding-top: 0;
-    }
-
-    .reg-dates-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 30px;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      background: #f5eee0;
+      color: var(--reg-dark-gold);
     }
 
-    .reg-date-item {
-      padding: 18px 0;
-      border-top: 3px solid var(--r-gold);
+    .reg-status-icon svg {
+      width: 30px;
+      height: 30px;
     }
 
-    .reg-date-item h3 {
-      margin: 0 0 10px;
-      font-size: 17px;
-      font-weight: 700;
+    .reg-status h2 {
+      color: var(--reg-navy);
+      font-size: 23px;
+      font-weight: 750;
+      margin: 0 0 8px;
     }
 
-    .reg-date-item p {
+    .reg-status p {
+      color: var(--reg-muted);
+      font-size: 14px;
+      line-height: 1.7;
       margin: 0;
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--r-text);
     }
-
 
     /* REGISTRATION FEES */
 
-    .reg-fees-section {
-      border-top: 1px solid var(--r-line);
-    }
-
-    .reg-fee-table-wrap {
+    .reg-table-wrap {
       overflow-x: auto;
-      margin-top: 20px;
+      background: #ffffff;
+      border: 1px solid var(--reg-border);
     }
 
-    .reg-fee-table {
+    .reg-table {
       width: 100%;
-      min-width: 480px;
       border-collapse: collapse;
-      font-size: 16px;
-      line-height: 1.6;
+      text-align: left;
     }
 
-    .reg-fee-table caption {
-      padding: 0 0 14px;
-      text-align: left;
-      color: #64748b;
+    .reg-table th {
+      background: var(--reg-navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 650;
+      padding: 18px 24px;
+    }
+
+    .reg-table td {
+      padding: 22px 24px;
+      color: var(--reg-navy);
+      border-bottom: 1px solid var(--reg-border);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .reg-table td:last-child {
+      color: var(--reg-muted);
       font-size: 14px;
     }
 
-    .reg-fee-table thead {
-      background: var(--r-navy);
-      color: #ffffff;
+    .reg-table tbody tr:last-child td {
+      border-bottom: none;
     }
 
-    .reg-fee-table th {
-      padding: 19px 22px;
-      text-align: left;
-      font-weight: 700;
-      border: none;
-    }
-
-    .reg-fee-table td {
-      padding: 23px 22px;
-      border-bottom: 1px solid var(--r-line);
-    }
-
-    .reg-fee-table tbody th {
-      background: #ffffff;
-      color: var(--r-navy);
-      font-weight: 600;
-      border-bottom: 1px solid var(--r-line);
-      padding: 23px 22px;
-    }
-
-    .reg-fee-table tbody tr:nth-child(even) td,
-    .reg-fee-table tbody tr:nth-child(even) th {
-      background: #f7f8fa;
-    }
-
-    .reg-fee-table .reg-fee-amount {
-      text-align: center;
-      white-space: nowrap;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .reg-fee-description {
-      display: block;
-      margin-top: 5px;
-      color: #64748b;
-      font-size: 13px;
-      font-weight: 400;
-    }
-
-    .reg-fee-note {
-      margin: 16px 0 0;
+    .reg-note {
+      color: var(--reg-muted);
       font-size: 13px;
       line-height: 1.7;
-      color: #64748b;
+      margin: 14px 0 0;
     }
 
-
-    /* EMPTY STATE */
-
-    .reg-notice {
-      padding: 28px;
-      border-left: 4px solid var(--r-gold);
-      background: var(--r-light);
-    }
-
-    .reg-notice h3 {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 0 0 10px;
-    }
-
-    .reg-notice p {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--r-text);
-    }
-
-
-    /* REGISTRATION INCLUSIONS */
-
-    .reg-inclusions-section {
-      background: var(--r-ivory);
-    }
-
-    .reg-inclusions-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-
-      list-style: none;
-      gap: 0 35px;
-
-      margin: 0;
-      padding: 0;
-    }
-
-    .reg-inclusions-list li {
-      position: relative;
-
-      padding: 16px 0 16px 27px;
-
-      border-bottom: 1px solid #dedfd9;
-
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--r-text);
-    }
-
-    .reg-inclusions-list li::before {
-      content: "";
-      position: absolute;
-      top: 24px;
-      left: 2px;
-
-      width: 10px;
-      height: 6px;
-
-      border-left: 2px solid var(--r-navy);
-      border-bottom: 2px solid var(--r-navy);
-
-      transform: rotate(-45deg);
-    }
-
-
-    /* REGISTRATION GUIDELINES */
-
-    .reg-guidelines-section {
-      border-top: 1px solid var(--r-line);
-    }
+    /* REGISTRATION PROCESS */
 
     .reg-steps {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-
-      gap: 30px;
-      margin-top: 35px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .reg-step {
-      padding-right: 25px;
-      border-right: 1px solid var(--r-line);
+      background: #ffffff;
+      border: 1px solid var(--reg-border);
+      padding: 26px 22px;
+      min-width: 0;
     }
 
-    .reg-step:last-child {
-      padding-right: 0;
-      border-right: 0;
-    }
-
-    .reg-step-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      width: 52px;
-      height: 52px;
-      margin-bottom: 20px;
-
-      background: var(--r-light);
-      color: var(--r-navy);
-    }
-
-    .reg-step-icon svg {
-      width: 26px;
-      height: 26px;
+    .reg-step-number {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      background: var(--reg-navy);
+      color: var(--reg-light-gold);
+      font-size: 15px;
+      font-weight: 750;
+      margin-bottom: 22px;
     }
 
     .reg-step h3 {
-      margin: 0 0 12px;
+      color: var(--reg-navy);
       font-size: 18px;
-      font-weight: 700;
       line-height: 1.4;
+      font-weight: 750;
+      margin: 0 0 10px;
     }
 
     .reg-step p {
+      color: var(--reg-muted);
+      font-size: 13px;
+      line-height: 1.7;
       margin: 0;
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--r-text);
     }
 
+    /* INFORMATION CARDS */
 
-    /* PAYMENT AND REFUNDS */
-
-    .reg-policy-section {
-      background: var(--r-light);
-    }
-
-    .reg-policy-grid {
+    .reg-info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 40px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
     }
 
-    .reg-policy-item h2 {
-      margin: 0 0 20px;
-      font-size: 23px;
-      font-weight: 800;
-      line-height: 1.4;
+    .reg-info-card {
+      background: #ffffff;
+      border: 1px solid var(--reg-border);
+      padding: 28px;
     }
 
-    .reg-policy-item p {
-      margin: 0;
-      font-size: 16px;
+    .reg-info-card h3 {
+      color: var(--reg-navy);
+      font-size: 20px;
+      font-weight: 750;
+      margin: 0 0 13px;
+    }
+
+    .reg-info-card p {
+      color: var(--reg-muted);
+      font-size: 14px;
       line-height: 1.8;
-      color: var(--r-text);
-      white-space: pre-line;
+      margin: 0 0 10px;
     }
 
-    .reg-policy-item ul {
-      margin: 0;
-      padding-left: 22px;
+    .reg-info-card p:last-child {
+      margin-bottom: 0;
     }
 
-    .reg-policy-item li {
-      margin-bottom: 12px;
-      font-size: 16px;
+    /* PRESENTER INFORMATION */
+
+    .reg-presenter {
+      background: #f3eee3;
+      border-left: 3px solid var(--reg-gold);
+      padding: 28px;
+      margin-bottom: 50px;
+    }
+
+    .reg-presenter h3 {
+      color: var(--reg-navy);
+      font-size: 21px;
+      font-weight: 750;
+      margin: 0 0 12px;
+    }
+
+    .reg-presenter p {
+      color: #526078;
+      font-size: 14px;
       line-height: 1.8;
-      color: var(--r-text);
+      margin: 0 0 18px;
     }
 
+    .reg-text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--reg-navy);
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--reg-dark-gold);
+      padding-bottom: 5px;
+      text-decoration: none;
+    }
 
-    /* CONTACT CALLOUT */
+    .reg-text-link:hover {
+      color: var(--reg-dark-gold);
+    }
+
+    /* CONTACT */
 
     .reg-contact {
-      padding: 40px 0;
-      background: var(--r-navy);
-      color: #ffffff;
-    }
-
-    .reg-contact-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 30px;
+      border-top: 1px solid var(--reg-border);
     }
 
-    .reg-contact h2 {
-      font-size: 24px;
-      font-weight: 700;
+    .reg-contact h3 {
+      color: var(--reg-navy);
+      font-size: 20px;
       margin: 0 0 8px;
     }
 
     .reg-contact p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: #d5dce6;
+      color: var(--reg-muted);
+      font-size: 14px;
+      line-height: 1.6;
       margin: 0;
     }
 
-    .reg-contact-link {
+    .reg-button {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-
-      padding: 14px 22px;
-      border: 1px solid #8290a5;
-
+      gap: 12px;
+      background: var(--reg-navy);
       color: #ffffff;
+      padding: 14px 23px;
       text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    .reg-contact-link:hover {
-      color: var(--r-gold);
-      border-color: var(--r-gold);
+    .reg-button:hover {
+      background: #263954;
+      color: #ffffff;
     }
 
-    .reg-contact-link svg {
-      width: 16px;
-      height: 16px;
-    }
+    /* TABLET */
 
-    .registration-page [hidden] {
-      display: none !important;
-    }
-
-
-    /* RESPONSIVE */
-
-    @media (max-width: 900px) {
-
-      .reg-overview-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .reg-section {
-        padding: 50px 0;
-      }
-
-      .reg-dates-section {
-        padding-top: 0;
-      }
+    @media (max-width: 1000px) {
 
       .reg-steps {
-        gap: 22px;
-      }
-
-      .reg-step {
-        padding-right: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
     }
 
+    /* MOBILE */
 
     @media (max-width: 600px) {
 
+      .reg-container {
+        width: calc(100% - 36px);
+      }
+
       .reg-banner {
-        padding: 28px 0 40px;
+        padding: 25px 0 38px;
       }
 
       .reg-breadcrumb {
+        margin-bottom: 26px;
         font-size: 12px;
-        margin-bottom: 24px;
       }
 
       .reg-banner h1 {
-        font-size: 34px;
+        font-size: 35px;
+        letter-spacing: -1px;
       }
 
-      .reg-banner p {
-        font-size: 15px;
+      .reg-banner-meta {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .reg-content {
+        padding: 32px 0 45px;
       }
 
       .reg-section {
-        padding: 40px 0;
+        margin-bottom: 36px;
       }
 
-      .reg-dates-section {
-        padding-top: 0;
+      .reg-section-heading {
+        margin-bottom: 18px;
       }
 
-      .reg-text {
-        font-size: 16px;
+      .reg-section-heading h2 {
+        font-size: 25px;
       }
 
-      .reg-status-panel {
-        padding: 23px;
+      .reg-status {
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+        margin-bottom: 35px;
       }
 
-      .reg-notice {
-        padding: 22px;
+      .reg-status-icon {
+        width: 40px;
+        height: 40px;
       }
 
-      .reg-dates-grid,
-      .reg-inclusions-list,
-      .reg-steps,
-      .reg-policy-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+      .reg-status-icon svg {
+        width: 23px;
+        height: 23px;
       }
 
-      .reg-inclusions-list {
-        gap: 0;
+      .reg-status h2 {
+        font-size: 19px;
       }
 
-      .reg-fee-table {
-        min-width: 420px;
-        font-size: 14px;
+      .reg-status p {
+        font-size: 13px;
       }
 
-      .reg-fee-table th,
-      .reg-fee-table td,
-      .reg-fee-table tbody th {
+      .reg-table th,
+      .reg-table td {
         padding: 16px 13px;
+        font-size: 13px;
+      }
+
+      .reg-table td:last-child {
+        font-size: 12px;
+      }
+
+      .reg-steps,
+      .reg-info-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .reg-step {
-        border-right: 0;
-        border-bottom: 1px solid var(--r-line);
-
-        padding: 0 0 24px;
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 15px;
+        padding: 20px;
       }
 
-      .reg-step:last-child {
-        border-bottom: 0;
-        padding-bottom: 0;
+      .reg-step-number {
+        margin-bottom: 0;
+        width: 40px;
+        height: 40px;
       }
 
-      .reg-contact-inner {
-        flex-direction: column;
-        align-items: flex-start;
+      .reg-step h3 {
+        font-size: 17px;
+        margin-bottom: 6px;
+      }
+
+      .reg-info-card,
+      .reg-presenter {
+        padding: 22px;
+      }
+
+      .reg-presenter {
+        margin-bottom: 35px;
       }
 
     }
-
   </style>
 
 </head>
 
-
-<body id="top">
+<body data-page="registration">
 
   <!-- SHARED HEADER -->
 
   <div id="siteHeader"></div>
 
+  <main class="reg-page">
 
-  <main class="registration-page">
-
-
-    <!-- =====================================
-         PAGE BANNER
-    ====================================== -->
+    <!-- PAGE BANNER -->
 
     <section class="reg-banner">
 
-      <div class="container">
+      <div class="reg-container">
 
         <nav class="reg-breadcrumb"
              aria-label="Breadcrumb">
 
           <a href="index.html">Home</a>
-
-          <span aria-hidden="true">/</span>
-
-          <span aria-current="page">
-
-            Registration
-
-          </span>
+          <span>/</span>
+          <span>Registration & Fees</span>
 
         </nav>
 
-        <div class="reg-banner-line"></div>
+        <div class="reg-accent"></div>
 
-        <h1>Registration &amp; Fees</h1>
+        <div class="reg-eyebrow">
+          ACFPTO 2027
+        </div>
 
-        <p id="regBannerDescription">
+        <h1>Registration & Fees</h1>
 
-          ACFPTO 2027 · 25–27 March 2027
-
+        <p class="reg-banner-meta">
+          26–28 March 2027 · Ayutthaya, Thailand
         </p>
 
       </div>
 
     </section>
 
+    <!-- MAIN CONTENT -->
 
-    <!-- =====================================
-         REGISTRATION OVERVIEW
-    ====================================== -->
+    <div class="reg-container reg-content">
 
-    <section class="reg-section">
+      <!-- REGISTRATION STATUS -->
 
-      <div class="container reg-overview-grid">
+      <section class="reg-status">
 
-        <article>
+        <div class="reg-status-icon">
 
-          <h2 class="reg-heading">
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.6"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
 
-            Join ACFPTO 2027
+            <rect x="3" y="5"
+                  width="18" height="16"
+                  rx="1"></rect>
 
-          </h2>
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
 
-          <p class="reg-text">
+            <path d="M12 13v3l2 1"></path>
 
-            Researchers, academics, graduate students
-            and other interested participants are
-            invited to attend the 13th Asian Conference
-            on Fixed Point Theory and Optimization.
-
-          </p>
-
-          <p class="reg-text">
-
-            Conference registration information,
-            applicable fees and payment details
-            will be provided on this page.
-
-          </p>
-
-
-          <div class="reg-event-info">
-
-
-            <!-- Date -->
-
-            <div class="reg-event-row">
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <rect x="3" y="5"
-                      width="18" height="16" rx="2"/>
-
-                <path d="M16 3v4M8 3v4M3 10h18"/>
-
-              </svg>
-
-              <span id="regConferenceDate">
-
-                25–27 March 2027
-
-              </span>
-
-            </div>
-
-
-            <!-- Venue -->
-
-            <div class="reg-event-row">
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
-
-                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
-
-                <circle cx="12" cy="10" r="3"/>
-
-              </svg>
-
-              <span id="regConferenceVenue">
-
-                The Cavalli Casa Resort,
-                Ayutthaya, Thailand
-
-              </span>
-
-            </div>
-
-          </div>
-
-        </article>
-
-
-        <!-- Registration Status -->
-
-        <aside class="reg-status-panel">
-
-          <div id="regStatus"
-               class="reg-status">
-
-            <span class="reg-status-dot"></span>
-
-            <span id="regStatusText">
-
-              Registration not yet open
-
-            </span>
-
-          </div>
-
-          <h2>Registration</h2>
-
-          <p id="regStatusDescription"
-             aria-live="polite">
-
-            The registration opening date and
-            applicable fees will be announced.
-
-          </p>
-
-
-          <button id="regClosedButton"
-                  class="reg-action"
-                  type="button"
-                  disabled>
-
-            Register Now
-
-          </button>
-
-
-          <a id="regOpenButton"
-             class="reg-action"
-             hidden>
-
-            Register Now
-
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 aria-hidden="true">
-
-              <path d="M7 17 17 7M7 7h10v10"/>
-
-            </svg>
-
-          </a>
-
-
-          <small id="regActionNote"
-                 class="reg-small-note">
-
-            Registration will be available when
-            officially opened.
-
-          </small>
-
-        </aside>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         REGISTRATION DATES
-    ====================================== -->
-
-    <section id="registration-dates"
-             class="reg-section reg-dates-section"
-             hidden>
-
-      <div class="container">
-
-        <h2 class="reg-heading">
-
-          Registration Dates
-
-        </h2>
-
-        <div class="reg-dates-grid">
-
-          <article id="regEarlyBirdDateItem"
-                   class="reg-date-item"
-                   hidden>
-
-            <h3>Early Bird Deadline</h3>
-
-            <p id="regEarlyBirdDate"></p>
-
-          </article>
-
-
-          <article id="regRegularDateItem"
-                   class="reg-date-item"
-                   hidden>
-
-            <h3>Regular Registration Deadline</h3>
-
-            <p id="regRegularDate"></p>
-
-          </article>
+          </svg>
 
         </div>
 
-      </div>
+        <div>
 
-    </section>
+          <h2>Registration Opens Soon</h2>
 
+          <p>
+            Online registration is not yet open.
+            Further details will be announced
+            on the conference website.
+          </p>
 
-    <!-- =====================================
-         REGISTRATION FEES
-    ====================================== -->
+        </div>
 
-    <section id="fees"
-             class="reg-section reg-fees-section">
+      </section>
 
-      <div class="container">
+      <!-- REGISTRATION FEES -->
 
-        <h2 class="reg-heading">
+      <section class="reg-section" id="fees">
 
-          Registration Fees
+        <div class="reg-section-heading">
+          <h2>Registration Fees</h2>
+        </div>
 
-        </h2>
+        <div class="reg-table-wrap">
 
-
-        <!-- Fee Table -->
-
-        <div id="regFeeTableWrap"
-             class="reg-fee-table-wrap"
-             tabindex="0"
-             role="region"
-             aria-label="Conference registration fee table"
-             hidden>
-
-          <table class="reg-fee-table">
-
-            <caption id="regFeeCurrency"></caption>
+          <table class="reg-table">
 
             <thead>
 
               <tr>
-
-                <th scope="col">
-
-                  Registration Category
-
-                </th>
-
-                <th id="regEarlyBirdColumn"
-                    class="reg-fee-amount"
-                    scope="col">
-
-                  Early Bird
-
-                </th>
-
-                <th class="reg-fee-amount"
-                    scope="col">
-
-                  Regular
-
-                </th>
-
+                <th scope="col">Category</th>
+                <th scope="col">Registration Fee</th>
               </tr>
 
             </thead>
 
-            <tbody id="regFeeTableBody"></tbody>
+            <tbody>
+
+              <tr>
+                <td>Regular Participant</td>
+                <td>To be announced</td>
+              </tr>
+
+              <tr>
+                <td>Student Participant</td>
+                <td>To be announced</td>
+              </tr>
+
+            </tbody>
 
           </table>
 
         </div>
 
+        <p class="reg-note">
+          Registration categories, fees and deadlines
+          will be confirmed by the organizing committee.
+        </p>
 
-        <!-- Fee Announcement -->
+      </section>
 
-        <div id="regFeeNotice"
-             class="reg-notice">
+      <!-- HOW TO REGISTER -->
 
-          <h3>
+      <section class="reg-section" id="how-to-register">
 
-            Registration fees to be announced
-
-          </h3>
-
-          <p>
-
-            Registration categories, applicable fees
-            and payment details will be available
-            once officially confirmed.
-
-          </p>
-
+        <div class="reg-section-heading">
+          <h2>How to Register</h2>
         </div>
 
-
-        <p id="regFeeNote"
-           class="reg-fee-note"
-           hidden>
-
-        </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         REGISTRATION FEE INCLUSIONS
-    ====================================== -->
-
-    <section id="inclusions"
-             class="reg-section reg-inclusions-section"
-             hidden>
-
-      <div class="container">
-
-        <h2 class="reg-heading">
-
-          Registration Fee Inclusions
-
-        </h2>
-
-        <ul id="regInclusions"
-            class="reg-inclusions-list">
-
-        </ul>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         REGISTRATION GUIDELINES
-    ====================================== -->
-
-    <section id="guidelines"
-             class="reg-section reg-guidelines-section">
-
-      <div class="container">
-
-        <h2 class="reg-heading">
-
-          How to Register
-
-        </h2>
-
-
-        <p id="regGuidelinesNotice"
-           class="reg-text">
-
-          Detailed registration instructions will
-          be available when registration opens.
-
-        </p>
-
-
-        <!-- Portal Registration Steps -->
-
-        <div id="regSteps"
-             class="reg-steps"
-             hidden>
-
-
-          <!-- Step One -->
+        <div class="reg-steps">
 
           <article class="reg-step">
 
-            <div class="reg-step-icon">
+            <div class="reg-step-number">01</div>
 
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
+            <div>
 
-                <circle cx="9" cy="7" r="4"/>
+              <h3>Create an Account</h3>
 
-                <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
-
-                <path d="M19 8v6M16 11h6"/>
-
-              </svg>
+              <p>
+                Create your account through the
+                ACFPTO 2027 Participant Portal
+                when registration opens.
+              </p>
 
             </div>
-
-            <h3>Create an Account</h3>
-
-            <p>
-
-              Create an account in the participant
-              portal or sign in using your existing
-              account.
-
-            </p>
 
           </article>
 
-
-          <!-- Step Two -->
-
           <article class="reg-step">
 
-            <div class="reg-step-icon">
+            <div class="reg-step-number">02</div>
 
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
+            <div>
 
-                <rect x="4" y="4"
-                      width="16" height="18" rx="1"/>
+              <h3>Complete Registration</h3>
 
-                <rect x="8" y="2"
-                      width="8" height="4" rx="1"/>
-
-                <path d="M8 11h8M8 16h8"/>
-
-              </svg>
+              <p>
+                Sign in and provide your personal,
+                academic and participation details.
+              </p>
 
             </div>
-
-            <h3>Complete Registration</h3>
-
-            <p>
-
-              Provide your participant information
-              and select the appropriate registration
-              category.
-
-            </p>
 
           </article>
 
-
-          <!-- Step Three -->
-
           <article class="reg-step">
 
-            <div class="reg-step-icon">
+            <div class="reg-step-number">03</div>
 
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="1.7"
-                   stroke-linecap="round"
-                   stroke-linejoin="round"
-                   aria-hidden="true">
+            <div>
 
-                <rect x="2" y="5"
-                      width="20" height="14" rx="2"/>
+              <h3>Make Payment</h3>
 
-                <path d="M2 10h20M6 15h4"/>
-
-              </svg>
+              <p>
+                Follow the official payment
+                instructions provided by the
+                organizing committee.
+              </p>
 
             </div>
 
-            <h3>Complete Payment</h3>
+          </article>
 
-            <p>
+          <article class="reg-step">
 
-              Follow the official payment instructions
-              and check your registration status
-              through the participant portal.
+            <div class="reg-step-number">04</div>
 
-            </p>
+            <div>
+
+              <h3>Receive Confirmation</h3>
+
+              <p>
+                Receive confirmation once your
+                registration and payment have
+                been verified.
+              </p>
+
+            </div>
 
           </article>
 
         </div>
 
-      </div>
+      </section>
 
-    </section>
+      <!-- INFORMATION FOR PRESENTERS -->
 
+      <section class="reg-presenter">
 
-    <!-- =====================================
-         PAYMENT AND REFUND INFORMATION
-    ====================================== -->
+        <h3>Presenting Your Research?</h3>
 
-    <section id="policies"
-             class="reg-section reg-policy-section"
-             hidden>
+        <p>
+          Participants who wish to present their
+          research should follow the abstract
+          submission guidelines. Abstract submission
+          and conference registration are separate
+          processes.
+        </p>
 
-      <div class="container reg-policy-grid">
+        <a href="submission.html"
+           class="reg-text-link">
 
+          Call for Abstracts
+          <span aria-hidden="true">→</span>
 
-        <!-- Payment Methods -->
+        </a>
 
-        <article id="regPaymentSection"
-                 class="reg-policy-item"
-                 hidden>
+      </section>
 
-          <h2>Payment Methods</h2>
+      <!-- PAYMENT AND REGISTRATION POLICIES -->
 
-          <ul id="regPaymentMethods"></ul>
+      <section class="reg-section" id="payment">
 
-        </article>
+        <div class="reg-section-heading">
 
+          <h2>Payment & Policies</h2>
 
-        <!-- Refund Policy -->
+        </div>
 
-        <article id="regRefundSection"
-                 class="reg-policy-item"
-                 hidden>
+        <div class="reg-info-grid">
 
-          <h2>Cancellation &amp; Refund Policy</h2>
+          <article class="reg-info-card">
 
-          <p id="regRefundPolicy"></p>
+            <h3>Payment Information</h3>
 
-        </article>
+            <p>
+              Accepted payment methods, payment
+              instructions and procedures will be
+              announced before registration opens.
+            </p>
 
-      </div>
+          </article>
 
-    </section>
+          <article class="reg-info-card">
 
+            <h3>Cancellation & Refunds</h3>
 
-    <!-- =====================================
-         CONTACT CALLOUT
-    ====================================== -->
+            <p>
+              Cancellation, refund and registration
+              transfer policies will be announced
+              in due course.
+            </p>
 
-    <section id="regContactSection"
-             class="reg-contact"
-             hidden>
+          </article>
 
-      <div class="container reg-contact-inner">
+          <article class="reg-info-card">
+
+            <h3>Registration Inclusions</h3>
+
+            <p>
+              Details of conference services and
+              activities included in the registration
+              fee will be confirmed.
+            </p>
+
+          </article>
+
+          <article class="reg-info-card">
+
+            <h3>International Participants</h3>
+
+            <p>
+              Information regarding visa support
+              and invitation letter requests will
+              be announced when available.
+            </p>
+
+            <a href="venue.html"
+               class="reg-text-link">
+
+              Venue & Travel
+              <span aria-hidden="true">→</span>
+
+            </a>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- CONTACT -->
+
+      <section class="reg-contact">
 
         <div>
 
-          <h2>Registration Enquiries</h2>
+          <h3>Registration Enquiries</h3>
 
           <p>
-
-            For assistance with registration,
-            please contact the conference secretariat.
-
+            Contact the organizing committee
+            for further information.
           </p>
 
         </div>
 
         <a href="contact.html"
-           data-page="contact"
-           class="reg-contact-link">
+           class="reg-button">
 
           Contact Us
-
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="2"
-               stroke-linecap="round"
-               stroke-linejoin="round"
-               aria-hidden="true">
-
-            <path d="M5 12h14m-6-6 6 6-6 6"/>
-
-          </svg>
+          <span aria-hidden="true">→</span>
 
         </a>
 
-      </div>
+      </section>
 
-    </section>
+    </div>
 
   </main>
-
 
   <!-- SHARED FOOTER -->
 
   <div id="siteFooter"></div>
 
+  <!-- SHARED SCRIPTS -->
 
-  <!-- =====================================
-       REGISTRATION PAGE SCRIPT
-  ====================================== -->
-
-  <script>
-
-    document.addEventListener("DOMContentLoaded", function () {
-
-      const config = window.ACFPTO_CONFIG || {};
-
-      const conference = config.conference || {};
-
-      const venue = config.venue || {};
-
-      const registration = config.registration || {};
-
-      const portal = config.portal || {};
-
-      const pages = config.pages || {};
-
-
-      function get(id) {
-
-        return document.getElementById(id);
-
-      }
-
-
-      function createElement(tag, className, content) {
-
-        const element = document.createElement(tag);
-
-        if (className) {
-
-          element.className = className;
-
-        }
-
-        if (content !== undefined) {
-
-          element.textContent = content;
-
-        }
-
-        return element;
-
-      }
-
-
-      function text(value) {
-
-        return typeof value === "string"
-
-          ? value.trim()
-
-          : "";
-
-      }
-
-
-      function safeURL(value) {
-
-        if (!text(value)) return "";
-
-
-        try {
-
-          const url = new URL(
-
-            value,
-
-            document.baseURI
-
-          );
-
-
-          if (
-
-            url.protocol !== "https:" &&
-
-            url.protocol !== "http:"
-
-          ) {
-
-            return "";
-
-          }
-
-
-          return url.href;
-
-        } catch {
-
-          return "";
-
-        }
-
-      }
-
-
-      /* =====================================
-         CONFERENCE INFORMATION
-      ====================================== */
-
-      const dateLabel =
-
-        conference.dateLabel || "25–27 March 2027";
-
-
-      get("regBannerDescription").textContent =
-
-        (conference.shortName || "ACFPTO 2027") +
-
-        " · " +
-
-        dateLabel;
-
-
-      get("regConferenceDate").textContent = dateLabel;
-
-
-      get("regConferenceVenue").textContent = [
-
-        venue.name || "The Cavalli Casa Resort",
-
-        venue.city || "Ayutthaya",
-
-        venue.country || "Thailand"
-
-      ].join(", ");
-
-
-      /* =====================================
-         REGISTRATION STATUS
-      ====================================== */
-
-      const participantPortalReady = Boolean(
-
-        portal.enabled &&
-
-        portal.registrationEnabled &&
-
-        pages.createAccount &&
-
-        pages.createAccount.ready
-
-      );
-
-
-      const registrationURL = safeURL(
-
-        registration.registrationURL ||
-
-        (
-
-          participantPortalReady
-
-            ? portal.registerURL
-
-            : ""
-
-        )
-
-      );
-
-
-      const registrationOpen = Boolean(
-
-        registration.isOpen &&
-
-        registrationURL
-
-      );
-
-
-      if (registrationOpen) {
-
-        get("regStatus").classList.add("is-open");
-
-
-        get("regStatusText").textContent =
-
-          "Registration is open";
-
-
-        get("regStatusDescription").textContent =
-
-          registration.regularDeadline
-
-            ? "Registration deadline: " +
-
-              registration.regularDeadline
-
-            : "Conference registration is now available.";
-
-
-        get("regOpenButton").href = registrationURL;
-
-        get("regOpenButton").hidden = false;
-
-        get("regClosedButton").hidden = true;
-
-        get("regActionNote").hidden = true;
-
-
-      } else if (registration.opensOn) {
-
-
-        get("regStatusDescription").textContent =
-
-          "Registration opening date: " +
-
-          registration.opensOn;
-
-      }
-
-
-      /* =====================================
-         REGISTRATION DATES
-      ====================================== */
-
-      let hasRegistrationDates = false;
-
-
-      if (registration.earlyBirdDeadline) {
-
-        get("regEarlyBirdDate").textContent =
-
-          registration.earlyBirdDeadline;
-
-        get("regEarlyBirdDateItem").hidden = false;
-
-        hasRegistrationDates = true;
-
-      }
-
-
-      if (registration.regularDeadline) {
-
-        get("regRegularDate").textContent =
-
-          registration.regularDeadline;
-
-        get("regRegularDateItem").hidden = false;
-
-        hasRegistrationDates = true;
-
-      }
-
-
-      get("registration-dates").hidden =
-
-        !hasRegistrationDates;
-
-
-      /* =====================================
-         REGISTRATION FEES
-      ====================================== */
-
-      const currency =
-
-        text(registration.currency) || "THB";
-
-
-      const categories =
-
-        Array.isArray(registration.categories)
-
-          ? registration.categories.filter(
-
-              function (category) {
-
-                return category &&
-
-                       typeof category === "object" &&
-
-                       text(category.name || category.category);
-
-              }
-
-            )
-
-          : [];
-
-
-      function getEarlyBirdFee(category) {
-
-        return category.earlyBird ??
-
-               category.earlyBirdFee ??
-
-               null;
-
-      }
-
-
-      function getRegularFee(category) {
-
-        return category.regular ??
-
-               category.regularFee ??
-
-               category.fee ??
-
-               null;
-
-      }
-
-
-      function hasFee(value) {
-
-        return value !== null &&
-
-               value !== undefined &&
-
-               String(value).trim() !== "";
-
-      }
-
-
-      function formatFee(value) {
-
-        if (!hasFee(value)) {
-
-          return "TBA";
-
-        }
-
-
-        if (
-
-          typeof value === "number" &&
-
-          Number.isFinite(value) &&
-
-          value >= 0
-
-        ) {
-
-          return new Intl.NumberFormat(
-
-            "en-GB",
-
-            {
-
-              maximumFractionDigits: 2
-
-            }
-
-          ).format(value);
-
-        }
-
-
-        if (
-
-          typeof value === "string" &&
-
-          value.trim()
-
-        ) {
-
-          return value.trim();
-
-        }
-
-
-        return "TBA";
-
-      }
-
-
-      const showEarlyBird = Boolean(
-
-        registration.earlyBirdDeadline ||
-
-        categories.some(function (category) {
-
-          return hasFee(
-
-            getEarlyBirdFee(category)
-
-          );
-
-        })
-
-      );
-
-
-      function renderFees() {
-
-        const body = get("regFeeTableBody");
-
-        body.replaceChildren();
-
-
-        if (!categories.length) {
-
-          get("regFeeTableWrap").hidden = true;
-
-          get("regFeeNotice").hidden = false;
-
-          return;
-
-        }
-
-
-        get("regFeeCurrency").textContent =
-
-          "Currency: " + currency;
-
-
-        get("regEarlyBirdColumn").hidden =
-
-          !showEarlyBird;
-
-
-        categories.forEach(function (category) {
-
-          const row = document.createElement("tr");
-
-
-          /* Category */
-
-          const categoryCell = createElement(
-
-            "th",
-
-            "",
-
-            category.name || category.category
-
-          );
-
-          categoryCell.scope = "row";
-
-
-          if (category.description) {
-
-            categoryCell.appendChild(
-
-              createElement(
-
-                "span",
-
-                "reg-fee-description",
-
-                category.description
-
-              )
-
-            );
-
-          }
-
-
-          row.appendChild(categoryCell);
-
-
-          /* Early Bird Fee */
-
-          if (showEarlyBird) {
-
-            row.appendChild(
-
-              createElement(
-
-                "td",
-
-                "reg-fee-amount",
-
-                formatFee(
-
-                  getEarlyBirdFee(category)
-
-                )
-
-              )
-
-            );
-
-          }
-
-
-          /* Regular Fee */
-
-          row.appendChild(
-
-            createElement(
-
-              "td",
-
-              "reg-fee-amount",
-
-              formatFee(
-
-                getRegularFee(category)
-
-              )
-
-            )
-
-          );
-
-
-          body.appendChild(row);
-
-        });
-
-
-        get("regFeeTableWrap").hidden = false;
-
-        get("regFeeNotice").hidden = true;
-
-      }
-
-
-      renderFees();
-
-
-      if (categories.length && registration.feeNote) {
-
-        get("regFeeNote").textContent =
-
-          registration.feeNote;
-
-        get("regFeeNote").hidden = false;
-
-      }
-
-
-      /* =====================================
-         REGISTRATION FEE INCLUSIONS
-      ====================================== */
-
-      const inclusions =
-
-        Array.isArray(registration.feesInclude)
-
-          ? registration.feesInclude.filter(
-
-              function (item) {
-
-                return text(item);
-
-              }
-
-            )
-
-          : [];
-
-
-      if (inclusions.length) {
-
-        const list = get("regInclusions");
-
-
-        inclusions.forEach(function (item) {
-
-          list.appendChild(
-
-            createElement("li", "", item)
-
-          );
-
-        });
-
-
-        get("inclusions").hidden = false;
-
-      }
-
-
-      /* =====================================
-         REGISTRATION GUIDELINES
-      ====================================== */
-
-      if (
-
-        registrationOpen &&
-
-        participantPortalReady &&
-
-        portal.paymentEnabled &&
-
-        !registration.registrationURL
-
-      ) {
-
-        get("regSteps").hidden = false;
-
-        get("regGuidelinesNotice").hidden = true;
-
-      } else if (registrationOpen) {
-
-        get("regGuidelinesNotice").textContent =
-
-          "Please follow the instructions provided " +
-
-          "in the official registration system.";
-
-      }
-
-
-      /* =====================================
-         PAYMENT METHODS
-      ====================================== */
-
-      const paymentMethods =
-
-        Array.isArray(registration.paymentMethods)
-
-          ? registration.paymentMethods.filter(
-
-              function (item) {
-
-                return text(item);
-
-              }
-
-            )
-
-          : [];
-
-
-      if (paymentMethods.length) {
-
-        const list = get("regPaymentMethods");
-
-
-        paymentMethods.forEach(function (method) {
-
-          list.appendChild(
-
-            createElement("li", "", method)
-
-          );
-
-        });
-
-
-        get("regPaymentSection").hidden = false;
-
-      }
-
-
-      /* =====================================
-         REFUND POLICY
-      ====================================== */
-
-      const refundPolicy = text(
-
-        registration.refundPolicy
-
-      );
-
-
-      if (refundPolicy) {
-
-        get("regRefundPolicy").textContent =
-
-          refundPolicy;
-
-        get("regRefundSection").hidden = false;
-
-      }
-
-
-      get("policies").hidden = !(
-
-        paymentMethods.length ||
-
-        refundPolicy
-
-      );
-
-
-      /* =====================================
-         CONTACT INFORMATION
-      ====================================== */
-
-      get("regContactSection").hidden = !(
-
-        pages.contact && pages.contact.ready
-
-      );
-
-    });
-
-  </script>
+  <script src="config.js"></script>
+  <script src="layout.js"></script>
 
 </body>
-
 </html>
