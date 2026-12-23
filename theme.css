@@ -1,0 +1,480 @@
+
+/* =========================================
+   ACFPTO 2027
+   REFINED GOLD THEME
+========================================= */
+
+
+/* 01. THEME COLORS */
+
+:root {
+  --acfpto-black: #15171b;
+  --acfpto-navy: #101f3b;
+  --acfpto-gold: #ddb56b;
+  --acfpto-light-gold: #ffe097;
+  --acfpto-antique-gold: #b88736;
+  --acfpto-burgundy: #8b1d36;
+  --acfpto-ivory: #faf8f3;
+  --acfpto-white: #ffffff;
+}
+
+
+/* 02. HEADER */
+
+#siteHeader .header-top {
+  background: var(--acfpto-black);
+  color: var(--acfpto-white);
+}
+
+#siteHeader .brand {
+  color: var(--acfpto-white);
+}
+
+#siteHeader .brand-year,
+#siteHeader .host span {
+  color: var(--acfpto-light-gold);
+}
+
+#siteHeader .host {
+  color: #d0d4dc;
+}
+
+#siteHeader .account-button {
+  color: var(--acfpto-white);
+  border-radius: 0;
+}
+
+#siteHeader .account-button.register {
+  background: var(--acfpto-gold);
+  color: var(--acfpto-navy);
+  border-color: var(--acfpto-gold);
+}
+
+#siteHeader .account-button.register:hover {
+  background: var(--acfpto-light-gold);
+}
+
+#siteHeader .navigation-bar {
+  border-bottom: 1px solid #e6e6e6;
+}
+
+#siteHeader .navigation-bar::after {
+  display: none;
+}
+
+
+/* 03. HOME HERO */
+
+.home-page .hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--acfpto-navy);
+  color: var(--acfpto-white);
+}
+
+.home-page .hero-inner {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  align-items: center;
+  gap: 36px;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.home-page .hero-copy {
+  position: relative;
+  min-width: 0;
+}
+
+.home-page .hero-copy::before,
+.home-page .hero-copy::after {
+  display: none;
+}
+
+
+/* 04. OFFICIAL CONFERENCE LOGO */
+
+.conference-logo-wrap {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.conference-logo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* Accessible page heading */
+
+.home-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* 05. CONFERENCE INFORMATION */
+
+.home-page .event-info {
+  display: grid;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.home-page .event-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0;
+  color: var(--acfpto-white);
+}
+
+.home-page .event-row > svg {
+  flex-shrink: 0;
+  color: var(--acfpto-light-gold);
+}
+
+#conferenceDate {
+  color: var(--acfpto-white);
+  font-size: clamp(18px, 1.7vw, 25px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#conferenceLocation {
+  color: var(--acfpto-white);
+  font-size: clamp(16px, 1.3vw, 21px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.home-page .calendar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--acfpto-light-gold);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-page .calendar-link:hover {
+  color: var(--acfpto-white);
+}
+
+
+/* 06. ACTION BUTTONS */
+
+.home-page .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.home-page .button-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 13px 22px;
+  background: var(--acfpto-gold);
+  color: var(--acfpto-navy);
+  font-weight: 700;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.home-page .button-gold:hover {
+  background: var(--acfpto-light-gold);
+  color: var(--acfpto-navy);
+}
+
+.home-page .hero-text-link {
+  color: var(--acfpto-white);
+  font-weight: 600;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--acfpto-gold);
+  text-decoration: none;
+}
+
+.home-page .hero-text-link:hover {
+  color: var(--acfpto-light-gold);
+}
+
+.home-page .arrow-icon {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+
+/* 07. MATHEMATICAL GRAPHIC */
+
+.home-page .hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.home-page .math-art {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  overflow: visible;
+}
+
+.home-page .math-animation {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+.home-page .fixed-point-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: acfpto-fixed-point 2.8s infinite;
+}
+
+@keyframes acfpto-fixed-point {
+
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+
+}
+
+
+/* 08. IMPORTANT DATES */
+
+.home-page .dates-section {
+  background: var(--acfpto-white);
+}
+
+.home-page .section-title {
+  color: var(--acfpto-navy);
+}
+
+.home-page .timeline-dot {
+  background: var(--acfpto-antique-gold);
+}
+
+.home-page .timeline-item h3 {
+  color: var(--acfpto-navy);
+}
+
+.home-page .timeline-item p {
+  color: #667085;
+}
+
+
+/* 09. CALL FOR ABSTRACTS */
+
+.home-page .call-section {
+  background: var(--acfpto-ivory);
+}
+
+.home-page .call-title {
+  color: var(--acfpto-navy);
+}
+
+.home-page .button-navy {
+  background: var(--acfpto-navy);
+  color: var(--acfpto-white);
+  border-radius: 0;
+}
+
+
+/* 10. HOST ORGANIZATIONS */
+
+.host-organizations {
+  background: var(--acfpto-white);
+  border-top: 1px solid #e7e2d9;
+  padding: 36px 0;
+}
+
+.host-organizations h2 {
+  text-align: center;
+  color: var(--acfpto-navy);
+  font-size: 21px;
+  margin: 0 0 24px;
+}
+
+.host-logo-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+}
+
+.host-logo-list img {
+  display: block;
+  width: auto;
+  max-width: 230px;
+  height: 85px;
+  object-fit: contain;
+}
+
+
+/* 11. FOOTER */
+
+#siteFooter .site-footer {
+  background: var(--acfpto-navy);
+  color: var(--acfpto-white);
+}
+
+#siteFooter .brand-year {
+  color: var(--acfpto-gold);
+}
+
+
+/* 12. TABLET AND MOBILE */
+
+@media (max-width: 800px) {
+
+  .home-page .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 26px;
+    padding-bottom: 24px;
+  }
+
+  .home-page .conference-logo-wrap {
+    width: calc(100% + 24px);
+    margin-left: -12px;
+    margin-right: -12px;
+  }
+
+  .home-page .event-info {
+    margin-top: 18px;
+    gap: 16px;
+  }
+
+  .home-page .event-row {
+    gap: 12px;
+  }
+
+  .home-page .event-row > svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  #conferenceDate {
+    font-size: 19px;
+  }
+
+  #conferenceLocation {
+    font-size: 16px;
+  }
+
+  .home-page .calendar-link {
+    font-size: 13px;
+  }
+
+  .home-page .hero-actions {
+    gap: 20px;
+    margin-top: 22px;
+  }
+
+  .home-page .button-gold {
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .home-page .hero-text-link {
+    font-size: 14px;
+  }
+
+  .home-page .hero-visual {
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+  }
+
+  .home-page .math-art,
+  .home-page .math-animation {
+    width: 100%;
+  }
+
+  .host-logo-list {
+    gap: 24px;
+  }
+
+  .host-logo-list img {
+    max-width: 150px;
+    height: 65px;
+  }
+
+}
+
+
+/* 13. SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+  .home-page .hero-actions {
+    gap: 14px;
+  }
+
+  .home-page .button-gold {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .home-page .hero-text-link {
+    font-size: 13px;
+  }
+
+  #conferenceLocation {
+    font-size: 15px;
+  }
+
+}
+
+
+/* 14. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-page .fixed-point-pulse {
+    animation: none;
+  }
+
+  .home-page .button-gold {
+    transition: none;
+  }
+
+}
