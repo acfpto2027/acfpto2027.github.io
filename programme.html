@@ -9,12 +9,16 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-  <title>Conference Programme | ACFPTO 2027</title>
+  <title>
+    Conference Programme | ACFPTO 2027
+  </title>
 
   <meta name="description"
-        content="Conference programme and schedule for ACFPTO 2027, 25–27 March 2027, Ayutthaya, Thailand.">
+        content="Conference Programme of ACFPTO 2027, 26–28 March 2027, Ayutthaya, Thailand.">
 
-  <meta name="theme-color" content="#12161c">
+  <meta name="theme-color"
+        content="#15171b">
+
 
   <!-- Google Fonts -->
 
@@ -28,9 +32,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-  <!-- Shared Files -->
+
+  <!-- Shared styles -->
 
   <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="theme.css">
 
   <script src="config.js" defer></script>
 
@@ -39,453 +46,392 @@
 
   <style>
 
-    .programme-page {
-      --p-navy: #102340;
-      --p-gold: #f4c542;
-      --p-text: #475569;
-      --p-line: #e2e6eb;
-      --p-light: #f3f5f7;
-      --p-ivory: #f5f4ef;
+    /* =====================================
+       CONFERENCE PROGRAMME
+    ====================================== */
 
+    .programme-page main {
       background: #ffffff;
-      color: var(--p-navy);
-    }
-
-    .programme-page h1,
-    .programme-page h2,
-    .programme-page h3 {
-      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #101f3b;
     }
 
 
-    /* PAGE BANNER */
+    /* Page banner */
 
     .programme-banner {
-      background: var(--p-navy);
+      background: #101f3b;
       color: #ffffff;
-      padding: 42px 0 64px;
+      padding: 64px 0;
     }
 
     .programme-breadcrumb {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 36px;
-      font-size: 14px;
-      color: #c1ccda;
+      gap: 10px;
+      color: #d0d4dc;
+      font-size: 13px;
+      margin-bottom: 24px;
     }
 
     .programme-breadcrumb a {
-      color: inherit;
+      color: #ffe097;
       text-decoration: none;
     }
 
-    .programme-breadcrumb a:hover {
-      color: var(--p-gold);
-    }
-
-    .programme-banner-line {
-      width: 54px;
-      height: 4px;
-      background: var(--p-gold);
-      margin-bottom: 25px;
+    .programme-eyebrow {
+      margin: 0 0 14px;
+      color: #ffe097;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
     }
 
     .programme-banner h1 {
-      font-size: clamp(32px, 5vw, 60px);
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      line-height: 1.15;
-      margin: 0 0 20px;
-    }
-
-    .programme-banner p {
-      font-size: clamp(16px, 2vw, 21px);
-      line-height: 1.7;
-      color: #d5dce6;
-      margin: 0;
-    }
-
-
-    /* MAIN SCHEDULE SECTION */
-
-    .programme-schedule {
-      padding: 65px 0 75px;
-    }
-
-    .programme-heading-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-bottom: 30px;
-    }
-
-    .programme-heading {
-      font-size: clamp(25px, 3vw, 34px);
-      font-weight: 800;
+      margin: 0 0 18px;
+      color: #ffffff;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.18;
       letter-spacing: -0.035em;
-      line-height: 1.35;
+    }
+
+    .programme-banner-meta {
+      color: #d0d4dc;
+      font-size: 16px;
+      line-height: 1.6;
       margin: 0;
     }
 
-    .programme-heading::after {
-      content: "";
-      display: block;
-      width: 40px;
-      height: 3px;
-      background: var(--p-gold);
-      margin-top: 16px;
+
+    /* Programme content */
+
+    .programme-content {
+      padding: 48px 0 60px;
     }
 
-    .programme-timezone {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #64748b;
-    }
-
-    .programme-timezone svg {
-      width: 17px;
-      height: 17px;
+    .programme-container {
+      max-width: 1100px;
+      margin: 0 auto;
     }
 
 
-    /* DAY SELECTOR */
+    /* Date selection */
 
-    .programme-days {
+    .programme-day-tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 35px;
+      gap: 14px;
+      margin-bottom: 32px;
     }
 
-    .programme-day {
-      position: relative;
+    .programme-day-tab {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      gap: 7px;
-
-      min-width: 0;
-      min-height: 115px;
-      padding: 22px 25px;
-
-      background: var(--p-light);
-      color: var(--p-navy);
-
-      border: 0;
-      border-bottom: 3px solid transparent;
+      gap: 6px;
+      min-height: 112px;
+      padding: 18px;
+      color: #101f3b;
+      background: #faf8f3;
+      border: 1px solid #e7e2d9;
       border-radius: 0;
-
       font: inherit;
-      text-align: left;
       cursor: pointer;
-
       transition:
-        background 0.2s,
-        color 0.2s;
+        background 0.2s ease,
+        color 0.2s ease;
     }
 
-    .programme-day:hover {
-      background: #e6ebf2;
+    .programme-day-tab:hover {
+      border-color: #b88736;
     }
 
-    .programme-day.active {
-      background: var(--p-navy);
-      color: #ffffff;
-      border-bottom-color: var(--p-gold);
-    }
-
-    .programme-day:focus-visible {
-      outline: 3px solid #c9a233;
-      outline-offset: -3px;
+    .programme-day-tab:focus-visible {
+      outline: 3px solid #b88736;
+      outline-offset: 3px;
     }
 
     .programme-day-number {
-      font-size: 11px;
-      letter-spacing: 0.1em;
+      color: #956620;
+      font-size: 12px;
       font-weight: 700;
-      color: #64748b;
-    }
-
-    .programme-day.active .programme-day-number {
-      color: var(--p-gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .programme-day-date {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(17px, 2.5vw, 28px);
-      font-weight: 800;
-      letter-spacing: -0.035em;
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     .programme-day-weekday {
-      font-size: 14px;
-      color: #64748b;
+      color: #657083;
+      font-size: 13px;
     }
 
-    .programme-day.active .programme-day-weekday {
-      color: #cbd5e1;
+    .programme-day-tab.is-active {
+      background: #101f3b;
+      color: #ffffff;
+      border-color: #101f3b;
+      box-shadow: inset 0 -3px 0 #ddb56b;
+    }
+
+    .programme-day-tab.is-active
+    .programme-day-number {
+      color: #ffe097;
+    }
+
+    .programme-day-tab.is-active
+    .programme-day-weekday {
+      color: #d0d4dc;
     }
 
 
-    /* SELECTED DATE */
+    /* Selected date heading */
 
-    .programme-selected-date {
-      font-size: 21px;
+    .programme-current-date {
+      color: #101f3b;
+      font-size: clamp(23px, 3vw, 30px);
+      line-height: 1.4;
       font-weight: 700;
       margin: 0 0 22px;
-      line-height: 1.5;
+      letter-spacing: -0.02em;
+    }
+
+    .programme-timezone {
+      margin: 0 0 20px;
+      color: #657083;
+      font-size: 13px;
     }
 
 
-    /* PROGRAMME TABLE */
+    /* Empty programme state */
 
-    .programme-table {
-      border-top: 1px solid var(--p-line);
+    .programme-empty {
+      background: #faf8f3;
+      border: 1px solid #e7e2d9;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .programme-empty-icon {
+      display: block;
+      width: 38px;
+      height: 38px;
+      color: #b88736;
+      margin: 0 auto 17px;
+    }
+
+    .programme-empty h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #101f3b;
+      margin: 0 0 10px;
+    }
+
+    .programme-empty p {
+      color: #657083;
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+
+    /* Schedule table */
+
+    .programme-schedule {
+      border-top: 3px solid #b88736;
+    }
+
+    .programme-table-head {
+      display: grid;
+      grid-template-columns:
+        165px minmax(0, 1fr) 170px;
+      gap: 20px;
+      align-items: center;
+      padding: 15px 20px;
+      background: #101f3b;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     .programme-session {
       display: grid;
       grid-template-columns:
-        minmax(135px, 18%)
-        minmax(0, 1fr)
-        minmax(0, 20%);
-
-      gap: 25px;
+        165px minmax(0, 1fr) 170px;
       align-items: start;
-
-      padding: 24px;
-      border-bottom: 1px solid var(--p-line);
+      gap: 20px;
+      padding: 22px 20px;
+      border-bottom: 1px solid #e4e7ec;
       background: #ffffff;
     }
 
-    .programme-session.is-lecture {
-      background: #edf1f7;
-      border-left: 3px solid var(--p-navy);
-    }
-
-    .programme-session.is-break {
-      background: var(--p-ivory);
-    }
-
-    .programme-session.is-parallel {
-      border-left: 3px solid #94a3b8;
+    .programme-session:nth-child(even) {
+      background: #faf8f3;
     }
 
     .programme-session-time {
+      color: #956620;
       font-size: 15px;
       font-weight: 700;
       line-height: 1.6;
       font-variant-numeric: tabular-nums;
     }
 
-    .programme-session-type {
-      margin: 0 0 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #64748b;
-    }
-
     .programme-session-title {
       margin: 0;
+      color: #101f3b;
       font-size: 17px;
+      line-height: 1.5;
       font-weight: 700;
-      line-height: 1.55;
       overflow-wrap: anywhere;
     }
 
+    .programme-session-type {
+      display: inline-block;
+      color: #8b1d36;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
     .programme-session-speaker {
-      margin: 7px 0 0;
-      font-size: 15px;
+      font-size: 14px;
+      color: #566172;
       line-height: 1.6;
-      color: var(--p-text);
+      margin: 7px 0 0;
+    }
+
+    .programme-session-description {
+      font-size: 14px;
+      color: #657083;
+      line-height: 1.7;
+      margin: 7px 0 0;
     }
 
     .programme-session-location {
       font-size: 14px;
       line-height: 1.6;
-      text-align: right;
-      color: #64748b;
+      color: #657083;
+      overflow-wrap: anywhere;
     }
 
 
-    /* EMPTY PROGRAMME */
+    /* Schedule note */
 
-    .programme-empty {
-      min-height: 230px;
-      padding: 45px 25px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: var(--p-light);
-      border-top: 1px solid var(--p-line);
-      border-bottom: 1px solid var(--p-line);
-    }
-
-    .programme-empty svg {
-      width: 36px;
-      height: 36px;
-      color: #64748b;
-      margin-bottom: 18px;
-    }
-
-    .programme-empty h3 {
-      margin: 0 0 12px;
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .programme-empty p {
-      max-width: 480px;
-      margin: 0;
-      font-size: 15px;
+    .programme-note {
+      margin-top: 22px;
+      color: #657083;
+      font-size: 13px;
       line-height: 1.7;
-      color: var(--p-text);
     }
 
 
-    /* RELATED INFORMATION */
+    /* Related links */
 
     .programme-related {
-      background: var(--p-ivory);
-      padding: 50px 0;
+      background: #faf8f3;
+      padding: 36px 0;
+      border-top: 1px solid #e7e2d9;
     }
 
-    .programme-related-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px;
-    }
-
-    .programme-related-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .programme-related-icon {
-      min-width: 42px;
-      height: 42px;
+    .programme-related-inner {
       display: flex;
       align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: var(--p-navy);
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    .programme-related-icon svg {
-      width: 23px;
-      height: 23px;
+    .programme-related h2 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      color: #101f3b;
     }
 
-    .programme-related-item h2 {
-      margin: 0 0 9px;
-      font-size: 19px;
-      font-weight: 700;
-    }
-
-    .programme-related-item p {
-      margin: 0 0 12px;
+    .programme-related p {
+      color: #657083;
       font-size: 15px;
       line-height: 1.7;
-      color: var(--p-text);
+      margin: 0;
     }
 
-    .programme-related-link {
+    .programme-related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .programme-button {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 5px 0;
-      border-bottom: 2px solid var(--p-gold);
+      justify-content: center;
+      min-height: 46px;
+      gap: 12px;
+      background: #101f3b;
+      color: #ffffff;
+      border: 1px solid #101f3b;
+      border-radius: 0;
+      padding: 12px 20px;
       font-size: 14px;
-      font-weight: 700;
-      color: var(--p-navy);
+      font-weight: 600;
       text-decoration: none;
     }
 
-    .programme-related-link:hover {
-      color: #96731e;
+    .programme-button-outline {
+      background: transparent;
+      color: #101f3b;
     }
 
-    .programme-related-link svg {
-      width: 15px;
-      height: 15px;
+    .programme-button:hover {
+      color: #101f3b;
+      background: #ddb56b;
+      border-color: #ddb56b;
     }
 
-    .programme-page [hidden] {
-      display: none !important;
+    .programme-button svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
     }
 
 
-    /* RESPONSIVE */
+    /* Mobile responsive */
 
-    @media (max-width: 900px) {
-
-      .programme-schedule {
-        padding: 50px 0;
-      }
-
-      .programme-day {
-        padding: 20px;
-      }
-
-      .programme-session {
-        grid-template-columns:
-          125px
-          minmax(0, 1fr);
-
-        gap: 12px 20px;
-      }
-
-      .programme-session-location {
-        grid-column: 2;
-        text-align: left;
-      }
-
-    }
-
-    @media (max-width: 600px) {
+    @media (max-width: 800px) {
 
       .programme-banner {
-        padding: 28px 0 40px;
-      }
-
-      .programme-breadcrumb {
-        font-size: 12px;
-        margin-bottom: 24px;
+        padding: 35px 0 38px;
       }
 
       .programme-banner h1 {
         font-size: 34px;
       }
 
-      .programme-banner p {
-        font-size: 15px;
+      .programme-banner-meta {
+        font-size: 14px;
       }
 
-      .programme-schedule {
-        padding: 40px 0 45px;
+      .programme-breadcrumb {
+        margin-bottom: 20px;
       }
 
-      .programme-days {
-        gap: 3px;
-        margin-bottom: 28px;
+      .programme-content {
+        padding: 30px 0 36px;
       }
 
-      .programme-day {
-        min-height: 98px;
-        padding: 13px 10px;
+      .programme-day-tabs {
+        gap: 7px;
+        margin-bottom: 26px;
+      }
+
+      .programme-day-tab {
+        min-height: 100px;
         gap: 5px;
+        padding: 12px 5px;
       }
 
       .programme-day-number {
@@ -493,57 +439,90 @@
       }
 
       .programme-day-date {
-        font-size: 17px;
+        font-size: 21px;
       }
 
       .programme-day-weekday {
         font-size: 11px;
       }
 
-      .programme-selected-date {
+      .programme-current-date {
+        font-size: 24px;
+      }
+
+      .programme-empty {
+        padding: 30px 18px;
+      }
+
+      .programme-table-head {
+        display: none;
+      }
+
+      .programme-session {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 14px;
+        padding: 20px 12px;
+      }
+
+      .programme-session-time {
+        font-size: 13px;
+      }
+
+      .programme-session-title {
+        font-size: 16px;
+      }
+
+      .programme-session-speaker {
+        font-size: 13px;
+      }
+
+      .programme-session-location {
+        grid-column: 2;
+        font-size: 13px;
+      }
+
+      .programme-related {
+        padding: 28px 0;
+      }
+
+      .programme-related-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .programme-button {
+        font-size: 13px;
+        padding: 12px 15px;
+      }
+
+    }
+
+
+    @media (max-width: 350px) {
+
+      .programme-day-date {
         font-size: 18px;
       }
 
       .programme-session {
         grid-template-columns:
-          100px
-          minmax(0, 1fr);
-
-        gap: 8px 12px;
-        padding: 19px 12px;
+          72px minmax(0, 1fr);
       }
 
-      .programme-session-time {
-        font-size: 12px;
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .programme-day-tab {
+        transition: none;
       }
 
-      .programme-session-title {
-        font-size: 15px;
-      }
+    }
 
-      .programme-session-speaker,
-      .programme-session-location {
-        font-size: 13px;
-      }
 
-      .programme-empty {
-        min-height: 210px;
-        padding: 30px 18px;
-      }
-
-      .programme-empty h3 {
-        font-size: 18px;
-      }
-
-      .programme-related {
-        padding: 35px 0;
-      }
-
-      .programme-related-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
+    .programme-page [hidden] {
+      display: none !important;
     }
 
   </style>
@@ -551,14 +530,15 @@
 </head>
 
 
-<body id="top">
+<body id="top" class="programme-page">
 
-  <!-- SHARED HEADER -->
+
+  <!-- Shared header -->
 
   <div id="siteHeader"></div>
 
 
-  <main class="programme-page">
+  <main>
 
 
     <!-- =====================================
@@ -576,17 +556,29 @@
 
           <span aria-hidden="true">/</span>
 
-          <span aria-current="page">Programme</span>
+          <span>Conference Programme</span>
 
         </nav>
 
-        <div class="programme-banner-line"></div>
 
-        <h1>Conference Programme</h1>
+        <p class="programme-eyebrow">
 
-        <p id="programmeBannerDescription">
+          ACFPTO 2027
 
-          25–27 March 2027 · Ayutthaya, Thailand
+        </p>
+
+
+        <h1>
+
+          Conference Programme
+
+        </h1>
+
+
+        <p id="programmeBannerMeta"
+           class="programme-banner-meta">
+
+          26–28 March 2027 · Ayutthaya, Thailand
 
         </p>
 
@@ -596,103 +588,104 @@
 
 
     <!-- =====================================
-         CONFERENCE SCHEDULE
+         PROGRAMME CONTENT
     ====================================== -->
 
-    <section class="programme-schedule">
+    <section class="programme-content">
 
       <div class="container">
 
-        <div class="programme-heading-row">
+        <div class="programme-container">
 
-          <h2 class="programme-heading">
-            Conference Schedule
-          </h2>
 
-          <div class="programme-timezone">
+          <!-- Select conference day -->
 
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.7"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 aria-hidden="true">
-
-              <circle cx="12" cy="12" r="9"/>
-
-              <path d="M12 7v5l3 2"/>
-
-            </svg>
-
-            Thailand Time (UTC+7)
+          <div id="programmeDayTabs"
+               class="programme-day-tabs"
+               role="group"
+               aria-label="Select conference day">
 
           </div>
 
-        </div>
+
+          <!-- Selected date -->
+
+          <h2 id="programmeCurrentDate"
+              class="programme-current-date">
+
+            Conference Programme
+
+          </h2>
 
 
-        <!-- Day Selector -->
-
-        <div id="programmeDayTabs"
-             class="programme-days"
-             role="group"
-             aria-label="Select conference date">
-
-        </div>
-
-
-        <!-- Selected Date -->
-
-        <h3 id="programmeSelectedDate"
-            class="programme-selected-date">
-
-          Thursday, 25 March 2027
-
-        </h3>
-
-
-        <!-- Programme List -->
-
-        <div id="programmeTable"
-             class="programme-table"
-             aria-live="polite"
+          <p id="programmeTimezone"
+             class="programme-timezone"
              hidden>
 
-        </div>
-
-
-        <!-- Empty Schedule -->
-
-        <div id="programmeEmpty"
-             class="programme-empty"
-             aria-live="polite">
-
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.5"
-               stroke-linecap="round"
-               stroke-linejoin="round"
-               aria-hidden="true">
-
-            <rect x="3" y="5"
-                  width="18" height="16" rx="2"/>
-
-            <path d="M16 3v4M8 3v4M3 10h18"/>
-
-            <path d="M8 14h2M14 14h2M8 17h2M14 17h2"/>
-
-          </svg>
-
-          <h3>Programme to be announced</h3>
-
-          <p>
-
-            The detailed conference schedule
-            will be available once confirmed.
+            All times are local time in Thailand (UTC+7).
 
           </p>
+
+
+          <!-- Daily Programme -->
+
+          <div id="programmeDisplay"
+               aria-live="polite">
+
+
+            <!-- Default state -->
+
+            <div class="programme-empty">
+
+              <svg class="programme-empty-icon"
+                   viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.5"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <rect x="3"
+                      y="5"
+                      width="18"
+                      height="16"
+                      rx="2"/>
+
+                <path d="M7 2v6M17 2v6M3 10h18"/>
+
+                <path d="M8 14h3M13 14h3M8 18h3"/>
+
+              </svg>
+
+
+              <h3>
+
+                Programme to be announced
+
+              </h3>
+
+              <p>
+
+                The detailed conference schedule
+                will be available soon.
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <p id="programmeNote"
+             class="programme-note"
+             hidden>
+
+            The conference programme is subject
+            to change.
+
+          </p>
+
 
         </div>
 
@@ -707,664 +700,691 @@
 
     <section class="programme-related">
 
-      <div class="container programme-related-grid">
+      <div class="container programme-related-inner">
+
+        <div>
+
+          <h2>
+
+            Explore the Conference
+
+          </h2>
+
+          <p>
+
+            Find more information about invited
+            speakers and the conference venue.
+
+          </p>
+
+        </div>
 
 
-        <!-- Invited Speakers -->
+        <div class="programme-related-links">
 
-        <article class="programme-related-item">
+          <a class="programme-button"
+             href="speakers.html"
+             data-page="speakers">
 
-          <div class="programme-related-icon">
-
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.7"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 aria-hidden="true">
-
-              <rect x="9" y="2"
-                    width="6" height="12" rx="3"/>
-
-              <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
-
-              <path d="M12 19v3M8 22h8"/>
-
-            </svg>
-
-          </div>
-
-          <div>
-
-            <h2>Invited Speakers</h2>
-
-            <p id="programmeSpeakersDescription">
-
-              Explore the invited speakers at ACFPTO 2027.
-
-            </p>
-
-            <a id="programmeSpeakersLink"
-               class="programme-related-link"
-               href="speakers.html"
-               data-page="speakers"
-               hidden>
-
-              View Invited Speakers
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="2"
-                   aria-hidden="true">
-
-                <path d="M5 12h14m-6-6 6 6-6 6"/>
-
-              </svg>
-
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- Conference Venue -->
-
-        <article class="programme-related-item">
-
-          <div class="programme-related-icon">
+            Invited Speakers
 
             <svg viewBox="0 0 24 24"
                  fill="none"
                  stroke="currentColor"
-                 stroke-width="1.7"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
+                 stroke-width="2"
                  aria-hidden="true">
 
-              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
-
-              <circle cx="12" cy="10" r="3"/>
+              <path d="M5 12h14m-6-6 6 6-6 6"/>
 
             </svg>
 
-          </div>
+          </a>
 
-          <div>
 
-            <h2>Conference Venue</h2>
+          <a class="programme-button programme-button-outline"
+             href="venue.html">
 
-            <p id="programmeVenue">
+            Venue & Travel
 
-              The Cavalli Casa Resort,
-              Ayutthaya, Thailand
+          </a>
 
-            </p>
-
-            <a class="programme-related-link"
-               href="index.html#venue">
-
-              View Conference Venue
-
-              <svg viewBox="0 0 24 24"
-                   fill="none"
-                   stroke="currentColor"
-                   stroke-width="2"
-                   aria-hidden="true">
-
-                <path d="M5 12h14m-6-6 6 6-6 6"/>
-
-              </svg>
-
-            </a>
-
-          </div>
-
-        </article>
+        </div>
 
       </div>
 
     </section>
 
+
   </main>
 
 
-  <!-- SHARED FOOTER -->
+  <!-- Shared footer and Hosted by -->
 
   <div id="siteFooter"></div>
 
 
   <!-- =====================================
-       PROGRAMME PAGE SCRIPT
+       PROGRAMME PAGE CONTROLLER
   ====================================== -->
 
   <script>
 
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener(
 
-      const config = window.ACFPTO_CONFIG || {};
+      "DOMContentLoaded",
 
-      const conference = config.conference || {};
+      () => {
 
-      const venue = config.venue || {};
-
-      const pages = config.pages || {};
-
-      const sessions = Array.isArray(config.programme)
-
-        ? config.programme.filter(function (session) {
-
-            return session &&
-                   typeof session === "object";
-
-          })
-
-        : [];
+        "use strict";
 
 
-      function get(id) {
+        const CONFIG =
+          window.ACFPTO_CONFIG || {};
 
-        return document.getElementById(id);
-
-      }
-
-
-      function createElement(tag, className, text) {
-
-        const element =
-          document.createElement(tag);
-
-        if (className) {
-
-          element.className = className;
-
-        }
-
-        if (text) {
-
-          element.textContent = text;
-
-        }
-
-        return element;
-
-      }
+        const conference =
+          CONFIG.conference || {};
 
 
-      /* =====================================
-         CONFERENCE INFORMATION
-      ====================================== */
+        const programme =
+          Array.isArray(CONFIG.programme)
 
-      const dateLabel =
-        conference.dateLabel || "25–27 March 2027";
+            ? CONFIG.programme.filter(
+                item => item && item.title
+              )
 
-      const city =
-        conference.city || "Ayutthaya";
-
-      const country =
-        conference.country || "Thailand";
+            : [];
 
 
-      get("programmeBannerDescription").textContent =
+        const dayTabs =
+          document.getElementById(
+            "programmeDayTabs"
+          );
 
-        dateLabel + " · " + city + ", " + country;
+        const programmeDisplay =
+          document.getElementById(
+            "programmeDisplay"
+          );
 
+        const dateHeading =
+          document.getElementById(
+            "programmeCurrentDate"
+          );
 
-      get("programmeVenue").textContent =
+        const timezone =
+          document.getElementById(
+            "programmeTimezone"
+          );
 
-        [
+        const programmeNote =
+          document.getElementById(
+            "programmeNote"
+          );
 
-          venue.name || "The Cavalli Casa Resort",
-
-          venue.city || city,
-
-          venue.country || country
-
-        ].join(", ");
-
-
-      const speakersReady = Boolean(
-
-        pages.speakers && pages.speakers.ready
-
-      );
-
-
-      get("programmeSpeakersLink").hidden =
-        !speakersReady;
-
-
-      if (!speakersReady) {
-
-        get("programmeSpeakersDescription").textContent =
-
-          "Invited speakers will be announced in due course.";
-
-      }
-
-
-      /* =====================================
-         CONFERENCE DATES
-      ====================================== */
-
-      const startDate =
-        conference.startDate || "2027-03-25";
-
-      const endDate =
-        conference.endDate || "2027-03-27";
-
-
-      function parseISODate(value) {
 
         if (
-
-          typeof value !== "string" ||
-
-          !/^\d{4}-\d{2}-\d{2}$/.test(value)
-
+          !dayTabs ||
+          !programmeDisplay ||
+          !dateHeading
         ) {
 
-          return null;
-
-        }
-
-        const date = new Date(value + "T00:00:00Z");
-
-        if (Number.isNaN(date.getTime())) {
-
-          return null;
-
-        }
-
-        if (date.toISOString().slice(0, 10) !== value) {
-
-          return null;
-
-        }
-
-        return date;
-
-      }
-
-
-      function getConferenceDates() {
-
-        const start = parseISODate(startDate);
-
-        const end = parseISODate(endDate);
-
-        const dates = [];
-
-
-        if (!start || !end || end < start) {
-
-          return [
-
-            "2027-03-25",
-
-            "2027-03-26",
-
-            "2027-03-27"
-
-          ];
+          return;
 
         }
 
 
-        const current = new Date(start);
+        /* Helper functions */
 
+        function createNode(tag, className, text) {
 
-        while (
+          const element =
+            document.createElement(tag);
 
-          current <= end &&
+          if (className) {
 
-          dates.length < 31
-
-        ) {
-
-          dates.push(
-
-            current.toISOString().slice(0, 10)
-
-          );
-
-          current.setUTCDate(
-
-            current.getUTCDate() + 1
-
-          );
-
-        }
-
-        return dates;
-
-      }
-
-
-      const conferenceDates = getConferenceDates();
-
-
-      function formatDate(date, options) {
-
-        return new Intl.DateTimeFormat(
-
-          "en-GB",
-
-          {
-
-            ...options,
-
-            timeZone: "UTC"
+            element.className = className;
 
           }
 
-        ).format(new Date(date + "T00:00:00Z"));
+          if (text !== undefined) {
 
-      }
+            element.textContent = text;
 
+          }
 
-      /* =====================================
-         SESSION TYPE DEFINITIONS
-      ====================================== */
-
-      const sessionTypes = {
-
-        plenary: {
-
-          label: "Plenary Lecture",
-
-          className: "is-lecture"
-
-        },
-
-        keynote: {
-
-          label: "Keynote Lecture",
-
-          className: "is-lecture"
-
-        },
-
-        invited: {
-
-          label: "Invited Lecture",
-
-          className: "is-lecture"
-
-        },
-
-        break: {
-
-          label: "",
-
-          className: "is-break"
-
-        },
-
-        lunch: {
-
-          label: "",
-
-          className: "is-break"
-
-        },
-
-        parallel: {
-
-          label: "Parallel Session",
-
-          className: "is-parallel"
-
-        },
-
-        ceremony: {
-
-          label: "",
-
-          className: ""
-
-        },
-
-        registration: {
-
-          label: "",
-
-          className: ""
+          return element;
 
         }
 
-      };
+
+        function parseDate(value) {
+
+          if (
+            !/^\d{4}-\d{2}-\d{2}$/.test(
+              value || ""
+            )
+          ) {
+
+            return null;
+
+          }
 
 
-      /* =====================================
-         FORMAT SESSION TIME
-      ====================================== */
-
-      function normalizeTime(value) {
-
-        const text = String(value || "").trim();
-
-        const match = text.match(/^(\d{1,2}):(\d{2})$/);
-
-        if (!match) return "";
+          const date = new Date(
+            value + "T00:00:00Z"
+          );
 
 
-        const hours = Number(match[1]);
+          if (Number.isNaN(date.getTime())) {
 
-        const minutes = Number(match[2]);
+            return null;
 
-
-        if (hours > 23 || minutes > 59) {
-
-          return "";
-
-        }
-
-        return String(hours).padStart(2, "0") +
-
-          ":" +
-
-          String(minutes).padStart(2, "0");
-
-      }
+          }
 
 
-      function formatSessionTime(session) {
+          if (
+            date.toISOString().slice(0, 10) !==
+            value
+          ) {
 
-        const start = normalizeTime(session.startTime);
+            return null;
 
-        const end = normalizeTime(session.endTime);
-
-
-        if (start && end) {
-
-          return start + "–" + end;
-
-        }
-
-        return start || end || "TBA";
-
-      }
+          }
 
 
-      /* =====================================
-         RENDER INDIVIDUAL SESSION
-      ====================================== */
-
-      function renderSession(session) {
-
-        const type =
-
-          sessionTypes[session.type] || {
-
-            label: "",
-
-            className: ""
-
-          };
-
-
-        const row = createElement(
-
-          "article",
-
-          "programme-session"
-
-        );
-
-
-        if (type.className) {
-
-          row.classList.add(type.className);
+          return date;
 
         }
 
 
-        /* Time */
+        function formatDate(date, options) {
 
-        row.appendChild(
+          return new Intl.DateTimeFormat(
 
-          createElement(
+            "en-GB",
+
+            {
+              ...options,
+              timeZone: "Asia/Bangkok"
+            }
+
+          ).format(date);
+
+        }
+
+
+        /* Conference banner */
+
+        const bannerMeta = [
+
+          conference.dateLabel,
+
+          [
+            conference.city,
+            conference.country
+          ].filter(Boolean).join(", ")
+
+        ].filter(Boolean).join(" · ");
+
+
+        const banner =
+          document.getElementById(
+            "programmeBannerMeta"
+          );
+
+
+        if (banner && bannerMeta) {
+
+          banner.textContent = bannerMeta;
+
+        }
+
+
+        /* Generate all conference dates */
+
+        const startDate =
+          parseDate(conference.startDate);
+
+        const endDate =
+          parseDate(conference.endDate);
+
+        const conferenceDays = [];
+
+
+        if (
+
+          startDate &&
+
+          endDate &&
+
+          startDate <= endDate &&
+
+          (endDate - startDate) /
+          (24 * 60 * 60 * 1000) < 31
+
+        ) {
+
+          const current = new Date(startDate);
+
+          while (current <= endDate) {
+
+            conferenceDays.push(
+              new Date(current)
+            );
+
+            current.setUTCDate(
+              current.getUTCDate() + 1
+            );
+
+          }
+
+        } else {
+
+          [
+            "2027-03-26",
+            "2027-03-27",
+            "2027-03-28"
+
+          ].forEach(value => {
+
+            conferenceDays.push(
+              parseDate(value)
+            );
+
+          });
+
+        }
+
+
+        /* Schedule type labels */
+
+        const typeLabels = {
+
+          keynote: "Keynote Lecture",
+
+          invited: "Invited Lecture",
+
+          plenary: "Plenary Lecture",
+
+          contributed: "Contributed Session",
+
+          oral: "Oral Presentation",
+
+          poster: "Poster Session",
+
+          ceremony: "Ceremony",
+
+          registration: "Registration",
+
+          break: "Break",
+
+          lunch: "Lunch",
+
+          dinner: "Conference Dinner"
+
+        };
+
+
+        function getTypeLabel(type) {
+
+          if (!type) return "";
+
+          return typeLabels[
+            String(type).toLowerCase()
+          ] || String(type);
+
+        }
+
+
+        /* Empty programme display */
+
+        const emptyTemplate =
+
+          programmeDisplay.firstElementChild
+            .cloneNode(true);
+
+
+        function renderEmptyProgramme() {
+
+          programmeDisplay.replaceChildren(
+            emptyTemplate.cloneNode(true)
+          );
+
+          if (timezone) timezone.hidden = true;
+
+          if (programmeNote) {
+
+            programmeNote.hidden = true;
+
+          }
+
+        }
+
+
+        /* Render individual schedule rows */
+
+        function createSessionRow(session) {
+
+          const row = createNode(
+            "article",
+            "programme-session"
+          );
+
+
+          const time = [
+
+            session.startTime,
+
+            session.endTime
+
+          ].filter(Boolean).join(" – ");
+
+
+          const timeElement = createNode(
 
             "div",
 
             "programme-session-time",
 
-            formatSessionTime(session)
+            time || "Time TBA"
 
-          )
-
-        );
+          );
 
 
-        /* Session Information */
-
-        const information =
-
-          createElement("div");
+          const information =
+            createNode("div");
 
 
-        const title = String(session.title || "").trim();
+          const type =
+            getTypeLabel(session.type);
 
 
-        if (
+          if (type) {
 
-          type.label &&
+            information.appendChild(
 
-          !title.toLowerCase().startsWith(
+              createNode(
 
-            type.label.toLowerCase()
+                "span",
 
-          )
+                "programme-session-type",
 
-        ) {
+                type
+
+              )
+
+            );
+
+          }
+
 
           information.appendChild(
 
-            createElement(
+            createNode(
 
-              "p",
+              "h3",
 
-              "programme-session-type",
+              "programme-session-title",
 
-              type.label
+              session.title
 
             )
 
           );
 
-        }
 
-
-        information.appendChild(
-
-          createElement(
-
-            "h3",
-
-            "programme-session-title",
-
-            title || "Session title to be announced"
-
+          const speaker = Array.isArray(
+            session.speaker
           )
 
-        );
+            ? session.speaker
+                .filter(Boolean)
+                .join(", ")
+
+            : session.speaker;
 
 
-        if (session.speaker) {
+          if (speaker) {
 
-          information.appendChild(
+            information.appendChild(
 
-            createElement(
+              createNode(
 
-              "p",
+                "p",
 
-              "programme-session-speaker",
+                "programme-session-speaker",
 
-              session.speaker
+                speaker
 
-            )
+              )
+
+            );
+
+          }
+
+
+          if (session.description) {
+
+            information.appendChild(
+
+              createNode(
+
+                "p",
+
+                "programme-session-description",
+
+                session.description
+
+              )
+
+            );
+
+          }
+
+
+          const location = createNode(
+
+            "div",
+
+            "programme-session-location",
+
+            session.location ||
+            session.room ||
+            ""
 
           );
+
+
+          row.append(
+
+            timeElement,
+
+            information,
+
+            location
+
+          );
+
+
+          return row;
 
         }
 
 
-        row.appendChild(information);
+        /* Render selected conference day */
+
+        function showDay(index) {
+
+          const selected =
+            conferenceDays[index];
+
+          if (!selected) return;
 
 
-        /* Session Location */
+          const dateKey =
 
-        if (session.location) {
+            selected.toISOString()
+              .slice(0, 10);
 
-          row.appendChild(
 
-            createElement(
+          dateHeading.textContent =
 
-              "div",
+            formatDate(
 
-              "programme-session-location",
+              selected,
 
-              session.location
+              {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              }
 
-            )
+            );
+
+
+          dayTabs.querySelectorAll("button")
+
+            .forEach((button, buttonIndex) => {
+
+              const active =
+                buttonIndex === index;
+
+
+              button.classList.toggle(
+                "is-active",
+                active
+              );
+
+
+              button.setAttribute(
+
+                "aria-pressed",
+
+                String(active)
+
+              );
+
+            });
+
+
+          const sessions = programme
+
+            .filter(item => item.date === dateKey)
+
+            .slice()
+
+            .sort((a, b) => {
+
+              return String(
+                a.startTime || "99:99"
+              ).localeCompare(
+
+                String(b.startTime || "99:99")
+
+              );
+
+            });
+
+
+          if (sessions.length === 0) {
+
+            renderEmptyProgramme();
+
+            return;
+
+          }
+
+
+          const schedule = createNode(
+
+            "div",
+
+            "programme-schedule"
 
           );
 
+
+          const tableHead = createNode(
+
+            "div",
+
+            "programme-table-head"
+
+          );
+
+
+          tableHead.append(
+
+            createNode("span", "", "Time"),
+
+            createNode("span", "", "Session"),
+
+            createNode("span", "", "Location")
+
+          );
+
+
+          const sessionList =
+            document.createElement("div");
+
+
+          sessions.forEach(session => {
+
+            sessionList.appendChild(
+
+              createSessionRow(session)
+
+            );
+
+          });
+
+
+          schedule.append(
+
+            tableHead,
+
+            sessionList
+
+          );
+
+
+          programmeDisplay.replaceChildren(
+            schedule
+          );
+
+
+          if (timezone) timezone.hidden = false;
+
+          if (programmeNote) {
+
+            programmeNote.hidden = false;
+
+          }
+
         }
 
-        return row;
 
-      }
+        /* Create conference day buttons */
 
+        conferenceDays.forEach((date, index) => {
 
-      /* =====================================
-         RENDER SELECTED DAY
-      ====================================== */
+          const button = createNode(
 
-      function selectDay(date) {
+            "button",
 
-        const buttons =
+            "programme-day-tab"
 
-          get("programmeDayTabs")
-
-            .querySelectorAll("button");
+          );
 
 
-        buttons.forEach(function (button) {
-
-          const active =
-
-            button.dataset.date === date;
+          button.type = "button";
 
 
-          button.classList.toggle(
+          button.setAttribute(
 
-            "active",
+            "aria-controls",
 
-            active
+            "programmeDisplay"
 
           );
 
@@ -1373,197 +1393,104 @@
 
             "aria-pressed",
 
-            String(active)
+            "false"
 
           );
 
-        });
 
-
-        get("programmeSelectedDate").textContent =
-
-          formatDate(date, {
-
-            weekday: "long",
-
-            day: "numeric",
-
-            month: "long",
-
-            year: "numeric"
-
-          });
-
-
-        const dailySessions = sessions
-
-          .filter(function (session) {
-
-            return (
-
-              session.date === date &&
-
-              session.title &&
-
-              String(session.title).trim()
-
-            );
-
-          })
-
-          .sort(function (a, b) {
-
-            const timeA =
-
-              normalizeTime(a.startTime) || "99:99";
-
-            const timeB =
-
-              normalizeTime(b.startTime) || "99:99";
-
-            return timeA.localeCompare(timeB);
-
-          });
-
-
-        const table = get("programmeTable");
-
-        const empty = get("programmeEmpty");
-
-
-        table.replaceChildren();
-
-
-        if (!dailySessions.length) {
-
-          table.hidden = true;
-
-          empty.hidden = false;
-
-          return;
-
-        }
-
-
-        dailySessions.forEach(function (session) {
-
-          table.appendChild(
-
-            renderSession(session)
-
-          );
-
-        });
-
-
-        table.hidden = false;
-
-        empty.hidden = true;
-
-      }
-
-
-      /* =====================================
-         CREATE DAY BUTTONS
-      ====================================== */
-
-      const tabs = get("programmeDayTabs");
-
-
-      conferenceDates.forEach(function (date, index) {
-
-        const button = createElement(
-
-          "button",
-
-          "programme-day"
-
-        );
-
-
-        button.type = "button";
-
-        button.dataset.date = date;
-
-        button.setAttribute("aria-pressed", "false");
-
-
-        button.appendChild(
-
-          createElement(
+          const dayNumber = createNode(
 
             "span",
 
             "programme-day-number",
 
-            "DAY " + (index + 1)
+            "Day " + (index + 1)
 
-          )
-
-        );
+          );
 
 
-        button.appendChild(
-
-          createElement(
+          const dayDate = createNode(
 
             "span",
 
             "programme-day-date",
 
-            formatDate(date, {
+            formatDate(
+              date,
+              {
+                day: "numeric",
+                month: "short"
+              }
+            )
 
-              day: "numeric",
-
-              month: "long"
-
-            })
-
-          )
-
-        );
+          );
 
 
-        button.appendChild(
-
-          createElement(
+          const weekday = createNode(
 
             "span",
 
             "programme-day-weekday",
 
-            formatDate(date, {
+            formatDate(
+              date,
+              {
+                weekday: "long"
+              }
+            )
 
-              weekday: "long"
-
-            })
-
-          )
-
-        );
+          );
 
 
-        button.addEventListener("click", function () {
+          button.append(
 
-          selectDay(date);
+            dayNumber,
+
+            dayDate,
+
+            weekday
+
+          );
+
+
+          button.addEventListener(
+
+            "click",
+
+            () => showDay(index)
+
+          );
+
+
+          dayTabs.appendChild(button);
 
         });
 
 
-        tabs.appendChild(button);
+        /* Initialize Day 1 */
 
-      });
+        showDay(0);
 
 
-      /* Initialize first day */
+        /* Synchronize shared navigation */
 
-      if (conferenceDates.length) {
+        if (
 
-        selectDay(conferenceDates[0]);
+          typeof window.ACFPTO_LAYOUT
+            ?.synchronizePageLinks === "function"
 
-      }
+        ) {
 
-    });
+          window.ACFPTO_LAYOUT
+            .synchronizePageLinks();
+
+        }
+
+      },
+
+      { once: true }
+
+    );
 
   </script>
 
