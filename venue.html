@@ -1,9 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
   <meta charset="UTF-8">
+
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
@@ -12,6 +14,9 @@
   <meta name="description"
         content="Conference venue, accommodation and travel information for ACFPTO 2027 in Ayutthaya, Thailand.">
 
+  <!-- SHARED STYLES -->
+
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
 
   <style>
@@ -31,6 +36,13 @@
 
       background: var(--v-ivory);
       color: var(--v-navy);
+      font-family: inherit;
+    }
+
+    .venue-page *,
+    .venue-page *::before,
+    .venue-page *::after {
+      box-sizing: border-box;
     }
 
     .v-container {
@@ -38,23 +50,25 @@
       margin: 0 auto;
     }
 
-    /* PAGE BANNER */
+    /* =====================================
+       PAGE BANNER
+    ===================================== */
 
     .v-banner {
       background: var(--v-navy);
       color: #ffffff;
-      padding: 35px 0 58px;
+      padding: 35px 0 55px;
       border-bottom: 3px solid var(--v-gold);
     }
 
     .v-breadcrumb {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       font-size: 13px;
       color: #b9c4d5;
-      margin-bottom: 38px;
+      margin-bottom: 32px;
     }
 
     .v-breadcrumb a {
@@ -75,36 +89,40 @@
 
     .v-eyebrow {
       color: var(--v-light-gold);
-      text-transform: uppercase;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 2px;
+      text-transform: uppercase;
       margin-bottom: 13px;
     }
 
     .v-banner h1 {
       color: #ffffff;
-      font-size: clamp(34px, 5vw, 58px);
+      font-family: inherit;
+      font-size: clamp(34px, 5vw, 56px);
       line-height: 1.15;
-      letter-spacing: -1.5px;
       font-weight: 750;
-      margin: 0 0 18px;
+      letter-spacing: -1.5px;
+      margin: 0 0 17px;
     }
 
     .v-banner-meta {
       color: #dbe2ee;
       font-size: 15px;
+      line-height: 1.6;
       margin: 0;
     }
 
-    /* MAIN CONTENT */
+    /* =====================================
+       MAIN CONTENT
+    ===================================== */
 
     .v-content {
       padding: 55px 0 75px;
     }
 
     .v-section {
-      margin-bottom: 58px;
+      margin-bottom: 55px;
       scroll-margin-top: 120px;
     }
 
@@ -117,21 +135,24 @@
 
     .v-section-heading h2 {
       color: var(--v-navy);
-      font-size: clamp(25px, 3vw, 32px);
+      font-family: inherit;
+      font-size: clamp(25px, 3vw, 33px);
       line-height: 1.3;
+      letter-spacing: -0.6px;
       font-weight: 750;
-      letter-spacing: -0.7px;
       margin: 0;
     }
 
     .v-section-heading::after {
       content: "";
-      height: 1px;
       flex: 1;
+      height: 1px;
       background: var(--v-border);
     }
 
-    /* HOTEL CARD */
+    /* =====================================
+       HOTEL CARD
+    ===================================== */
 
     .v-hotel {
       display: grid;
@@ -150,26 +171,37 @@
     .v-photo-fallback {
       position: absolute;
       inset: 0;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 20px;
       color: #847c70;
       font-size: 14px;
+      padding: 20px;
     }
 
-    .v-hotel-photo img {
+    .v-hotel-photo img,
+    .v-destination-photo img {
+      display: block;
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      max-width: none;
       object-fit: cover;
-      display: block;
+      object-position: center;
+      border-radius: 0;
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .v-hotel-photo img[hidden],
-    .v-destination-photo img[hidden] {
-      display: none;
+    .v-hotel-photo.is-loaded img,
+    .v-destination-photo.is-loaded img {
+      opacity: 1;
+    }
+
+    .is-loaded .v-photo-fallback {
+      visibility: hidden;
     }
 
     .v-hotel-info {
@@ -191,11 +223,12 @@
 
     .v-hotel-info h3 {
       color: var(--v-navy);
+      font-family: inherit;
       font-size: clamp(25px, 3vw, 34px);
-      line-height: 1.25;
       font-weight: 750;
+      line-height: 1.25;
       letter-spacing: -0.8px;
-      margin: 0 0 22px;
+      margin: 0 0 23px;
     }
 
     .v-address {
@@ -205,16 +238,20 @@
       color: var(--v-muted);
       font-size: 14px;
       line-height: 1.8;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .v-address svg {
       flex-shrink: 0;
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
       color: var(--v-dark-gold);
       margin-top: 2px;
     }
+
+    /* =====================================
+       BUTTONS AND LINKS
+    ===================================== */
 
     .v-button {
       display: inline-flex;
@@ -227,7 +264,6 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 700;
-      transition: background 0.2s ease;
     }
 
     .v-button:hover {
@@ -235,10 +271,16 @@
       color: #ffffff;
     }
 
+    .v-button svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
     .v-text-link {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       color: var(--v-navy);
       text-decoration: none;
       border-bottom: 1px solid var(--v-gold);
@@ -251,12 +293,21 @@
       color: var(--v-dark-gold);
     }
 
-    /* GOOGLE MAP */
+    .v-text-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================
+       GOOGLE MAP
+    ===================================== */
 
     .v-map {
-      margin-top: 25px;
-      border: 1px solid var(--v-border);
       background: #ffffff;
+      border: 1px solid var(--v-border);
+      margin-top: 25px;
+      overflow: hidden;
     }
 
     .v-map iframe {
@@ -264,6 +315,7 @@
       width: 100%;
       height: 340px;
       border: 0;
+      margin: 0;
     }
 
     .v-map-footer {
@@ -272,7 +324,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 15px;
-      padding: 16px 20px;
+      padding: 17px 20px;
     }
 
     .v-map-footer span {
@@ -280,25 +332,44 @@
       font-size: 13px;
     }
 
-    /* ACCOMMODATION */
+    /* =====================================
+       ACCOMMODATION
+    ===================================== */
 
     .v-accommodation {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
     .v-info-card {
       background: #ffffff;
       border: 1px solid var(--v-border);
-      padding: 28px;
+      padding: 27px;
+    }
+
+    .v-info-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      background: #f3eee3;
+      color: var(--v-dark-gold);
+      margin-bottom: 18px;
+    }
+
+    .v-info-icon svg {
+      width: 24px;
+      height: 24px;
     }
 
     .v-info-card h3 {
       color: var(--v-navy);
+      font-family: inherit;
       font-size: 20px;
       font-weight: 750;
-      margin: 0 0 14px;
+      line-height: 1.4;
+      margin: 0 0 13px;
     }
 
     .v-info-card p {
@@ -312,10 +383,13 @@
       color: var(--v-dark-gold);
       font-size: 13px;
       font-weight: 700;
-      margin-top: 18px;
+      line-height: 1.6;
+      margin-top: 17px;
     }
 
-    /* TRANSPORTATION */
+    /* =====================================
+       TRANSPORTATION
+    ===================================== */
 
     .v-travel-grid {
       display: grid;
@@ -330,6 +404,7 @@
       background: #ffffff;
       padding: 26px;
       border: 1px solid var(--v-border);
+      min-width: 0;
     }
 
     .v-travel-icon {
@@ -349,7 +424,8 @@
 
     .v-travel-card h3 {
       color: var(--v-navy);
-      font-size: 18px;
+      font-family: inherit;
+      font-size: 19px;
       line-height: 1.4;
       font-weight: 750;
       margin: 0 0 8px;
@@ -365,21 +441,23 @@
     .v-travel-card p {
       color: var(--v-muted);
       font-size: 13px;
-      line-height: 1.75;
+      line-height: 1.8;
       margin: 0 0 14px;
     }
 
     .v-travel-note {
-      border-left: 3px solid var(--v-gold);
       background: #f3eee3;
+      border-left: 3px solid var(--v-gold);
       padding: 18px 22px;
-      margin-top: 22px;
+      color: #526078;
       font-size: 13px;
       line-height: 1.7;
-      color: #526078;
+      margin-top: 22px;
     }
 
-    /* DISCOVER AYUTTHAYA */
+    /* =====================================
+       DISCOVER AYUTTHAYA
+    ===================================== */
 
     .v-destination {
       display: grid;
@@ -390,17 +468,9 @@
 
     .v-destination-photo {
       position: relative;
-      min-height: 300px;
+      min-height: 310px;
       background: #e9e5dc;
       overflow: hidden;
-    }
-
-    .v-destination-photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .v-destination-info {
@@ -412,15 +482,16 @@
 
     .v-destination-label {
       color: var(--v-gold);
-      text-transform: uppercase;
       font-size: 12px;
-      letter-spacing: 1.5px;
       font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
       margin-bottom: 14px;
     }
 
     .v-destination-info h3 {
       color: #ffffff;
+      font-family: inherit;
       font-size: 30px;
       font-weight: 750;
       line-height: 1.25;
@@ -431,11 +502,14 @@
       color: #d4deed;
       font-size: 14px;
       line-height: 1.8;
-      margin: 0 0 20px;
+      margin: 0 0 18px;
     }
 
     .v-destination-info a {
+      display: inline-flex;
+      align-items: center;
       align-self: flex-start;
+      gap: 7px;
       color: var(--v-light-gold);
       font-size: 13px;
       font-weight: 700;
@@ -444,7 +518,14 @@
       padding-bottom: 5px;
     }
 
-    /* CONTACT */
+    .v-destination-info a svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* =====================================
+       CONTACT
+    ===================================== */
 
     .v-contact {
       display: flex;
@@ -458,18 +539,22 @@
 
     .v-contact h3 {
       color: var(--v-navy);
+      font-family: inherit;
       font-size: 20px;
+      font-weight: 750;
       margin: 0 0 8px;
     }
 
     .v-contact p {
       color: var(--v-muted);
       font-size: 14px;
-      margin: 0;
       line-height: 1.7;
+      margin: 0;
     }
 
-    /* TABLET */
+    /* =====================================
+       TABLET
+    ===================================== */
 
     @media (max-width: 900px) {
 
@@ -486,7 +571,9 @@
 
     }
 
-    /* MOBILE */
+    /* =====================================
+       MOBILE
+    ===================================== */
 
     @media (max-width: 600px) {
 
@@ -495,26 +582,26 @@
       }
 
       .v-banner {
-        padding: 25px 0 38px;
+        padding: 25px 0 36px;
       }
 
       .v-breadcrumb {
         font-size: 12px;
-        margin-bottom: 26px;
+        margin-bottom: 25px;
       }
 
       .v-banner h1 {
-        font-size: 35px;
+        font-size: 33px;
+        line-height: 1.2;
         letter-spacing: -1px;
       }
 
       .v-banner-meta {
         font-size: 13px;
-        line-height: 1.6;
       }
 
       .v-content {
-        padding: 32px 0 45px;
+        padding: 34px 0 45px;
       }
 
       .v-section {
@@ -522,11 +609,16 @@
       }
 
       .v-section-heading {
-        margin-bottom: 18px;
+        margin-bottom: 19px;
+        gap: 12px;
       }
 
       .v-section-heading h2 {
         font-size: 25px;
+      }
+
+      .v-hotel-photo {
+        aspect-ratio: 4 / 3;
       }
 
       .v-hotel-info,
@@ -535,11 +627,7 @@
       }
 
       .v-hotel-info h3 {
-        font-size: 27px;
-      }
-
-      .v-hotel-photo {
-        aspect-ratio: 4 / 3;
+        font-size: 26px;
       }
 
       .v-map iframe {
@@ -558,6 +646,10 @@
 
       .v-info-card {
         padding: 22px;
+      }
+
+      .v-info-card h3 {
+        font-size: 19px;
       }
 
       .v-travel-card {
@@ -579,8 +671,27 @@
         font-size: 17px;
       }
 
+      .v-travel-note {
+        padding: 15px 17px;
+        font-size: 12px;
+      }
+
       .v-destination-info h3 {
         font-size: 27px;
+      }
+
+      .v-contact {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .v-hotel-photo img,
+      .v-destination-photo img {
+        transition: none;
       }
 
     }
@@ -591,13 +702,17 @@
 
 <body data-page="venue">
 
-  <!-- SHARED HEADER -->
+  <!-- =====================================
+       SHARED HEADER
+  ====================================== -->
 
   <div id="siteHeader"></div>
 
   <main class="venue-page">
 
-    <!-- PAGE BANNER -->
+    <!-- =====================================
+         PAGE BANNER
+    ====================================== -->
 
     <section class="v-banner">
 
@@ -607,7 +722,9 @@
              aria-label="Breadcrumb">
 
           <a href="index.html">Home</a>
+
           <span>/</span>
+
           <span>Venue & Travel</span>
 
         </nav>
@@ -615,20 +732,26 @@
         <div class="v-accent"></div>
 
         <div class="v-eyebrow">
+
           ACFPTO 2027
+
         </div>
 
         <h1>Venue & Travel</h1>
 
         <p class="v-banner-meta">
+
           26–28 March 2027 · Ayutthaya, Thailand
+
         </p>
 
       </div>
 
     </section>
 
-    <!-- MAIN CONTENT -->
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
 
     <div class="v-container v-content">
 
@@ -637,29 +760,34 @@
       <section class="v-section" id="venue">
 
         <div class="v-section-heading">
+
           <h2>Conference Venue</h2>
+
         </div>
 
         <div class="v-hotel">
 
-          <div class="v-hotel-photo">
+          <div class="v-hotel-photo"
+               id="hotelPhoto">
 
             <div class="v-photo-fallback">
+
               The Cavalli Casa Resort
+
             </div>
 
-            <img
-              id="venueHotelImage"
-              src="assets/images/cavalli-casa.jpg"
-              alt="The Cavalli Casa Resort, Ayutthaya"
-              onerror="this.hidden = true">
+            <img id="venueHotelImage"
+                 alt="The Cavalli Casa Resort, Ayutthaya"
+                 loading="eager">
 
           </div>
 
           <div class="v-hotel-info">
 
             <div class="v-hotel-label">
+
               Conference Venue
+
             </div>
 
             <h3>The Cavalli Casa Resort</h3>
@@ -676,14 +804,19 @@
 
                 <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
 
-                <circle cx="12" cy="10" r="2.5"></circle>
+                <circle cx="12" cy="10"
+                        r="2.5"></circle>
 
               </svg>
 
               <div>
+
                 139/1-2 Moo 2, Ban Ko<br>
+
                 Phra Nakhon Si Ayutthaya 13000<br>
+
                 Thailand
+
               </div>
 
             </div>
@@ -694,7 +827,18 @@
                rel="noopener noreferrer">
 
               Open in Google Maps
-              <span aria-hidden="true">↗</span>
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M7 17 17 7M7 7h10v10"></path>
+
+              </svg>
 
             </a>
 
@@ -727,7 +871,18 @@
                rel="noopener noreferrer">
 
               Get Directions
-              <span aria-hidden="true">↗</span>
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M7 17 17 7M7 7h10v10"></path>
+
+              </svg>
 
             </a>
 
@@ -737,17 +892,41 @@
 
       </section>
 
-      <!-- ACCOMMODATION -->
+      <!-- =====================================
+           ACCOMMODATION
+      ====================================== -->
 
       <section class="v-section" id="accommodation">
 
         <div class="v-section-heading">
+
           <h2>Accommodation</h2>
+
         </div>
 
         <div class="v-accommodation">
 
+          <!-- CONFERENCE HOTEL -->
+
           <article class="v-info-card">
+
+            <div class="v-info-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.6"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M3 21V3h18v18M1 21h22"></path>
+
+                <path d="M7 7h2m6 0h2M7 11h2m6 0h2M10 21v-6h4v6"></path>
+
+              </svg>
+
+            </div>
 
             <h3>Conference Hotel</h3>
 
@@ -758,19 +937,42 @@
             </p>
 
             <div class="v-accommodation-status">
+
               Room rates and booking details
               to be announced.
+
             </div>
 
           </article>
 
+          <!-- ALTERNATIVE ACCOMMODATION -->
+
           <article class="v-info-card">
+
+            <div class="v-info-icon">
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.6"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+
+                <path d="M3 18V7M21 18v-7M3 14h18M6 14v-4h5a3 3 0 0 1 3 3v1M14 11h5a2 2 0 0 1 2 2"></path>
+
+                <path d="M3 18v3M21 18v3"></path>
+
+              </svg>
+
+            </div>
 
             <h3>Alternative Accommodation</h3>
 
             <p>
               Participants may also arrange their own
               accommodation in Ayutthaya.
+
               Further accommodation recommendations
               may be provided by the organizing committee.
             </p>
@@ -781,12 +983,16 @@
 
       </section>
 
-      <!-- TRANSPORTATION -->
+      <!-- =====================================
+           TRANSPORTATION
+      ====================================== -->
 
       <section class="v-section" id="transportation">
 
         <div class="v-section-heading">
+
           <h2>Getting Here</h2>
+
         </div>
 
         <div class="v-travel-grid">
@@ -805,9 +1011,7 @@
                    stroke-linejoin="round"
                    aria-hidden="true">
 
-                <path d="M17 21v-8l-5-3.5L7 13v8l5-3 5 3Z"></path>
-
-                <path d="M12 17V3M3 14l9-7 9 7"></path>
+                <path d="M17 21v-8l5-4-1-2-7 3V4a2 2 0 0 0-4 0v6L3 7 2 9l5 4v8l5-3Z"></path>
 
               </svg>
 
@@ -818,13 +1022,15 @@
               <h3>Suvarnabhumi Airport</h3>
 
               <div class="v-airport-code">
+
                 BKK · Bangkok
+
               </div>
 
               <p>
                 Participants arriving at Suvarnabhumi
-                Airport may travel to Ayutthaya
-                by taxi or private transfer.
+                Airport may travel to Ayutthaya by
+                taxi or private transfer.
               </p>
 
               <a class="v-text-link"
@@ -832,7 +1038,17 @@
                  target="_blank"
                  rel="noopener noreferrer">
 
-                View Route ↗
+                View Route
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+
+                </svg>
 
               </a>
 
@@ -854,9 +1070,7 @@
                    stroke-linejoin="round"
                    aria-hidden="true">
 
-                <path d="M17 21v-8l-5-3.5L7 13v8l5-3 5 3Z"></path>
-
-                <path d="M12 17V3M3 14l9-7 9 7"></path>
+                <path d="M17 21v-8l5-4-1-2-7 3V4a2 2 0 0 0-4 0v6L3 7 2 9l5 4v8l5-3Z"></path>
 
               </svg>
 
@@ -867,7 +1081,9 @@
               <h3>Don Mueang Airport</h3>
 
               <div class="v-airport-code">
+
                 DMK · Bangkok
+
               </div>
 
               <p>
@@ -881,7 +1097,17 @@
                  target="_blank"
                  rel="noopener noreferrer">
 
-                View Route ↗
+                View Route
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+
+                </svg>
 
               </a>
 
@@ -889,7 +1115,7 @@
 
           </article>
 
-          <!-- BY TRAIN -->
+          <!-- TRAVEL BY TRAIN -->
 
           <article class="v-travel-card">
 
@@ -904,7 +1130,8 @@
                    aria-hidden="true">
 
                 <rect x="5" y="3"
-                      width="14" height="16" rx="3"></rect>
+                      width="14" height="16"
+                      rx="3"></rect>
 
                 <path d="M5 10h14M12 3v7M8 19l-2 3M16 19l2 3"></path>
 
@@ -932,7 +1159,17 @@
                  target="_blank"
                  rel="noopener noreferrer">
 
-                Railway Station ↗
+                Railway Station
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+
+                </svg>
 
               </a>
 
@@ -940,7 +1177,7 @@
 
           </article>
 
-          <!-- BY CAR -->
+          <!-- TRAVEL BY CAR -->
 
           <article class="v-travel-card">
 
@@ -957,11 +1194,10 @@
                 <path d="M5 10l2-5h10l2 5"></path>
 
                 <rect x="3" y="10"
-                      width="18" height="8" rx="2"></rect>
+                      width="18" height="8"
+                      rx="2"></rect>
 
-                <path d="M5 18v3M19 18v3"></path>
-
-                <path d="M7 14h2M15 14h2"></path>
+                <path d="M5 18v3M19 18v3M7 14h2M15 14h2"></path>
 
               </svg>
 
@@ -982,7 +1218,17 @@
                  target="_blank"
                  rel="noopener noreferrer">
 
-                Get Directions ↗
+                Get Directions
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+
+                </svg>
 
               </a>
 
@@ -996,42 +1242,51 @@
 
           Information regarding any conference-arranged
           airport transfers or shuttle services will
-          be announced if available. Participants are
-          advised to plan their travel in advance.
+          be announced if available.
+
+          Participants are advised to plan their travel
+          in advance.
 
         </div>
 
       </section>
 
-      <!-- DISCOVER AYUTTHAYA -->
+      <!-- =====================================
+           DISCOVER AYUTTHAYA
+      ====================================== -->
 
       <section class="v-section" id="ayutthaya">
 
         <div class="v-section-heading">
+
           <h2>Discover Ayutthaya</h2>
+
         </div>
 
         <div class="v-destination">
 
-          <div class="v-destination-photo">
+          <div class="v-destination-photo"
+               id="destinationPhoto">
 
             <div class="v-photo-fallback">
+
               Ayutthaya, Thailand
+
             </div>
 
             <img
               id="venueDestinationImage"
-              src="assets/images/ayutthaya.jpg"
               alt="Historic architecture in Ayutthaya, Thailand"
-              loading="lazy"
-              onerror="this.hidden = true">
+              loading="eager">
 
           </div>
 
           <div class="v-destination-info">
 
             <div class="v-destination-label">
+
               Explore Thailand
+
             </div>
 
             <h3>Ayutthaya, Thailand</h3>
@@ -1044,16 +1299,26 @@
             </p>
 
             <p>
-              Experience the timeless beauty of
-              Thailand alongside the academic
-              exchange of ACFPTO 2027.
+              Experience the timeless beauty of Thailand
+              alongside the academic exchange of
+              ACFPTO 2027.
             </p>
 
             <a href="https://www.google.com/maps/search/?api=1&query=Ayutthaya+Historical+Park+Thailand"
                target="_blank"
                rel="noopener noreferrer">
 
-              Explore Ayutthaya ↗
+              Explore Ayutthaya
+
+              <svg viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   aria-hidden="true">
+
+                <path d="M7 17 17 7M7 7h10v10"></path>
+
+              </svg>
 
             </a>
 
@@ -1063,7 +1328,9 @@
 
       </section>
 
-      <!-- CONTACT -->
+      <!-- =====================================
+           CONTACT
+      ====================================== -->
 
       <section class="v-contact">
 
@@ -1072,8 +1339,10 @@
           <h3>Need Travel Assistance?</h3>
 
           <p>
+
             Contact the organizing committee
             for venue and accommodation enquiries.
+
           </p>
 
         </div>
@@ -1082,7 +1351,18 @@
            href="contact.html">
 
           Contact Us
-          <span aria-hidden="true">→</span>
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <path d="M4 12h15M13 6l6 6-6 6"></path>
+
+          </svg>
 
         </a>
 
@@ -1092,72 +1372,145 @@
 
   </main>
 
-  <!-- SHARED FOOTER -->
+  <!-- =====================================
+       SHARED FOOTER
+  ====================================== -->
 
   <div id="siteFooter"></div>
 
-  <!-- SHARED SCRIPTS -->
+  <!-- =====================================
+       SHARED SCRIPTS
+  ====================================== -->
 
-  <script src="config.js"></script>
-  <script src="layout.js"></script>
+  <script src="config.js" defer></script>
+  <script src="layout.js" defer></script>
 
   <script>
 
     /* =====================================
-       SYNC VENUE IMAGES WITH CONFIG
+       LOAD VENUE IMAGES
+    ===================================== */
+
+    function loadVenueImage(imageId, imagePaths) {
+
+      const img = document.getElementById(imageId);
+
+      if (!img) {
+
+        return;
+
+      }
+
+      const container = img.parentElement;
+
+      const sources = [
+
+        ...new Set(
+          imagePaths.filter(Boolean)
+        )
+
+      ];
+
+      if (!sources.length) {
+
+        return;
+
+      }
+
+      let currentSource = 0;
+
+      img.addEventListener("load", function () {
+
+        container.classList.add("is-loaded");
+
+      });
+
+      img.addEventListener("error", function () {
+
+        container.classList.remove("is-loaded");
+
+        currentSource++;
+
+        if (currentSource < sources.length) {
+
+          img.src = sources[currentSource];
+
+        } else {
+
+          img.remove();
+
+        }
+
+      });
+
+      img.src = sources[0];
+
+    }
+
+    /* =====================================
+       INITIALIZE PAGE
     ===================================== */
 
     document.addEventListener(
+
       "DOMContentLoaded",
+
       function () {
 
-        const config = window.ACFPTO_CONFIG;
+        const config = window.ACFPTO_CONFIG || {};
 
-        if (!config || !config.venue) {
-          return;
-        }
+        const venue = config.venue || {};
 
-        const hotelImage = document.getElementById(
-          "venueHotelImage"
+        /* HOTEL IMAGE */
+
+        loadVenueImage(
+
+          "venueHotelImage",
+
+          [
+
+            venue.hotelImage,
+
+            "assets/images/cavalli-casa.jpg",
+
+            "assets/images/cavalli-casa.png",
+
+            "assets/images/cavalli-casa.jpeg",
+
+            "assets/images/cavalli-casa.webp"
+
+          ]
+
         );
 
-        const destinationImage = document.getElementById(
-          "venueDestinationImage"
-        );
+        /* AYUTTHAYA IMAGE */
 
-        function updateImage(image, path) {
+        loadVenueImage(
 
-          if (!image || !path) {
-            return;
-          }
+          "venueDestinationImage",
 
-          if (image.getAttribute("src") === path) {
-            return;
-          }
+          [
 
-          image.addEventListener("load", function () {
-            image.hidden = false;
-          }, { once: true });
+            venue.destinationImage,
 
-          image.hidden = false;
-          image.src = path;
+            "assets/images/ayutthaya.jpg",
 
-        }
+            "assets/images/ayutthaya.png",
 
-        updateImage(
-          hotelImage,
-          config.venue.hotelImage
-        );
+            "assets/images/ayutthaya.jpeg",
 
-        updateImage(
-          destinationImage,
-          config.venue.destinationImage
+            "assets/images/ayutthaya.webp"
+
+          ]
+
         );
 
       }
+
     );
 
   </script>
 
 </body>
+
 </html>
