@@ -2,6 +2,10 @@
 /* =====================================================
    ACFPTO 2027
    GLOBAL WEBSITE CONFIGURATION
+   THEME B — REFINED GOLD
+
+   Conference: 26–28 March 2027
+   Ayutthaya, Thailand
 
    Public conference information only.
 ===================================================== */
@@ -52,7 +56,8 @@ window.ACFPTO_CONFIG = {
 
     country: "Thailand",
 
-    website: "https://acfpto2027.github.io/"
+    website:
+      "https://acfpto2027.github.io/"
 
   },
 
@@ -79,12 +84,12 @@ window.ACFPTO_CONFIG = {
     universityWebsite: "",
 
     departmentLogo:
-      "assets/images/logos/department-logo.png",
+      "assets/images/logos/MATH-STAT%20LOGO.png",
 
     facultyLogo: "",
 
     universityLogo:
-      "assets/images/logos/tu-logo.png"
+      "assets/images/logos/Thammasat_main_logo.png"
 
   },
 
@@ -95,7 +100,8 @@ window.ACFPTO_CONFIG = {
 
   venue: {
 
-    name: "The Cavalli Casa Resort",
+    name:
+      "The Cavalli Casa Resort",
 
     address:
       "139/1-2 Moo 2, Ban Ko, Phra Nakhon Si Ayutthaya 13000, Thailand",
@@ -115,7 +121,7 @@ window.ACFPTO_CONFIG = {
       "assets/images/ayutthaya.jpg",
 
     hotelImage:
-      "assets/images/cavalli-casa.jpg",
+      "assets/images/cavalli.jpg",
 
     accommodation: [],
 
@@ -126,9 +132,6 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      04. GOOGLE CALENDAR
-
-     Conference dates: 26–28 March 2027
-     Exclusive calendar end date: 29 March 2027
   =================================================== */
 
   calendar: {
@@ -151,21 +154,191 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      05. IMPORTANT DATES
+     Summary for existing page controllers
   =================================================== */
 
   dates: {
 
-    abstract: "To be announced",
+    abstract:
+      "Early Bird: 7–31 Jan / Regular: 1–28 Feb 2027",
 
-    acceptance: "To be announced",
+    acceptance:
+      "By 1 Feb / By 1 Mar 2027",
 
-    registration: "To be announced"
+    registration:
+      "Early Bird: 7–31 Jan / Regular: 1–28 Feb 2027",
+
+    payment:
+      "Early Bird: 1–28 Feb / Regular: 1–10 Mar 2027",
+
+    conference:
+      "26–28 March 2027"
 
   },
 
 
   /* ===================================================
-     06. CONFERENCE TOPICS
+     06. DETAILED CONFERENCE SCHEDULE
+
+     Home: Comparison Table — Style A
+     All dates are in 2027.
+     Time zone: Asia/Bangkok.
+  =================================================== */
+
+  schedule: {
+
+    confirmed: true,
+
+    timezone: "Asia/Bangkok",
+
+    year: 2027,
+
+
+    /* EARLY BIRD */
+
+    early: {
+
+      id: "early",
+
+      label: "Early Bird",
+
+      fullLabel:
+        "Early Bird Registration & Submission",
+
+
+      registration: {
+
+        startDate: "2027-01-07",
+
+        endDate: "2027-01-31",
+
+        shortLabel: "7–31 Jan",
+
+        dateLabel: "7–31 January 2027"
+
+      },
+
+
+      abstractSubmission: {
+
+        startDate: "2027-01-07",
+
+        endDate: "2027-01-31",
+
+        shortLabel: "7–31 Jan",
+
+        dateLabel: "7–31 January 2027"
+
+      },
+
+
+      acceptance: {
+
+        deadline: "2027-02-01",
+
+        shortLabel: "By 1 Feb",
+
+        dateLabel: "By 1 February 2027"
+
+      },
+
+
+      payment: {
+
+        startDate: "2027-02-01",
+
+        endDate: "2027-02-28",
+
+        shortLabel: "1–28 Feb",
+
+        dateLabel: "1–28 February 2027"
+
+      }
+
+    },
+
+
+    /* REGULAR */
+
+    regular: {
+
+      id: "regular",
+
+      label: "Regular",
+
+      fullLabel:
+        "Regular Registration & Submission",
+
+
+      registration: {
+
+        startDate: "2027-02-01",
+
+        endDate: "2027-02-28",
+
+        shortLabel: "1–28 Feb",
+
+        dateLabel: "1–28 February 2027"
+
+      },
+
+
+      abstractSubmission: {
+
+        startDate: "2027-02-01",
+
+        endDate: "2027-02-28",
+
+        shortLabel: "1–28 Feb",
+
+        dateLabel: "1–28 February 2027"
+
+      },
+
+
+      acceptance: {
+
+        deadline: "2027-03-01",
+
+        shortLabel: "By 1 Mar",
+
+        dateLabel: "By 1 March 2027"
+
+      },
+
+
+      payment: {
+
+        startDate: "2027-03-01",
+
+        endDate: "2027-03-10",
+
+        shortLabel: "1–10 Mar",
+
+        dateLabel: "1–10 March 2027"
+
+      }
+
+    },
+
+
+    /* CONFERENCE */
+
+    conference: {
+
+      startDate: "2027-03-26",
+
+      endDate: "2027-03-28",
+
+      dateLabel: "26–28 March 2027"
+
+    }
+
+  },
+
+
+  /* ===================================================
+     07. CONFERENCE TOPICS
   =================================================== */
 
   topics: [
@@ -182,18 +355,39 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     07. ABSTRACT SUBMISSION
+     08. ABSTRACT SUBMISSION
   =================================================== */
 
   submission: {
 
     isOpen: false,
 
-    opensOn: "",
+    opensOn: "2027-01-07",
 
-    deadline: "",
+    deadline: "2027-02-28",
 
-    acceptanceDate: "",
+    acceptanceDate: "2027-03-01",
+
+
+    /* Early Bird */
+
+    earlyStartDate: "2027-01-07",
+
+    earlyDeadline: "2027-01-31",
+
+    earlyAcceptanceDate: "2027-02-01",
+
+
+    /* Regular */
+
+    regularStartDate: "2027-02-01",
+
+    regularDeadline: "2027-02-28",
+
+    regularAcceptanceDate: "2027-03-01",
+
+
+    /* Requirements */
 
     requirements: [],
 
@@ -203,7 +397,13 @@ window.ACFPTO_CONFIG = {
 
     presentationTypes: [],
 
+
+    /* Official Abstract Templates */
+
     template: {
+
+      folder:
+        "https://drive.google.com/drive/folders/1IEPkBOl1zjGL9m1BfPonTnCBzqDu48jP?usp=drive_link",
 
       word: "",
 
@@ -213,6 +413,7 @@ window.ACFPTO_CONFIG = {
 
     },
 
+
     guidelinesURL: "",
 
     submissionURL: ""
@@ -221,18 +422,70 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     08. REGISTRATION AND FEES
+     09. CALL FOR ABSTRACTS
+     Home page display
+  =================================================== */
+
+  callForAbstracts: {
+
+    title: "Call for Abstracts",
+
+    description:
+      "Share your research in fixed point theory, optimization and related mathematical applications.",
+
+    openingLabel:
+      "Submission Opens",
+
+    opensOn: "2027-01-07",
+
+    opensOnLabel:
+      "7 January 2027",
+
+    templateTitle:
+      "Official Abstract Templates",
+
+    templateDescription:
+      "Prepare your abstract using the official conference template.",
+
+    templateButtonLabel:
+      "Get Abstract Templates",
+
+    guidelinesButtonLabel:
+      "Submission Guidelines",
+
+    showTemplates: true
+
+  },
+
+
+  /* ===================================================
+     10. REGISTRATION AND FEES
   =================================================== */
 
   registration: {
 
     isOpen: false,
 
-    opensOn: "",
+    opensOn: "2027-01-07",
 
-    earlyBirdDeadline: "",
+    earlyBirdDeadline: "2027-01-31",
 
-    regularDeadline: "",
+    regularDeadline: "2027-02-28",
+
+    earlyStartDate: "2027-01-07",
+
+    regularStartDate: "2027-02-01",
+
+    earlyPaymentStart: "2027-02-01",
+
+    earlyPaymentDeadline: "2027-02-28",
+
+    regularPaymentStart: "2027-03-01",
+
+    regularPaymentDeadline: "2027-03-10",
+
+
+    /* Fees to be confirmed */
 
     currency: "THB",
 
@@ -250,7 +503,46 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     09. CONFERENCE SPEAKERS
+     11. PAYMENT INFORMATION
+  =================================================== */
+
+  payment: {
+
+    isOpen: false,
+
+    currency: "THB",
+
+    early: {
+
+      startDate: "2027-02-01",
+
+      endDate: "2027-02-28",
+
+      dateLabel: "1–28 February 2027"
+
+    },
+
+    regular: {
+
+      startDate: "2027-03-01",
+
+      endDate: "2027-03-10",
+
+      dateLabel: "1–10 March 2027"
+
+    },
+
+    methods: [],
+
+    instructions: "",
+
+    paymentURL: ""
+
+  },
+
+
+  /* ===================================================
+     12. CONFERENCE SPEAKERS
   =================================================== */
 
   speakers: [
@@ -506,14 +798,14 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     10. CONFERENCE PROGRAMME
+     13. CONFERENCE PROGRAMME
   =================================================== */
 
   programme: [],
 
 
   /* ===================================================
-     11. ORGANIZING COMMITTEE
+     14. ORGANIZING COMMITTEE
   =================================================== */
 
   committee: {
@@ -532,14 +824,14 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     12. LATEST ANNOUNCEMENTS
+     15. LATEST ANNOUNCEMENTS
   =================================================== */
 
   announcements: [],
 
 
   /* ===================================================
-     13. PUBLICATION OPPORTUNITIES
+     16. PUBLICATION OPPORTUNITIES
   =================================================== */
 
   publication: {
@@ -556,21 +848,21 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     14. ORGANIZERS AND PARTNERS
+     17. ORGANIZERS AND PARTNERS
   =================================================== */
 
   partners: [],
 
 
   /* ===================================================
-     15. SPONSORS
+     18. SPONSORS
   =================================================== */
 
   sponsors: [],
 
 
   /* ===================================================
-     16. CONTACT INFORMATION
+     19. CONTACT INFORMATION
   =================================================== */
 
   contact: {
@@ -594,7 +886,7 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     17. PARTICIPANT PORTAL
+     20. PARTICIPANT PORTAL
 
      Keep disabled until the backend is ready.
   =================================================== */
@@ -625,7 +917,7 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     18. PAGE AVAILABILITY
+     21. PAGE AVAILABILITY
   =================================================== */
 
   pages: {
@@ -707,6 +999,18 @@ window.ACFPTO_CONFIG = {
     },
 
 
+    templates: {
+
+      title: "Abstract Templates",
+
+      href:
+        "https://drive.google.com/drive/folders/1IEPkBOl1zjGL9m1BfPonTnCBzqDu48jP?usp=drive_link",
+
+      ready: true
+
+    },
+
+
     submit: {
 
       title: "Abstract Submission",
@@ -716,7 +1020,7 @@ window.ACFPTO_CONFIG = {
       ready: false,
 
       message:
-        "Abstract submission is not yet open."
+        "Abstract submission is scheduled to open on 7 January 2027. Please prepare your abstract using the official conference template."
 
     },
 
@@ -796,7 +1100,7 @@ window.ACFPTO_CONFIG = {
       ready: false,
 
       message:
-        "The participant portal is not yet open."
+        "The participant portal is not yet open. Registration is scheduled to begin on 7 January 2027."
 
     },
 
@@ -810,7 +1114,7 @@ window.ACFPTO_CONFIG = {
       ready: false,
 
       message:
-        "Participant account registration is not yet open."
+        "Participant registration is scheduled to open on 7 January 2027."
 
     }
 
@@ -818,7 +1122,7 @@ window.ACFPTO_CONFIG = {
 
 
   /* ===================================================
-     19. FEATURE SETTINGS
+     22. FEATURE SETTINGS
   =================================================== */
 
   features: {
@@ -833,7 +1137,11 @@ window.ACFPTO_CONFIG = {
 
     showCallForAbstracts: true,
 
+    showAbstractTemplates: true,
+
     showInvitedSpeakers: true,
+
+    showPlenarySpeakers: true,
 
     showQuickAccess: true,
 
@@ -845,7 +1153,67 @@ window.ACFPTO_CONFIG = {
 
     showPartners: true,
 
-    showSponsors: true
+    showSponsors: true,
+
+    showHostLogos: true,
+
+    showPaymentDates: true
+
+  },
+
+
+  /* ===================================================
+     23. HOME PAGE DISPLAY SETTINGS
+  =================================================== */
+
+  homeDisplay: {
+
+    theme: "B",
+
+    importantDates: {
+
+      layout: "comparison-table",
+
+      title: "Important Dates",
+
+      periodLabel: "January – March 2027",
+
+      earlyLabel: "Early Bird",
+
+      regularLabel: "Regular",
+
+      registrationLabel:
+        "Registration & Abstract Submission",
+
+      acceptanceLabel:
+        "Acceptance Notification",
+
+      paymentLabel:
+        "Payment Period",
+
+      showConferenceDates: true
+
+    },
+
+    callForAbstracts: {
+
+      layout: "academic-editorial",
+
+      showOpeningDate: true,
+
+      showTemplateButton: true,
+
+      showGuidelinesButton: true
+
+    },
+
+    speakers: {
+
+      type: "plenary",
+
+      maximum: 2
+
+    }
 
   }
 
