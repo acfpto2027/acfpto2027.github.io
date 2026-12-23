@@ -196,9 +196,11 @@
       aspect-ratio: 4 / 4.5;
     }
 
+    /* Plenary speakers: larger photo area */
+
     .sp-plenary-grid .sp-photo {
       aspect-ratio: auto;
-      min-height: 235px;
+      min-height: 280px;
     }
 
     .sp-photo img {
@@ -213,6 +215,18 @@
       border-radius: 0;
       opacity: 0;
       transition: opacity 0.2s ease;
+    }
+
+    /* Invited speakers: compact portrait area */
+
+    .sp-invited-grid .sp-photo {
+      height: 200px;
+      aspect-ratio: auto;
+    }
+
+    .sp-invited-grid .sp-photo img {
+      object-fit: contain;
+      object-position: center;
     }
 
     .sp-photo.is-loaded img {
@@ -326,7 +340,6 @@
 
     /* =====================================
        ADDITIONAL INVITED SPEAKERS
-       NEW ANNOUNCEMENT
     ===================================== */
 
     .sp-more-speakers {
@@ -484,6 +497,17 @@
         min-height: 160px;
       }
 
+      /* Keep the original mobile photo layout */
+
+      .sp-invited-grid .sp-photo {
+        height: auto;
+      }
+
+      .sp-invited-grid .sp-photo img {
+        object-fit: cover;
+        object-position: center 25%;
+      }
+
       .sp-plenary-grid .sp-info,
       .sp-invited-grid .sp-info {
         justify-content: center;
@@ -530,6 +554,10 @@
       }
 
     }
+
+    /* =====================================
+       REDUCED MOTION
+    ===================================== */
 
     @media (prefers-reduced-motion: reduce) {
 
