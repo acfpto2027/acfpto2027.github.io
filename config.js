@@ -4,9 +4,6 @@
    GLOBAL WEBSITE CONFIGURATION
 
    Public conference information only.
-
-   Do not store passwords, API secrets,
-   payment credentials or participant data here.
 ===================================================== */
 
 window.ACFPTO_CONFIG = {
@@ -130,10 +127,8 @@ window.ACFPTO_CONFIG = {
   /* ===================================================
      04. GOOGLE CALENDAR
 
-     Conference: 26–28 March 2027
-
-     All-day event uses an exclusive end date.
-     Therefore, the calendar end date is 29 March.
+     Conference dates: 26–28 March 2027
+     Exclusive calendar end date: 29 March 2027
   =================================================== */
 
   calendar: {
@@ -156,8 +151,6 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      05. IMPORTANT DATES
-
-     Update once officially confirmed.
   =================================================== */
 
   dates: {
@@ -258,19 +251,6 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      09. CONFERENCE SPEAKERS
-
-     type:
-       "plenary" or "invited"
-
-     photo:
-       Current external image URL for compatibility
-       with the existing Home page.
-
-     photoLocal:
-       GitHub image path for future local uploads.
-
-     photoURLs:
-       Alternative image sources.
   =================================================== */
 
   speakers: [
@@ -294,16 +274,14 @@ window.ACFPTO_CONFIG = {
         "United States of America",
 
       photo:
-        "https://borismordukhovich.com/wp-content/plugins/autothumb/image.php?h=438&hash=3bfa7f316106050d57b71aa1ab77eef9&src=%2Fwp-content%2Fuploads%2F2020%2F02%2Fabout-page.jpg&w=408&zc=1",
+        "https://eventos.cmm.uchile.cl/mordukhovich2024/wp-content/uploads/sites/155/2023/03/MORDUKHOVICH-279x300.jpg",
 
       photoLocal:
-        "assets/images/speakers/boris-mordukhovich.jpg",
+        "assets/images/speakers/boris-mordukhovich-official.jpg",
 
       photoURLs: [
 
-        "https://borismordukhovich.com/wp-content/plugins/autothumb/image.php?h=438&hash=3bfa7f316106050d57b71aa1ab77eef9&src=%2Fwp-content%2Fuploads%2F2020%2F02%2Fabout-page.jpg&w=408&zc=1",
-
-        "https://borismordukhovich.com/wp-content/uploads/2020/02/about-page.jpg"
+        "https://eventos.cmm.uchile.cl/mordukhovich2024/wp-content/uploads/sites/155/2023/03/MORDUKHOVICH-279x300.jpg"
 
       ],
 
@@ -529,8 +507,6 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      10. CONFERENCE PROGRAMME
-
-     Add officially confirmed sessions here.
   =================================================== */
 
   programme: [],
@@ -557,8 +533,6 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      12. LATEST ANNOUNCEMENTS
-
-     Add newest announcements first.
   =================================================== */
 
   announcements: [],
@@ -652,11 +626,6 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      18. PAGE AVAILABILITY
-
-     Public pages can be displayed.
-
-     Actual registration, login, abstract submission
-     and payment remain disabled.
   =================================================== */
 
   pages: {
