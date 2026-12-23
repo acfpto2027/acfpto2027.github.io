@@ -152,6 +152,9 @@
 
     /* =====================================
        SPEAKER GRID
+
+       Plenary: 2 columns
+       Invited: 2 columns
     ===================================== */
 
     .sp-plenary-grid {
@@ -162,7 +165,7 @@
 
     .sp-invited-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
@@ -179,10 +182,21 @@
       overflow: hidden;
     }
 
+    /* Plenary speakers */
+
     .sp-plenary-grid .sp-card {
       display: grid;
       grid-template-columns: 42% minmax(0, 1fr);
       border-top: 3px solid var(--sp-gold);
+    }
+
+    /* Invited speakers — horizontal cards */
+
+    .sp-invited-grid .sp-card {
+      display: grid;
+      grid-template-columns:
+        clamp(110px, 28%, 150px)
+        minmax(0, 1fr);
     }
 
     /* =====================================
@@ -217,16 +231,16 @@
       transition: opacity 0.2s ease;
     }
 
-    /* Invited speakers: compact portrait area */
+    /* Invited speakers: compact full-frame portraits */
 
     .sp-invited-grid .sp-photo {
-      height: 200px;
+      min-height: 160px;
       aspect-ratio: auto;
     }
 
     .sp-invited-grid .sp-photo img {
-      object-fit: contain;
-      object-position: center;
+      object-fit: cover;
+      object-position: center 20%;
     }
 
     .sp-photo.is-loaded img {
@@ -267,6 +281,10 @@
     .sp-plenary-grid .sp-info {
       justify-content: center;
       padding: 23px;
+    }
+
+    .sp-invited-grid .sp-info {
+      justify-content: center;
     }
 
     .sp-name {
@@ -479,11 +497,15 @@
         font-size: 25px;
       }
 
+      /* One speaker per row on mobile */
+
       .sp-plenary-grid,
       .sp-invited-grid {
         grid-template-columns: 1fr;
         gap: 15px;
       }
+
+      /* Photo on the left, information on the right */
 
       .sp-plenary-grid .sp-card,
       .sp-invited-grid .sp-card {
@@ -496,8 +518,6 @@
         aspect-ratio: auto;
         min-height: 160px;
       }
-
-      /* Keep the original mobile photo layout */
 
       .sp-invited-grid .sp-photo {
         height: auto;
