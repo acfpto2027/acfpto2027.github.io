@@ -2,10 +2,10 @@
 /* =========================================
    ACFPTO 2027
    SHARED WEBSITE LAYOUT
+   REFINED GOLD EDITION
 
-   Header, Navigation, Footer
-   Mobile Menu, Dropdowns, Notice Dialog
-   Central Page Routing
+   Header, Navigation, Hosted by,
+   Footer, Mobile Menu, Notice Dialog
 ========================================= */
 
 (() => {
@@ -14,7 +14,7 @@
 
 
   /* =======================================
-     01. WEBSITE PATH
+     01. WEBSITE CONFIGURATION
   ======================================== */
 
   const scriptURL = document.currentScript.src;
@@ -23,34 +23,98 @@
 
 
   function siteURL(path = "") {
-
     return new URL(path, BASE_URL).href;
-
   }
 
 
   function getConfig() {
-
     return window.ACFPTO_CONFIG || {};
+  }
+
+
+  function getPage(key) {
+    return getConfig().pages?.[key];
+  }
+
+
+  function safeURL(value) {
+
+    if (!value) return null;
+
+    try {
+
+      const url = new URL(value, BASE_URL);
+
+      if (
+        url.protocol !== "https:" &&
+        url.protocol !== "http:"
+      ) {
+        return null;
+      }
+
+      return url.href;
+
+    } catch {
+
+      return null;
+
+    }
 
   }
 
 
-  function getPage(pageKey) {
+  function escapeHTML(value) {
 
-    return (getConfig().pages || {})[pageKey];
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]
+    );
 
   }
 
 
   /* =======================================
-     02. SHARED ICONS
+     02. LOAD SHARED THEME
+  ======================================== */
+
+  function loadTheme() {
+
+    const themeURL = siteURL("theme.css");
+
+    const existingTheme = Array.from(
+      document.querySelectorAll(
+        'link[rel="stylesheet"]'
+      )
+    ).some(link => link.href === themeURL);
+
+    if (existingTheme) return;
+
+    const link = document.createElement("link");
+
+    link.rel = "stylesheet";
+    link.href = themeURL;
+
+    document.head.appendChild(link);
+
+  }
+
+
+  loadTheme();
+
+
+  /* =======================================
+     03. SHARED ICONS
   ======================================== */
 
   const ICONS = {
 
     logo: `
-
       <svg viewBox="0 0 60 40"
            fill="none"
            stroke="currentColor"
@@ -61,17 +125,17 @@
                  M13 37Q20 14 31 14H57
                  M24 37Q28 24 34 24H57"/>
 
-        <circle cx="50" cy="35"
+        <circle cx="50"
+                cy="35"
                 r="4"
                 fill="#e83a40"
                 stroke="none"/>
 
       </svg>
-
     `,
 
-    user: `
 
+    user: `
       <svg viewBox="0 0 24 24"
            fill="none"
            stroke="currentColor"
@@ -83,11 +147,10 @@
         <path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
 
       </svg>
-
     `,
 
-    menuOpen: `
 
+    menuOpen: `
       <svg class="menu-open-icon"
            viewBox="0 0 24 24"
            fill="none"
@@ -98,11 +161,10 @@
         <path d="M3 6h18M3 12h18M3 18h18"/>
 
       </svg>
-
     `,
 
-    menuClose: `
 
+    menuClose: `
       <svg class="menu-close-icon"
            viewBox="0 0 24 24"
            fill="none"
@@ -113,314 +175,205 @@
         <path d="M5 5L19 19M19 5L5 19"/>
 
       </svg>
-
     `,
 
-    arrow: `
 
+    arrow: `
       <svg class="arrow-icon"
            viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round"
            aria-hidden="true">
 
         <path d="M6 18L18 6M7 6h11v11"/>
 
       </svg>
-
     `
 
   };
 
 
   /* =======================================
-     03. NAVIGATION CONFIGURATION
+     04. NAVIGATION CONFIGURATION
   ======================================== */
 
   const NAVIGATION = [
 
     {
-
       label: "Home",
-
       href: "index.html"
-
     },
 
-    {
 
+    {
       label: "About",
 
       children: [
-
         {
-
-          label: "About the Conference",
-
+          label: "About ACFPTO",
           href: "about.html",
-
           page: "about"
-
         },
-
         {
-
           label: "Organizing Committee",
-
           href: "committee.html",
-
           page: "committee"
-
         }
-
       ]
-
     },
 
-    {
 
+    {
       label: "Programme",
 
       children: [
-
         {
-
-          label: "Conference Schedule",
-
+          label: "Conference Programme",
           href: "programme.html",
-
           page: "programme"
-
         },
-
         {
-
           label: "Invited Speakers",
-
           href: "speakers.html",
-
           page: "speakers"
-
         }
-
       ]
-
     },
 
-    {
 
+    {
       label: "Call for Abstracts",
 
       children: [
-
         {
-
           label: "Call for Abstracts",
-
           href: "submission.html"
-
         },
-
         {
-
           label: "Important Dates",
-
           href: "submission.html#dates"
-
         },
-
         {
-
           label: "Conference Topics",
-
           href: "submission.html#conference-topics"
-
         },
-
         {
-
           label: "Submission Guidelines",
-
           href: "submission.html#guidelines",
-
           page: "guidelines"
-
         },
-
         {
-
           label: "Submit Abstract",
-
           href: "portal/abstracts.html",
-
           page: "submit"
-
         }
-
       ]
-
     },
 
-    {
 
+    {
       label: "Registration",
 
       children: [
-
         {
-
           label: "Registration Fees",
-
           href: "registration.html#fees",
-
           page: "fees"
-
         },
-
         {
-
           label: "Registration Guidelines",
-
           href: "registration.html#guidelines",
-
           page: "registration"
-
         },
-
         {
-
           label: "Register Now",
-
           href: "portal/register.html",
-
           page: "createAccount"
-
         }
-
       ]
-
     },
 
-    {
 
+    {
       label: "Venue & Travel",
 
       children: [
-
         {
-
           label: "Conference Venue",
-
           href: "venue.html"
-
         },
-
         {
-
           label: "Accommodation",
-
           href: "venue.html#accommodation",
-
           page: "accommodation"
-
         },
-
         {
-
           label: "Transportation",
-
           href: "venue.html#transportation",
-
           page: "transportation"
-
         }
-
       ]
-
     },
 
+
     {
-
       label: "Contact",
-
       href: "contact.html",
-
       page: "contact"
-
     }
 
   ];
 
 
   /* =======================================
-     04. SAFE URL AND PAGE ROUTING
+     05. ACTIVE PAGE
   ======================================== */
-
-  const originalLinks = new WeakMap();
-
-
-  function safeSiteURL(path) {
-
-    if (typeof path !== "string" || !path.trim()) {
-
-      return "";
-
-    }
-
-
-    try {
-
-      const url = new URL(path, BASE_URL);
-
-
-      if (
-
-        url.protocol !== "http:" &&
-
-        url.protocol !== "https:"
-
-      ) {
-
-        return "";
-
-      }
-
-
-      return url.href;
-
-    } catch {
-
-      return "";
-
-    }
-
-  }
-
 
   function normalizePath(path) {
 
-    return path.replace(/\/index\.html$/, "/");
+    return path.replace(
+      /\/index\.html$/,
+      "/"
+    );
 
   }
 
 
-  function matchesCurrentPath(href) {
+  function isCurrentPage(href) {
 
-    if (!href || href === "#") return false;
-
+    if (!href || href === "#") {
+      return false;
+    }
 
     try {
 
-      const target = new URL(href, BASE_URL);
-
-
-      return (
-
-        target.origin === window.location.origin &&
-
-        normalizePath(target.pathname) ===
-
-        normalizePath(window.location.pathname)
-
+      const target = new URL(
+        href,
+        BASE_URL
       );
+
+      const current = new URL(
+        window.location.href
+      );
+
+      if (target.origin !== current.origin) {
+        return false;
+      }
+
+      const samePath =
+        normalizePath(target.pathname) ===
+        normalizePath(current.pathname);
+
+      if (!samePath) return false;
+
+      if (target.hash) {
+        return target.hash === current.hash;
+      }
+
+      return !current.hash;
 
     } catch {
 
@@ -431,70 +384,97 @@
   }
 
 
-  function resolvePageHref(pageKey, originalHref) {
+  function updateActiveNavigation() {
 
-    const page = getPage(pageKey);
+    const navigation =
+      document.getElementById("navigation");
 
-
-    const configuredHref = safeSiteURL(
-
-      page?.href || ""
-
-    );
+    if (!navigation) return;
 
 
-    const requestedHref = safeSiteURL(
+    navigation.querySelectorAll("a")
+      .forEach(link => {
 
-      originalHref || ""
+        const active =
+          isCurrentPage(link.getAttribute("href"));
 
-    );
+        link.classList.toggle(
+          "active",
+          active
+        );
 
+        if (active) {
 
-    if (!configuredHref) {
+          link.setAttribute(
+            "aria-current",
+            "page"
+          );
 
-      return requestedHref;
+        } else {
 
-    }
+          link.removeAttribute(
+            "aria-current"
+          );
 
+        }
 
-    /* Preserve valid section anchors */
-
-    if (requestedHref) {
-
-      const configured = new URL(configuredHref);
-
-      const requested = new URL(requestedHref);
-
-
-      const samePage =
-
-        configured.origin === requested.origin &&
-
-        normalizePath(configured.pathname) ===
-
-        normalizePath(requested.pathname);
+      });
 
 
-      if (samePage && requested.hash) {
+    navigation.querySelectorAll(".nav-dropdown")
+      .forEach(dropdown => {
 
-        configured.hash = requested.hash;
+        const summary =
+          dropdown.querySelector("summary");
 
-        return configured.href;
-
-      }
-
-    }
+        if (!summary) return;
 
 
-    /* Use the route defined in config.js */
+        const current = new URL(
+          window.location.href
+        );
 
-    return configuredHref;
+        const active = Array.from(
+          dropdown.querySelectorAll("a")
+        ).some(link => {
+
+          if (link.getAttribute("href") === "#") {
+            return false;
+          }
+
+          const target = new URL(
+            link.href,
+            BASE_URL
+          );
+
+          return (
+
+            target.origin === current.origin &&
+
+            normalizePath(target.pathname) ===
+
+            normalizePath(current.pathname)
+
+          );
+
+        });
+
+
+        summary.classList.toggle(
+          "active",
+          active
+        );
+
+        summary.style.fontWeight =
+          active ? "700" : "";
+
+      });
 
   }
 
 
   /* =======================================
-     05. RENDER NAVIGATION
+     06. RENDER NAVIGATION
   ======================================== */
 
   function renderNavigation() {
@@ -503,36 +483,34 @@
 
       if (item.children) {
 
-        const children = item.children.map(child => {
+        const children = item.children
+          .map(child => {
 
-          const pageAttribute = child.page
+            const pageAttribute = child.page
 
-            ? `data-page="${child.page}"`
+              ? `data-page="${child.page}"`
 
-            : "";
+              : "";
 
 
-          return `
+            return `
+              <a href="${siteURL(child.href)}"
+                 ${pageAttribute}>
 
-            <a href="${siteURL(child.href)}"
-               ${pageAttribute}>
+                ${escapeHTML(child.label)}
 
-              ${child.label}
+              </a>
+            `;
 
-            </a>
-
-          `;
-
-        }).join("");
+          }).join("");
 
 
         return `
-
           <details class="nav-dropdown">
 
             <summary>
 
-              ${item.label}
+              ${escapeHTML(item.label)}
 
               <span class="nav-chevron"></span>
 
@@ -545,7 +523,6 @@
             </div>
 
           </details>
-
         `;
 
       }
@@ -559,14 +536,12 @@
 
 
       return `
-
         <a href="${siteURL(item.href)}"
            ${pageAttribute}>
 
-          ${item.label}
+          ${escapeHTML(item.label)}
 
         </a>
-
       `;
 
     }).join("");
@@ -575,19 +550,41 @@
 
 
   /* =======================================
-     06. RENDER HEADER
-
-     Preserve original structure and styling.
+     07. RENDER HEADER
   ======================================== */
 
   function renderHeader() {
 
     const header =
-
       document.getElementById("siteHeader");
 
-
     if (!header) return;
+
+
+    const config = getConfig();
+
+    const conference =
+      config.conference || {};
+
+    const host =
+      config.host || {};
+
+
+    const acronym =
+      escapeHTML(conference.acronym || "ACFPTO");
+
+    const year =
+      escapeHTML(conference.year || 2027);
+
+    const department = escapeHTML(
+      host.department ||
+      "Department of Mathematics and Statistics"
+    );
+
+    const university = escapeHTML(
+      host.university ||
+      "Thammasat University"
+    );
 
 
     header.innerHTML = `
@@ -599,45 +596,37 @@
           <div class="container header-inner">
 
 
-            <!-- Conference Brand -->
-
             <a class="brand"
                href="${siteURL("index.html")}"
-               aria-label="ACFPTO 2027 Home">
-
-              ${ICONS.logo}
+               aria-label="${acronym} ${year} Home">
 
               <span>
 
-                ACFPTO
+                ${acronym}
 
-                <span class="brand-year">2027</span>
+                <span class="brand-year">
+                  ${year}
+                </span>
 
               </span>
 
             </a>
 
 
-            <!-- Host Organization -->
-
             <div class="host">
 
-              Department of Mathematics and Statistics<br>
+              ${department}<br>
 
-              <span>Thammasat University</span>
+              <span>${university}</span>
 
             </div>
 
-
-            <!-- Account Actions -->
 
             <div class="account-actions">
 
               <a class="account-button"
                  href="${siteURL("portal/login.html")}"
                  data-page="login">
-
-                ${ICONS.user}
 
                 Sign in
 
@@ -654,8 +643,6 @@
 
             </div>
 
-
-            <!-- Mobile Menu -->
 
             <button class="menu-toggle"
                     id="menuToggle"
@@ -675,8 +662,6 @@
         </div>
 
 
-        <!-- Main Navigation -->
-
         <div class="navigation-bar">
 
           <nav class="container navigation"
@@ -692,11 +677,11 @@
       </header>
 
 
-      <!-- Mobile Menu Backdrop -->
-
       <div class="menu-backdrop"
            id="menuBackdrop"
-           aria-hidden="true"></div>
+           aria-hidden="true">
+
+      </div>
 
     `;
 
@@ -704,17 +689,183 @@
 
 
   /* =======================================
-     07. RENDER FOOTER
+     08. HOST ORGANIZATIONS
+  ======================================== */
+
+  function renderHostOrganizations(footer) {
+
+    const config = getConfig();
+
+    if (config.features?.showHostLogos === false) {
+      return;
+    }
+
+
+    const host = config.host || {};
+
+    const organizations = [
+
+      {
+        name:
+          host.university ||
+          "Thammasat University",
+
+        logo: host.universityLogo,
+
+        website: host.universityWebsite
+      },
+
+      {
+        name:
+          host.department ||
+          "Department of Mathematics and Statistics",
+
+        logo: host.departmentLogo,
+
+        website: host.departmentWebsite
+      }
+
+    ].filter(item => safeURL(item.logo));
+
+
+    if (organizations.length === 0) return;
+
+
+    const section =
+      document.createElement("section");
+
+    section.className =
+      "host-organizations";
+
+    section.setAttribute(
+      "aria-label",
+      "Host organizations"
+    );
+
+
+    const container =
+      document.createElement("div");
+
+    container.className = "container";
+
+
+    const title =
+      document.createElement("h2");
+
+    title.textContent = "Hosted by";
+
+
+    const list =
+      document.createElement("div");
+
+    list.className = "host-logo-list";
+
+
+    container.append(title, list);
+
+    section.appendChild(container);
+
+    footer.prepend(section);
+
+
+    organizations.forEach(item => {
+
+      const image =
+        document.createElement("img");
+
+      image.alt = item.name;
+      image.loading = "lazy";
+      image.decoding = "async";
+
+
+      const website =
+        safeURL(item.website);
+
+      let logoElement = image;
+
+
+      if (website) {
+
+        const link =
+          document.createElement("a");
+
+        link.href = website;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        link.setAttribute(
+          "aria-label",
+          item.name
+        );
+
+        link.appendChild(image);
+
+        logoElement = link;
+
+      }
+
+
+      image.addEventListener("error", () => {
+
+        logoElement.remove();
+
+        if (list.children.length === 0) {
+          section.remove();
+        }
+
+      });
+
+
+      list.appendChild(logoElement);
+
+      image.src = safeURL(item.logo);
+
+    });
+
+  }
+
+
+  /* =======================================
+     09. RENDER FOOTER
   ======================================== */
 
   function renderFooter() {
 
     const footer =
-
       document.getElementById("siteFooter");
 
-
     if (!footer) return;
+
+
+    const config = getConfig();
+
+    const conference =
+      config.conference || {};
+
+    const host =
+      config.host || {};
+
+
+    const acronym =
+      escapeHTML(conference.acronym || "ACFPTO");
+
+    const year =
+      escapeHTML(conference.year || 2027);
+
+    const department = escapeHTML(
+      host.department ||
+      "Department of Mathematics and Statistics"
+    );
+
+    const faculty = escapeHTML(
+      host.faculty ||
+      "Faculty of Science and Technology"
+    );
+
+    const university = escapeHTML(
+      host.university ||
+      "Thammasat University"
+    );
 
 
     footer.innerHTML = `
@@ -727,20 +878,22 @@
 
             <div class="footer-brand">
 
-              ACFPTO
+              ${acronym}
 
-              <span class="brand-year">2027</span>
+              <span class="brand-year">
+                ${year}
+              </span>
 
             </div>
 
 
             <div class="footer-host">
 
-              Department of Mathematics and Statistics<br>
+              ${department}<br>
 
-              Faculty of Science and Technology<br>
+              ${faculty}<br>
 
-              Thammasat University
+              ${university}
 
             </div>
 
@@ -749,7 +902,7 @@
 
           <div class="footer-right">
 
-            © 2027 ACFPTO
+            © ${year} ${acronym}
 
 
             <div class="footer-links">
@@ -786,267 +939,8 @@
 
     `;
 
-  }
 
-
-  /* =======================================
-     08. SYNCHRONIZE PAGE LINKS
-
-     Correct outdated links automatically
-     using the central config.js settings.
-  ======================================== */
-
-  function synchronizePageLink(link) {
-
-    if (!(link instanceof HTMLAnchorElement)) {
-
-      return;
-
-    }
-
-
-    const pageKey = link.dataset.page;
-
-    if (!pageKey) return;
-
-
-    if (!originalLinks.has(link)) {
-
-      originalLinks.set(
-
-        link,
-
-        link.getAttribute("href") || ""
-
-      );
-
-    }
-
-
-    const originalHref = originalLinks.get(link);
-
-    const page = getPage(pageKey);
-
-
-    /* Available page */
-
-    if (page?.ready === true) {
-
-      const destination = resolvePageHref(
-
-        pageKey,
-
-        originalHref
-
-      );
-
-
-      if (destination) {
-
-        link.href = destination;
-
-        link.removeAttribute("aria-haspopup");
-
-        link.removeAttribute("data-unavailable");
-
-        return;
-
-      }
-
-    }
-
-
-    /* Unavailable page */
-
-    link.setAttribute("href", "#");
-
-    link.setAttribute("aria-haspopup", "dialog");
-
-    link.setAttribute("data-unavailable", "true");
-
-  }
-
-
-  function synchronizePageLinks(root = document) {
-
-    if (
-
-      root instanceof HTMLAnchorElement &&
-
-      root.matches("a[data-page]")
-
-    ) {
-
-      synchronizePageLink(root);
-
-    }
-
-
-    if (root.querySelectorAll) {
-
-      root.querySelectorAll("a[data-page]")
-
-        .forEach(synchronizePageLink);
-
-    }
-
-  }
-
-
-  /* =======================================
-     09. UPDATE ACTIVE NAVIGATION
-  ======================================== */
-
-  function updateActiveNavigation() {
-
-    const navigation =
-
-      document.getElementById("navigation");
-
-
-    if (!navigation) return;
-
-
-    /* Main links */
-
-    navigation.querySelectorAll(":scope > a")
-
-      .forEach(link => {
-
-        const active =
-
-          matchesCurrentPath(
-
-            link.getAttribute("href")
-
-          );
-
-
-        link.classList.toggle("active", active);
-
-
-        if (active) {
-
-          link.setAttribute("aria-current", "page");
-
-        } else {
-
-          link.removeAttribute("aria-current");
-
-        }
-
-      });
-
-
-    /* Dropdown groups */
-
-    navigation.querySelectorAll(".nav-dropdown")
-
-      .forEach(dropdown => {
-
-        const summary =
-
-          dropdown.querySelector("summary");
-
-
-        const links = Array.from(
-
-          dropdown.querySelectorAll(".dropdown-menu a")
-
-        );
-
-
-        const matchingLinks = links.filter(link =>
-
-          matchesCurrentPath(
-
-            link.getAttribute("href")
-
-          )
-
-        );
-
-
-        const groupActive = matchingLinks.length > 0;
-
-
-        dropdown.classList.toggle(
-
-          "active",
-
-          groupActive
-
-        );
-
-
-        if (summary) {
-
-          summary.style.color = groupActive
-
-            ? "var(--gold)"
-
-            : "";
-
-
-          summary.style.fontWeight = groupActive
-
-            ? "700"
-
-            : "";
-
-        }
-
-
-        /* Reset child states */
-
-        links.forEach(link => {
-
-          link.removeAttribute("aria-current");
-
-        });
-
-
-        /* Select the exact section when possible */
-
-        let currentLink = matchingLinks.find(link => {
-
-          const target = new URL(link.href);
-
-          return target.hash === window.location.hash;
-
-        });
-
-
-        /* Fall back to the main page link */
-
-        if (!currentLink) {
-
-          currentLink = matchingLinks.find(link => {
-
-            return !new URL(link.href).hash;
-
-          });
-
-        }
-
-
-        if (currentLink) {
-
-          currentLink.setAttribute(
-
-            "aria-current",
-
-            new URL(currentLink.href).hash
-
-              ? "location"
-
-              : "page"
-
-          );
-
-        }
-
-      });
+    renderHostOrganizations(footer);
 
   }
 
@@ -1057,10 +951,10 @@
 
   function createNoticeDialog() {
 
-    if (document.getElementById("noticeDialog")) {
-
+    if (
+      document.getElementById("noticeDialog")
+    ) {
       return;
-
     }
 
 
@@ -1069,7 +963,6 @@
       "beforeend",
 
       `
-
         <dialog id="noticeDialog"
                 aria-labelledby="noticeTitle"
                 aria-describedby="noticeMessage">
@@ -1080,7 +973,8 @@
 
           <form method="dialog">
 
-            <button class="dialog-close">
+            <button class="dialog-close"
+                    type="submit">
 
               Close
 
@@ -1089,7 +983,6 @@
           </form>
 
         </dialog>
-
       `
 
     );
@@ -1100,42 +993,46 @@
   function showNotice(title, message) {
 
     const dialog =
-
       document.getElementById("noticeDialog");
 
-
     const titleElement =
-
       document.getElementById("noticeTitle");
 
-
     const messageElement =
-
       document.getElementById("noticeMessage");
 
 
-    if (!dialog || !titleElement || !messageElement) {
-
+    if (
+      !dialog ||
+      !titleElement ||
+      !messageElement
+    ) {
       return;
-
     }
 
 
     titleElement.textContent =
-
       title || "ACFPTO 2027";
 
 
     messageElement.textContent =
-
       message ||
-
       "Further information will be announced soon.";
 
 
-    if (!dialog.open) {
+    if (typeof dialog.showModal === "function") {
 
-      dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+
+    } else {
+
+      window.alert(
+        titleElement.textContent +
+        "\n\n" +
+        messageElement.textContent
+      );
 
     }
 
@@ -1143,37 +1040,28 @@
 
 
   /* =======================================
-     11. MOBILE MENU CONTROL
+     11. MOBILE NAVIGATION
   ======================================== */
 
   function initializeNavigation() {
 
     const menuToggle =
-
       document.getElementById("menuToggle");
 
-
     const navigation =
-
       document.getElementById("navigation");
 
-
     const backdrop =
-
       document.getElementById("menuBackdrop");
 
-
     const dropdowns =
-
       document.querySelectorAll(".nav-dropdown");
 
 
     function closeDropdowns() {
 
       dropdowns.forEach(dropdown => {
-
         dropdown.open = false;
-
       });
 
     }
@@ -1181,33 +1069,27 @@
 
     function openMenu() {
 
-      if (!navigation || !menuToggle || !backdrop) {
-
+      if (!navigation || !menuToggle) {
         return;
-
       }
-
 
       navigation.classList.add("open");
 
-      backdrop.classList.add("visible");
-
+      backdrop?.classList.add("visible");
 
       menuToggle.setAttribute(
-
         "aria-expanded",
-
         "true"
-
       );
 
-
       menuToggle.setAttribute(
-
         "aria-label",
-
         "Close navigation"
+      );
 
+      backdrop?.setAttribute(
+        "aria-hidden",
+        "false"
       );
 
     }
@@ -1216,7 +1098,6 @@
     function closeMenu(returnFocus = false) {
 
       const wasOpen =
-
         navigation?.classList.contains("open");
 
 
@@ -1224,22 +1105,19 @@
 
       backdrop?.classList.remove("visible");
 
-
-      menuToggle?.setAttribute(
-
-        "aria-expanded",
-
-        "false"
-
+      backdrop?.setAttribute(
+        "aria-hidden",
+        "true"
       );
 
+      menuToggle?.setAttribute(
+        "aria-expanded",
+        "false"
+      );
 
       menuToggle?.setAttribute(
-
         "aria-label",
-
         "Open navigation"
-
       );
 
 
@@ -1247,46 +1125,35 @@
 
 
       if (returnFocus && wasOpen) {
-
         menuToggle?.focus();
-
       }
 
     }
 
 
-    /* Mobile menu toggle */
+    menuToggle?.addEventListener(
+      "click",
+      () => {
 
-    menuToggle?.addEventListener("click", () => {
+        if (navigation?.classList.contains("open")) {
 
-      const isOpen =
+          closeMenu();
 
-        navigation?.classList.contains("open");
+        } else {
 
+          openMenu();
 
-      if (isOpen) {
-
-        closeMenu();
-
-      } else {
-
-        openMenu();
+        }
 
       }
-
-    });
-
-
-    /* Close when clicking the backdrop */
-
-    backdrop?.addEventListener("click", () => {
-
-      closeMenu(true);
-
-    });
+    );
 
 
-    /* Only one dropdown open at a time */
+    backdrop?.addEventListener(
+      "click",
+      () => closeMenu(true)
+    );
+
 
     dropdowns.forEach(dropdown => {
 
@@ -1294,13 +1161,10 @@
 
         if (!dropdown.open) return;
 
-
         dropdowns.forEach(other => {
 
           if (other !== dropdown) {
-
             other.open = false;
-
           }
 
         });
@@ -1310,64 +1174,44 @@
     });
 
 
-    /* Click outside dropdown */
-
     document.addEventListener("click", event => {
 
-      if (!(event.target instanceof Element)) return;
-
-
-      if (!event.target.closest(".nav-dropdown")) {
-
+      if (
+        event.target instanceof Element &&
+        !event.target.closest(".nav-dropdown")
+      ) {
         closeDropdowns();
-
       }
 
     });
 
-
-    /* Escape key */
 
     document.addEventListener("keydown", event => {
 
       if (event.key === "Escape") {
-
         closeMenu(true);
-
       }
 
     });
 
-
-    /* Close navigation after selecting a link */
 
     navigation?.addEventListener("click", event => {
 
-      if (!(event.target instanceof Element)) return;
-
-
-      if (event.target.closest("a")) {
-
+      if (event.target.closest?.("a")) {
         closeMenu();
-
       }
 
     });
 
 
-    /* Reset mobile overlay on desktop */
-
     const desktopMedia =
-
       window.matchMedia("(min-width: 901px)");
 
 
-    const handleDesktopChange = event => {
+    const handleResize = event => {
 
       if (event.matches) {
-
         closeMenu();
-
       }
 
     };
@@ -1376,20 +1220,13 @@
     if (desktopMedia.addEventListener) {
 
       desktopMedia.addEventListener(
-
         "change",
-
-        handleDesktopChange
-
+        handleResize
       );
 
-    } else if (desktopMedia.addListener) {
+    } else {
 
-      desktopMedia.addListener(
-
-        handleDesktopChange
-
-      );
+      desktopMedia.addListener(handleResize);
 
     }
 
@@ -1407,154 +1244,239 @@
 
   /* =======================================
      12. PAGE AVAILABILITY
-
-     Available pages use config.js routes.
-     Unavailable pages display a notice.
   ======================================== */
 
-  function initializePageLinks(navigationController) {
+  const originalLinks = new WeakMap();
+
+
+  function synchronizePageLink(link) {
+
+    if (!link.matches("a[data-page]")) return;
+
+    const currentHref =
+      link.getAttribute("href") || "";
+
+    let state = originalLinks.get(link);
+
+
+    if (!state) {
+
+      state = {
+        original: currentHref,
+        applied: null
+      };
+
+      originalLinks.set(link, state);
+
+    } else if (
+      currentHref !== state.applied &&
+      currentHref !== "#"
+    ) {
+
+      state.original = currentHref;
+
+    }
+
+
+    const page =
+      getPage(link.dataset.page);
+
+
+    if (page?.ready === true) {
+
+      let target = safeURL(
+        page.href || state.original
+      );
+
+      const original =
+        safeURL(state.original);
+
+
+      if (target && original) {
+
+        const a = new URL(target);
+        const b = new URL(original);
+
+        if (
+          a.origin === b.origin &&
+          normalizePath(a.pathname) ===
+          normalizePath(b.pathname) &&
+          b.hash
+        ) {
+
+          a.hash = b.hash;
+
+          target = a.href;
+
+        }
+
+      }
+
+
+      if (target) {
+
+        link.setAttribute(
+          "href",
+          target
+        );
+
+        state.applied = target;
+
+        link.removeAttribute(
+          "aria-haspopup"
+        );
+
+        link.removeAttribute(
+          "data-unavailable"
+        );
+
+        return;
+
+      }
+
+    }
+
+
+    link.setAttribute("href", "#");
+
+    link.setAttribute(
+      "aria-haspopup",
+      "dialog"
+    );
+
+    link.setAttribute(
+      "data-unavailable",
+      "true"
+    );
+
+    state.applied = "#";
+
+  }
+
+
+  function synchronizePageLinks(root = document) {
+
+    if (
+      root instanceof Element &&
+      root.matches("a[data-page]")
+    ) {
+
+      synchronizePageLink(root);
+
+    }
+
+
+    root.querySelectorAll?.("a[data-page]")
+      .forEach(synchronizePageLink);
+
+  }
+
+
+  function initializePageLinks(controller) {
+
+    synchronizePageLinks();
+
 
     function handlePageLink(event) {
 
-      if (!(event.target instanceof Element)) {
-
-        return;
-
-      }
-
-
-      const link =
-
-        event.target.closest("a[data-page]");
-
+      const link = event.target.closest?.(
+        "a[data-page]"
+      );
 
       if (!link) return;
 
+      const page = getPage(
+        link.dataset.page
+      );
+
 
       if (
-
-        event.type === "auxclick" &&
-
-        event.button !== 1
-
-      ) {
-
-        return;
-
-      }
-
-
-      const pageKey = link.dataset.page;
-
-      const page = getPage(pageKey);
-
-
-      synchronizePageLink(link);
-
-
-      /* Allow access to available pages */
-
-      if (
-
         page?.ready === true &&
-
-        link.getAttribute("data-unavailable") !== "true"
-
+        link.getAttribute("href") !== "#"
       ) {
-
         return;
-
       }
 
-
-      /* Prevent unavailable page navigation */
 
       event.preventDefault();
 
+      controller.closeMenu();
 
-      navigationController.closeMenu();
 
-
-      const title =
+      showNotice(
 
         page?.title ||
 
         link.textContent.trim() ||
 
-        "ACFPTO 2027";
+        "ACFPTO 2027",
 
-
-      const message =
 
         page?.message ||
 
-        "Further information will be announced soon.";
+        "Further information will be announced soon."
 
-
-      showNotice(title, message);
+      );
 
     }
 
 
     document.addEventListener(
-
       "click",
-
       handlePageLink
-
     );
-
 
     document.addEventListener(
-
       "auxclick",
+      event => {
 
-      handlePageLink
+        if (event.button === 1) {
+          handlePageLink(event);
+        }
 
+      }
     );
 
-  }
 
+    const observer = new MutationObserver(
+      mutations => {
 
-  /* =======================================
-     13. DYNAMIC LINKS
+        mutations.forEach(mutation => {
 
-     Supports links added later by home.js
-     and other page scripts.
-  ======================================== */
+          mutation.addedNodes.forEach(node => {
 
-  function observeDynamicLinks() {
+            if (node instanceof Element) {
 
-    const observer = new MutationObserver(records => {
+              synchronizePageLinks(node);
 
-      records.forEach(record => {
+            }
 
-        record.addedNodes.forEach(node => {
+          });
 
           if (
-
-            node instanceof Element ||
-
-            node instanceof DocumentFragment
-
+            mutation.type === "attributes" &&
+            mutation.target instanceof Element
           ) {
 
-            synchronizePageLinks(node);
+            synchronizePageLink(mutation.target);
 
           }
 
         });
 
-      });
-
-    });
+      }
+    );
 
 
     observer.observe(document.body, {
 
       childList: true,
 
-      subtree: true
+      subtree: true,
+
+      attributes: true,
+
+      attributeFilter: ["data-page"]
 
     });
 
@@ -1562,15 +1484,13 @@
 
 
   /* =======================================
-     14. NOTICE DIALOG CONTROL
+     13. NOTICE DIALOG CONTROL
   ======================================== */
 
   function initializeDialog() {
 
     const dialog =
-
       document.getElementById("noticeDialog");
-
 
     if (!dialog) return;
 
@@ -1579,25 +1499,23 @@
 
       if (event.target !== dialog) return;
 
-
-      const rect = dialog.getBoundingClientRect();
+      const rect =
+        dialog.getBoundingClientRect();
 
 
       const outside =
 
         event.clientX < rect.left ||
 
-        event.clientY < rect.top ||
-
         event.clientX > rect.right ||
+
+        event.clientY < rect.top ||
 
         event.clientY > rect.bottom;
 
 
-      if (outside) {
-
+      if (outside && dialog.open) {
         dialog.close();
-
       }
 
     });
@@ -1606,7 +1524,7 @@
 
 
   /* =======================================
-     15. SHARED PUBLIC FUNCTIONS
+     14. SHARED PUBLIC FUNCTIONS
   ======================================== */
 
   window.ACFPTO_LAYOUT = {
@@ -1625,10 +1543,17 @@
 
 
   /* =======================================
-     16. INITIALIZE SHARED LAYOUT
+     15. INITIALIZE SHARED LAYOUT
   ======================================== */
 
   function initialize() {
+
+    if (!document.getElementById("top")) {
+
+      document.body.id = "top";
+
+    }
+
 
     renderHeader();
 
@@ -1637,40 +1562,23 @@
     createNoticeDialog();
 
 
-    /* Synchronize existing links */
+    const navigationController =
+      initializeNavigation();
 
-    synchronizePageLinks();
 
+    initializePageLinks(
+      navigationController
+    );
 
-    /* Highlight current navigation */
+    initializeDialog();
 
     updateActiveNavigation();
 
 
-    const navigationController =
-
-      initializeNavigation();
-
-
-    initializePageLinks(navigationController);
-
-    initializeDialog();
-
-
-    /* Support same-page section navigation */
-
     window.addEventListener(
-
       "hashchange",
-
       updateActiveNavigation
-
     );
-
-
-    /* Support dynamically generated links */
-
-    observeDynamicLinks();
 
   }
 
@@ -1678,13 +1586,9 @@
   if (document.readyState === "loading") {
 
     document.addEventListener(
-
       "DOMContentLoaded",
-
       initialize,
-
       { once: true }
-
     );
 
   } else {
@@ -1692,6 +1596,5 @@
     initialize();
 
   }
-
 
 })();
