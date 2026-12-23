@@ -1,4 +1,3 @@
-
 /* =====================================================
    ACFPTO 2027
    SHARED WEBSITE LAYOUT
@@ -6,6 +5,7 @@
 
    Header
    Navigation
+   Academic Page Banner
    Mobile Menu
    Host Organizations
    Footer
@@ -25,6 +25,8 @@
     window.location.href;
 
   const BASE_URL = new URL("./", scriptURL);
+
+  const THEME_VERSION = "20261223-academic-1";
 
   const getConfig = () =>
     window.ACFPTO_CONFIG || {};
@@ -114,6 +116,10 @@
 
     let themeStyle = findStylesheet("theme.css");
 
+    const themeURL = siteURL(
+      "theme.css?v=" + THEME_VERSION
+    );
+
 
     if (!baseStyle) {
 
@@ -137,16 +143,22 @@
 
       themeStyle.rel = "stylesheet";
 
-      themeStyle.href = siteURL("theme.css");
+      themeStyle.href = themeURL;
 
       document.head.appendChild(themeStyle);
 
+    } else if (themeStyle.href !== themeURL) {
+
+      themeStyle.href = themeURL;
+
     }
+
+    return themeStyle;
 
   }
 
 
-  loadSharedStyles();
+  const sharedThemeStyle = loadSharedStyles();
 
 
   /* ===================================================
@@ -479,7 +491,6 @@
 
     if (!header) return;
 
-
     const config = getConfig();
 
     const conference = config.conference || {};
@@ -605,7 +616,317 @@
 
 
   /* ===================================================
-     07. CURRENT PAGE / ACTIVE NAVIGATION
+     07. ACADEMIC PAGE BANNER
+
+     Desktop:
+     Academic Logo | Page Title
+
+     Mobile:
+     Academic Logo
+     ------------------
+     Page Title
+  =================================================== */
+
+  const ACADEMIC_BANNER_SELECTORS = [
+
+    "main .about-banner",
+
+    "main .committee-banner",
+
+    "main .submission-banner",
+
+    "main .programme-banner",
+
+    "main .sp-banner",
+
+    "main .reg-banner",
+
+    "main .v-banner",
+
+    "main .ct-banner"
+
+  ];
+
+
+  function isAcademicThemeReady() {
+
+    try {
+
+      const rules = Array.from(
+        sharedThemeStyle.sheet?.cssRules || []
+      );
+
+      return rules.some(rule =>
+        rule.selectorText === ".acfpto-banner-lockup"
+      );
+
+    } catch {
+
+      return false;
+
+    }
+
+  }
+
+
+  function renderAcademicBanner() {
+
+    const config = getConfig();
+
+    const conference = config.conference || {};
+
+    const features = config.features || {};
+
+
+    /* Never modify the Home page */
+
+    if (
+      document.body.dataset.page === "home" ||
+      document.querySelector(".home-page")
+    ) {
+
+      return;
+
+    }
+
+
+    if (features.showAcademicLogo === false) {
+
+      return;
+
+    }
+
+
+    const logoURL = safeURL(
+      conference.academicLogo
+    );
+
+    if (!logoURL) return;
+
+
+    const banner = document.querySelector(
+      ACADEMIC_BANNER_SELECTORS.join(",")
+    );
+
+    if (!banner) return;
+
+
+    if (
+      banner.classList.contains(
+        "acfpto-page-banner--academic"
+      )
+    ) {
+
+      return;
+
+    }
+
+
+    const heading = banner.querySelector("h1");
+
+    if (!heading) return;
+
+
+    const container = heading.parentElement;
+
+    if (!container) return;
+
+
+    const originalMeta = Array.from(
+      container.children
+    ).find(element =>
+      element.matches('[class$="-banner-meta"]')
+    );
+
+
+    const legacyElements = Array.from(
+      container.children
+    ).filter(element =>
+      element.matches(
+        '[class$="-eyebrow"], [class$="-accent"]'
+      )
+    );
+
+
+    /* Build the academic logo */
+
+    const image = document.createElement("img");
+
+    image.className = "acfpto-banner-logo";
+
+    image.alt =
+      conference.fullName ||
+      "ACFPTO 2027 Academic Logo";
+
+    image.decoding = "async";
+
+    image.loading = "eager";
+
+    image.width = 2172;
+
+    image.height = 724;
+
+
+    let applied = false;
+
+
+    /* Apply the new layout only once
+       both the image and CSS are ready */
+
+    function applyAcademicBanner() {
+
+      if (applied) return;
+
+      if (!isAcademicThemeReady()) return;
+
+      if (!image.complete || image.naturalWidth === 0) {
+
+        return;
+
+      }
+
+
+      if (!banner.contains(heading)) {
+
+        return;
+
+      }
+
+      applied = true;
+
+
+      /* Logo and title wrapper */
+
+      const lockup = document.createElement("div");
+
+      lockup.className = "acfpto-banner-lockup";
+
+
+      /* Left: Academic Logo */
+
+      const brand = document.createElement("div");
+
+      brand.className = "acfpto-banner-brand";
+
+      brand.appendChild(image);
+
+
+      /* Right: Title and conference date */
+
+      const copy = document.createElement("div");
+
+      copy.className = "acfpto-banner-copy";
+
+
+      lockup.append(brand, copy);
+
+
+      /* Preserve the original h1 element */
+
+      heading.before(lockup);
+
+      copy.appendChild(heading);
+
+
+      /* Preserve original metadata and its ID */
+
+      if (originalMeta) {
+
+        originalMeta.classList.add(
+          "acfpto-banner-meta"
+        );
+
+        copy.appendChild(originalMeta);
+
+      } else {
+
+        const meta = document.createElement("p");
+
+        meta.className = "acfpto-banner-meta";
+
+        const date =
+          conference.dateLabel ||
+          "26–28 March 2027";
+
+        const city =
+          conference.city || "Ayutthaya";
+
+        const country =
+          conference.country || "Thailand";
+
+        meta.textContent =
+          `${date} · ${city}, ${country}`;
+
+        copy.appendChild(meta);
+
+      }
+
+
+      /* Hide duplicate conference text
+         and old decorative accent */
+
+      legacyElements.forEach(element => {
+
+        element.classList.add(
+          "acfpto-banner-legacy"
+        );
+
+        element.hidden = true;
+
+      });
+
+
+      /* Activate new academic banner */
+
+      banner.classList.add(
+        "acfpto-page-banner--academic"
+      );
+
+    }
+
+
+    /* If the image fails, leave the original
+       page banner unchanged */
+
+    image.addEventListener(
+      "error",
+      () => {
+
+        console.warn(
+          "ACFPTO Academic Logo could not be loaded."
+        );
+
+      },
+      { once: true }
+    );
+
+
+    image.addEventListener(
+      "load",
+      applyAcademicBanner,
+      { once: true }
+    );
+
+
+    sharedThemeStyle.addEventListener(
+      "load",
+      applyAcademicBanner,
+      { once: true }
+    );
+
+
+    image.src = logoURL;
+
+
+    /* Handle cached image and CSS */
+
+    applyAcademicBanner();
+
+  }
+
+
+  /* ===================================================
+     08. CURRENT PAGE / ACTIVE NAVIGATION
   =================================================== */
 
   function normalizePath(path) {
@@ -736,7 +1057,7 @@
 
 
   /* ===================================================
-     08. HOST ORGANIZATIONS
+     09. HOST ORGANIZATIONS
   =================================================== */
 
   function renderHostOrganizations(footer) {
@@ -757,6 +1078,7 @@
     const organizations = [
 
       {
+
         name:
           host.university ||
           "Thammasat University",
@@ -764,9 +1086,11 @@
         logo: host.universityLogo,
 
         website: host.universityWebsite
+
       },
 
       {
+
         name:
           host.department ||
           "Department of Mathematics and Statistics",
@@ -774,6 +1098,7 @@
         logo: host.departmentLogo,
 
         website: host.departmentWebsite
+
       }
 
     ].filter(item => safeURL(item.logo));
@@ -882,7 +1207,7 @@
 
 
   /* ===================================================
-     09. RENDER WEBSITE FOOTER
+     10. RENDER WEBSITE FOOTER
   =================================================== */
 
   function renderFooter() {
@@ -1036,7 +1361,7 @@
 
 
   /* ===================================================
-     10. NOTICE DIALOG
+     11. NOTICE DIALOG
   =================================================== */
 
   function createNoticeDialog() {
@@ -1148,7 +1473,7 @@
 
 
   /* ===================================================
-     11. NOTICE DIALOG CONTROLS
+     12. NOTICE DIALOG CONTROLS
   =================================================== */
 
   function initializeDialog() {
@@ -1175,11 +1500,8 @@
         const outside =
 
           event.clientX < rect.left ||
-
           event.clientX > rect.right ||
-
           event.clientY < rect.top ||
-
           event.clientY > rect.bottom;
 
 
@@ -1197,7 +1519,7 @@
 
 
   /* ===================================================
-     12. MOBILE AND DESKTOP NAVIGATION
+     13. MOBILE AND DESKTOP NAVIGATION
   =================================================== */
 
   function initializeNavigation() {
@@ -1384,9 +1706,13 @@
 
 
         if (
+
           navigation?.classList.contains("open") &&
+
           !navigation.contains(event.target) &&
+
           !menuToggle?.contains(event.target)
+
         ) {
 
           closeMenu();
@@ -1506,7 +1832,7 @@
 
 
   /* ===================================================
-     13. PAGE AVAILABILITY
+     14. PAGE AVAILABILITY
   =================================================== */
 
   const originalLinks = new WeakMap();
@@ -1703,7 +2029,7 @@
 
 
   /* ===================================================
-     14. SYNCHRONIZE PAGE LINKS
+     15. SYNCHRONIZE PAGE LINKS
   =================================================== */
 
   function synchronizePageLinks(root = document) {
@@ -1735,9 +2061,7 @@
     function handlePageLink(event) {
 
       const link = event.target.closest?.(
-
         "a[data-page]"
-
       );
 
       if (!link) return;
@@ -1786,11 +2110,8 @@
 
 
     document.addEventListener(
-
       "click",
-
       handlePageLink
-
     );
 
 
@@ -1865,7 +2186,7 @@
 
 
   /* ===================================================
-     15. BACK TO TOP
+     16. BACK TO TOP
   =================================================== */
 
   function initializeBackToTop() {
@@ -1903,7 +2224,7 @@
 
 
   /* ===================================================
-     16. PUBLIC SHARED FUNCTIONS
+     17. PUBLIC SHARED FUNCTIONS
   =================================================== */
 
   window.ACFPTO_LAYOUT = {
@@ -1922,7 +2243,7 @@
 
 
   /* ===================================================
-     17. INITIALIZE SHARED LAYOUT
+     18. INITIALIZE SHARED LAYOUT
   =================================================== */
 
   let initialized = false;
@@ -1942,12 +2263,27 @@
     }
 
 
+    /* Shared Header */
+
     renderHeader();
+
+
+    /* Shared Footer */
 
     renderFooter();
 
+
+    /* Academic Page Banner */
+
+    renderAcademicBanner();
+
+
+    /* Participant Portal Notices */
+
     createNoticeDialog();
 
+
+    /* Navigation */
 
     const navigationController =
       initializeNavigation();
