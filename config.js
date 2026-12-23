@@ -2,8 +2,8 @@
 /* =====================================================
    ACFPTO 2027
    GLOBAL WEBSITE CONFIGURATION
-   THEME B — REFINED GOLD
 
+   THEME B — REFINED GOLD
    Conference: 26–28 March 2027
    Ayutthaya, Thailand
 
@@ -154,22 +154,24 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      05. IMPORTANT DATES
-     Summary for existing page controllers
+
+     Summary for existing page controllers.
+     All displayed dates include the year.
   =================================================== */
 
   dates: {
 
     abstract:
-      "Early Bird: 7–31 Jan / Regular: 1–28 Feb 2027",
+      "Early Bird: 7–31 Jan 2027 / Regular: 1–28 Feb 2027",
 
     acceptance:
-      "By 1 Feb / By 1 Mar 2027",
+      "By 1 Feb 2027 / By 1 Mar 2027",
 
     registration:
-      "Early Bird: 7–31 Jan / Regular: 1–28 Feb 2027",
+      "Early Bird: 7–31 Jan 2027 / Regular: 1–28 Feb 2027",
 
     payment:
-      "Early Bird: 1–28 Feb / Regular: 1–10 Mar 2027",
+      "Early Bird: 1–28 Feb 2027 / Regular: 1–10 Mar 2027",
 
     conference:
       "26–28 March 2027"
@@ -180,8 +182,10 @@ window.ACFPTO_CONFIG = {
   /* ===================================================
      06. DETAILED CONFERENCE SCHEDULE
 
-     Home: Comparison Table — Style A
-     All dates are in 2027.
+     Important Dates — Style A
+     Early Bird / Regular Comparison Table
+
+     All dates include the year 2027.
      Time zone: Asia/Bangkok.
   =================================================== */
 
@@ -212,7 +216,7 @@ window.ACFPTO_CONFIG = {
 
         endDate: "2027-01-31",
 
-        shortLabel: "7–31 Jan",
+        shortLabel: "7–31 Jan 2027",
 
         dateLabel: "7–31 January 2027"
 
@@ -225,7 +229,7 @@ window.ACFPTO_CONFIG = {
 
         endDate: "2027-01-31",
 
-        shortLabel: "7–31 Jan",
+        shortLabel: "7–31 Jan 2027",
 
         dateLabel: "7–31 January 2027"
 
@@ -236,7 +240,7 @@ window.ACFPTO_CONFIG = {
 
         deadline: "2027-02-01",
 
-        shortLabel: "By 1 Feb",
+        shortLabel: "By 1 Feb 2027",
 
         dateLabel: "By 1 February 2027"
 
@@ -249,7 +253,7 @@ window.ACFPTO_CONFIG = {
 
         endDate: "2027-02-28",
 
-        shortLabel: "1–28 Feb",
+        shortLabel: "1–28 Feb 2027",
 
         dateLabel: "1–28 February 2027"
 
@@ -276,7 +280,7 @@ window.ACFPTO_CONFIG = {
 
         endDate: "2027-02-28",
 
-        shortLabel: "1–28 Feb",
+        shortLabel: "1–28 Feb 2027",
 
         dateLabel: "1–28 February 2027"
 
@@ -289,7 +293,7 @@ window.ACFPTO_CONFIG = {
 
         endDate: "2027-02-28",
 
-        shortLabel: "1–28 Feb",
+        shortLabel: "1–28 Feb 2027",
 
         dateLabel: "1–28 February 2027"
 
@@ -300,7 +304,7 @@ window.ACFPTO_CONFIG = {
 
         deadline: "2027-03-01",
 
-        shortLabel: "By 1 Mar",
+        shortLabel: "By 1 Mar 2027",
 
         dateLabel: "By 1 March 2027"
 
@@ -313,7 +317,7 @@ window.ACFPTO_CONFIG = {
 
         endDate: "2027-03-10",
 
-        shortLabel: "1–10 Mar",
+        shortLabel: "1–10 Mar 2027",
 
         dateLabel: "1–10 March 2027"
 
@@ -423,12 +427,14 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      09. CALL FOR ABSTRACTS
+
      Home page display
   =================================================== */
 
   callForAbstracts: {
 
-    title: "Call for Abstracts",
+    title:
+      "Call for Abstracts",
 
     description:
       "Share your research in fixed point theory, optimization and related mathematical applications.",
@@ -436,7 +442,8 @@ window.ACFPTO_CONFIG = {
     openingLabel:
       "Submission Opens",
 
-    opensOn: "2027-01-07",
+    opensOn:
+      "2027-01-07",
 
     opensOnLabel:
       "7 January 2027",
@@ -512,6 +519,7 @@ window.ACFPTO_CONFIG = {
 
     currency: "THB",
 
+
     early: {
 
       startDate: "2027-02-01",
@@ -522,6 +530,7 @@ window.ACFPTO_CONFIG = {
 
     },
 
+
     regular: {
 
       startDate: "2027-03-01",
@@ -531,6 +540,7 @@ window.ACFPTO_CONFIG = {
       dateLabel: "1–10 March 2027"
 
     },
+
 
     methods: [],
 
@@ -546,6 +556,7 @@ window.ACFPTO_CONFIG = {
   =================================================== */
 
   speakers: [
+
 
     /* -------------------------------------------------
        PLENARY SPEAKER 01
@@ -646,7 +657,8 @@ window.ACFPTO_CONFIG = {
       affiliation:
         "Dong Thap University",
 
-      country: "Vietnam",
+      country:
+        "Vietnam",
 
       photo:
         "https://mit.dthu.edu.vn/public/uploads/lecturer_1790496763_322.jpg",
@@ -687,7 +699,8 @@ window.ACFPTO_CONFIG = {
       affiliation:
         "Gyeongsang National University",
 
-      country: "South Korea",
+      country:
+        "South Korea",
 
       photo:
         "https://optimizecoe.science.cmu.ac.th/img/r/cho-yeol-je-590b74-512.webp",
@@ -764,12 +777,14 @@ window.ACFPTO_CONFIG = {
 
       type: "invited",
 
-      name: "Assoc. Prof. Dr. Prasit Cholamjiak",
+      name:
+        "Assoc. Prof. Dr. Prasit Cholamjiak",
 
       affiliation:
         "University of Phayao",
 
-      country: "Thailand",
+      country:
+        "Thailand",
 
       photo:
         "https://optimizecoe.science.cmu.ac.th/img/r/prasit-39aba6-640.webp",
@@ -867,7 +882,8 @@ window.ACFPTO_CONFIG = {
 
   contact: {
 
-    email: "acfpto2027@gmail.com",
+    email:
+      "acfpto2027@gmail.com",
 
     phone: "",
 
@@ -901,17 +917,23 @@ window.ACFPTO_CONFIG = {
 
     paymentEnabled: false,
 
-    loginURL: "portal/login.html",
+    loginURL:
+      "portal/login.html",
 
-    registerURL: "portal/register.html",
+    registerURL:
+      "portal/register.html",
 
-    dashboardURL: "portal/dashboard.html",
+    dashboardURL:
+      "portal/dashboard.html",
 
-    abstractURL: "portal/abstracts.html",
+    abstractURL:
+      "portal/abstracts.html",
 
-    profileURL: "portal/profile.html",
+    profileURL:
+      "portal/profile.html",
 
-    paymentURL: "portal/payment.html"
+    paymentURL:
+      "portal/payment.html"
 
   },
 
@@ -921,6 +943,7 @@ window.ACFPTO_CONFIG = {
   =================================================== */
 
   pages: {
+
 
     home: {
 
@@ -1164,11 +1187,15 @@ window.ACFPTO_CONFIG = {
 
   /* ===================================================
      23. HOME PAGE DISPLAY SETTINGS
+
+     THEME B
+     Important Dates — Style A
   =================================================== */
 
   homeDisplay: {
 
     theme: "B",
+
 
     importantDates: {
 
@@ -1176,7 +1203,9 @@ window.ACFPTO_CONFIG = {
 
       title: "Important Dates",
 
-      periodLabel: "January – March 2027",
+      periodLabel: "",
+
+      showPeriodLabel: false,
 
       earlyLabel: "Early Bird",
 
@@ -1195,6 +1224,7 @@ window.ACFPTO_CONFIG = {
 
     },
 
+
     callForAbstracts: {
 
       layout: "academic-editorial",
@@ -1206,6 +1236,7 @@ window.ACFPTO_CONFIG = {
       showGuidelinesButton: true
 
     },
+
 
     speakers: {
 
