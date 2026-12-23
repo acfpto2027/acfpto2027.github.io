@@ -9,6 +9,7 @@
    Full year in every date
    Mobile responsive
    Original mathematical animation retained
+   Additional invited speakers announcement
 
    Requires:
    config.js, layout.js, style.css, theme.css
@@ -601,6 +602,22 @@
 
 
       /* ================================================
+         ADDITIONAL INVITED SPEAKERS ANNOUNCEMENT
+      ================================================= */
+
+      #speakers .home-speakers-note {
+        margin: 22px 0 0;
+        padding: 14px 16px;
+        border-left: 3px solid #ddb56b;
+        background: #f5f2eb;
+        color: #80591e;
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1.6;
+      }
+
+
+      /* ================================================
          TABLET RESPONSIVE
       ================================================= */
 
@@ -812,7 +829,6 @@
 
     if (!logo) return;
 
-
     function showFallback() {
 
       logo.hidden = true;
@@ -827,7 +843,6 @@
       }
 
     }
-
 
     function showLogo() {
 
@@ -844,7 +859,6 @@
 
     }
 
-
     const logoURL = safeURL(conference.logo);
 
     if (
@@ -860,9 +874,7 @@
     logo.alt = [
 
       conference.shortName,
-
       conference.theme,
-
       conference.themeSubtitle
 
     ].filter(Boolean).join(" — ");
@@ -925,12 +937,13 @@
     );
 
     setText("venueName", venue.name || "");
-
     setText("venueAddress", venue.address || "");
-
     setText("destinationName", venue.city || "");
 
-    setText("conferenceTheme", conference.theme || "");
+    setText(
+      "conferenceTheme",
+      conference.theme || ""
+    );
 
     setText(
       "conferenceThemeSubtitle",
@@ -972,15 +985,12 @@
 
     }
 
-
     const url = new URL(
       "https://calendar.google.com/calendar/render"
     );
 
     url.searchParams.set("action", "TEMPLATE");
-
     url.searchParams.set("text", calendar.title);
-
     url.searchParams.set("dates", calendar.dates);
 
     if (calendar.location) {
@@ -996,9 +1006,7 @@
     }
 
     link.href = url.href;
-
     link.target = "_blank";
-
     link.rel = "noopener noreferrer";
 
     link.removeAttribute("download");
@@ -1035,7 +1043,6 @@
 
     contours.replaceChildren();
 
-
     for (let i = 0; i < 38; i++) {
 
       const ellipse = document.createElementNS(
@@ -1044,19 +1051,14 @@
       );
 
       const cx = 405 + i * 1.9;
-
       const cy = 320 - i * 0.8;
 
       const rx = 20 + i * 10;
-
       const ry = rx * 0.56;
 
       ellipse.setAttribute("cx", cx);
-
       ellipse.setAttribute("cy", cy);
-
       ellipse.setAttribute("rx", rx);
-
       ellipse.setAttribute("ry", ry);
 
       ellipse.setAttribute(
@@ -1092,11 +1094,9 @@
      08. IMPORTANT DATES
 
      FINAL STYLE A
-
      Activity | Early Bird | Regular
 
      All dates include the year.
-     No redundant period label.
   =================================================== */
 
   function renderImportantDates() {
@@ -1114,13 +1114,10 @@
 
     section.hidden = false;
 
-
     const schedule = CONFIG.schedule || {};
-
     const settings = DISPLAY.importantDates || {};
 
     const early = schedule.early;
-
     const regular = schedule.regular;
 
 
@@ -1167,9 +1164,6 @@
       title.id = "homeDatesTitle";
 
       heading.replaceChildren(title);
-
-
-      /* Display period only if explicitly enabled */
 
       if (
         settings.showPeriodLabel !== false &&
@@ -1222,7 +1216,6 @@
     }
 
     panel.classList.add("home-dates-panel");
-
     panel.replaceChildren();
 
 
@@ -1243,9 +1236,7 @@
     colgroup.append(
 
       createNode("col"),
-
       createNode("col"),
-
       createNode("col")
 
     );
@@ -1256,7 +1247,6 @@
     /* Table headings */
 
     const thead = createNode("thead");
-
     const headerRow = createNode("tr");
 
     const activityHeading = createNode(
@@ -1294,15 +1284,12 @@
     headerRow.append(
 
       activityHeading,
-
       earlyHeading,
-
       regularHeading
 
     );
 
     thead.appendChild(headerRow);
-
     table.appendChild(thead);
 
 
@@ -1340,9 +1327,6 @@
           )
 
       },
-
-
-      /* Acceptance notification */
 
       {
 
@@ -1411,13 +1395,9 @@
       );
 
       row.append(
-
         activity,
-
         earlyDate,
-
         regularDate
-
       );
 
       tbody.appendChild(row);
@@ -1425,7 +1405,6 @@
     });
 
     table.appendChild(tbody);
-
     panel.appendChild(table);
 
 
@@ -1496,11 +1475,8 @@
 
     section.hidden = false;
 
-
     const config = CONFIG.callForAbstracts || {};
-
     const submission = CONFIG.submission || {};
-
     const settings = DISPLAY.callForAbstracts || {};
 
     const container =
@@ -1510,7 +1486,6 @@
     if (!container) return;
 
     container.classList.add("home-call-layout");
-
     container.replaceChildren();
 
 
@@ -1554,11 +1529,8 @@
       config.opensOn;
 
     const openingDate = openingISO
-
       ? new Date(openingISO + "T00:00:00Z")
-
       : null;
-
 
     if (
       settings.showOpeningDate !== false &&
@@ -1748,7 +1720,6 @@
       templateCopy.append(
 
         templateTitle,
-
         templateDescription
 
       );
@@ -1756,7 +1727,6 @@
       templateMain.append(
 
         iconWrap,
-
         templateCopy
 
       );
@@ -1767,9 +1737,7 @@
       );
 
       templateButton.href = templateURL;
-
       templateButton.target = "_blank";
-
       templateButton.rel = "noopener noreferrer";
 
       const buttonText = createNode(
@@ -1782,7 +1750,6 @@
       templateButton.append(
 
         buttonText,
-
         createArrow()
 
       );
@@ -1790,7 +1757,6 @@
       templateCard.append(
 
         templateMain,
-
         templateButton
 
       );
@@ -1803,11 +1769,8 @@
     /* Conference topics */
 
     const topics = Array.isArray(CONFIG.topics)
-
       ? CONFIG.topics.filter(Boolean)
-
       : [];
-
 
     if (topics.length > 0) {
 
@@ -1850,9 +1813,7 @@
       topicsSection.append(
 
         topicsHeading,
-
         topicsList,
-
         topicStatus
 
       );
@@ -1995,17 +1956,13 @@
 
     }
 
-
     QUICK_ACCESS.forEach(item => {
 
       const link = createPageLink(
 
         "",
-
         item.page,
-
         item.href,
-
         "explore-item"
 
       );
@@ -2074,9 +2031,7 @@
     ]
 
       .filter(Boolean)
-
       .map(safeURL)
-
       .filter(Boolean);
 
     return [...new Set(sources)];
@@ -2135,9 +2090,7 @@
     );
 
     image.alt = speaker.name;
-
     image.loading = "eager";
-
     image.decoding = "async";
 
     let currentSource = 0;
@@ -2182,6 +2135,7 @@
      13. PLENARY SPEAKERS
 
      Display only two Plenary Speakers on Home.
+     Additional invited speakers announcement.
   =================================================== */
 
   function renderSpeakers() {
@@ -2191,7 +2145,6 @@
     if (!grid) return;
 
     grid.replaceChildren();
-
 
     const speakers = Array.isArray(CONFIG.speakers)
 
@@ -2226,7 +2179,6 @@
 
     const section = getElement("speakers");
 
-
     if (section) {
 
       const heading = section.querySelector("h2");
@@ -2258,6 +2210,8 @@
     }
 
 
+    /* Plenary speaker cards */
+
     plenarySpeakers.slice(0, 2).forEach(speaker => {
 
       const card = createNode(
@@ -2282,7 +2236,6 @@
 
       );
 
-
       if (speaker.affiliation) {
 
         info.appendChild(
@@ -2296,7 +2249,6 @@
         );
 
       }
-
 
       if (speaker.country) {
 
@@ -2317,6 +2269,31 @@
       grid.appendChild(card);
 
     });
+
+
+    /* ================================================
+       NEW: ADDITIONAL INVITED SPEAKERS ANNOUNCEMENT
+    ================================================= */
+
+    let note = getElement("homeMoreInvitedSpeakers");
+
+    if (!note) {
+
+      note = createNode(
+        "p",
+        "home-speakers-note"
+      );
+
+      note.id = "homeMoreInvitedSpeakers";
+
+      grid.after(note);
+
+    }
+
+    note.textContent =
+      "More invited speakers to be announced.";
+
+    note.hidden = grid.children.length === 0;
 
 
     setVisible(
@@ -2349,7 +2326,6 @@
 
         : [];
 
-
     if (
       !featureEnabled("showAnnouncements") ||
       !announcements.length
@@ -2359,7 +2335,6 @@
       return;
 
     }
-
 
     announcements.slice(0, 3).forEach(item => {
 
@@ -2384,7 +2359,6 @@
 
       const href = safeURL(item.href);
 
-
       if (href) {
 
         const link = createNode(
@@ -2408,7 +2382,6 @@
       list.appendChild(row);
 
     });
-
 
     setVisible(
       "announcements",
@@ -2450,13 +2423,11 @@
 
     const href = safeURL(publication.href);
 
-
     if (link) {
 
       if (href) {
 
         link.href = href;
-
         link.hidden = false;
 
       } else {
@@ -2483,7 +2454,6 @@
       featureEnabled("showVenue")
     );
 
-
     const mapLink =
 
       getElement("venueMapLink") ||
@@ -2493,17 +2463,13 @@
 
     const mapURL = safeURL(venue.mapURL);
 
-
     if (mapLink) {
 
       if (mapURL) {
 
         mapLink.href = mapURL;
-
         mapLink.target = "_blank";
-
         mapLink.rel = "noopener noreferrer";
-
         mapLink.hidden = false;
 
       } else {
@@ -2513,7 +2479,6 @@
       }
 
     }
-
 
     const visual = document.querySelector(
       ".venue-visual"
@@ -2544,7 +2509,6 @@
     const sources = [...new Set(imageSources)];
 
     if (!sources.length) return;
-
 
     const image = new Image();
 
@@ -2595,11 +2559,8 @@
   function renderOrganizations({
 
     sectionId,
-
     gridId,
-
     data,
-
     feature
 
   }) {
@@ -2610,13 +2571,9 @@
 
     grid.replaceChildren();
 
-
     const organizations = Array.isArray(data)
-
       ? data
-
       : [];
-
 
     if (
       !featureEnabled(feature) ||
@@ -2628,7 +2585,6 @@
 
     }
 
-
     organizations.forEach(item => {
 
       if (!item || !item.name) return;
@@ -2636,7 +2592,6 @@
       const logoURL = safeURL(item.logo);
 
       if (!logoURL) return;
-
 
       const card = createNode(
         "div",
@@ -2648,7 +2603,6 @@
       image.alt = item.name;
 
       image.loading = "lazy";
-
 
       image.addEventListener("error", () => {
 
@@ -2662,7 +2616,6 @@
 
       });
 
-
       const name = createNode(
         "p",
         "",
@@ -2671,15 +2624,12 @@
 
       const website = safeURL(item.website);
 
-
       if (website) {
 
         const link = createNode("a");
 
         link.href = website;
-
         link.target = "_blank";
-
         link.rel = "noopener noreferrer";
 
         link.setAttribute(
@@ -2697,7 +2647,6 @@
 
       }
 
-
       card.appendChild(name);
 
       grid.appendChild(card);
@@ -2705,7 +2654,6 @@
       image.src = logoURL;
 
     });
-
 
     setVisible(
       sectionId,
