@@ -325,6 +325,37 @@
     }
 
     /* =====================================
+       ADDITIONAL INVITED SPEAKERS
+       NEW ANNOUNCEMENT
+    ===================================== */
+
+    .sp-more-speakers {
+      margin-top: 30px;
+      padding: 30px 25px;
+      background: #f4efe4;
+      border: 1px solid var(--sp-border);
+      border-top: 3px solid var(--sp-gold);
+      text-align: center;
+    }
+
+    .sp-more-speakers h3 {
+      color: var(--sp-navy);
+      font-family: inherit;
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 750;
+      line-height: 1.4;
+      margin: 0 0 10px;
+    }
+
+    .sp-more-speakers p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--sp-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* =====================================
        CONFERENCE PROGRAMME
     ===================================== */
 
@@ -476,6 +507,19 @@
         font-size: 12px;
       }
 
+      .sp-more-speakers {
+        margin-top: 22px;
+        padding: 24px 16px;
+      }
+
+      .sp-more-speakers h3 {
+        font-size: 18px;
+      }
+
+      .sp-more-speakers p {
+        font-size: 13px;
+      }
+
       .sp-bottom {
         flex-direction: column;
         align-items: flex-start;
@@ -490,9 +534,7 @@
     @media (prefers-reduced-motion: reduce) {
 
       .sp-photo img {
-
         transition: none;
-
       }
 
     }
@@ -590,6 +632,21 @@
         <div class="sp-invited-grid"
              id="invitedSpeakers"></div>
 
+        <!-- ADDITIONAL SPEAKERS ANNOUNCEMENT -->
+
+        <div class="sp-more-speakers">
+
+          <h3>
+            More Invited Speakers to Be Announced
+          </h3>
+
+          <p>
+            Additional invited speakers will be announced
+            in due course. Please stay tuned for further updates.
+          </p>
+
+        </div>
+
       </section>
 
       <!-- PROGRAMME LINK -->
@@ -640,9 +697,6 @@
 
     /* =====================================
        VERIFIED PHOTO OVERRIDE
-
-       Replace the problematic automatic
-       thumbnail URL for Boris Mordukhovich.
     ===================================== */
 
     const BORIS_PHOTO_SOURCES = [
