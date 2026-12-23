@@ -1,370 +1,519 @@
 
-/* =========================================
+/* =====================================================
    ACFPTO 2027
    HOME PAGE CONTROLLER
-   REFINED GOLD EDITION
-========================================= */
+
+   Requires:
+   - config.js
+   - layout.js
+   - style.css
+   - theme.css
+
+   Theme B
+===================================================== */
 
 (() => {
 
   "use strict";
 
-  const CONFIG = window.ACFPTO_CONFIG;
-  const LAYOUT = window.ACFPTO_LAYOUT;
+  /* ===================================================
+     01. CONFIGURATION
+  =================================================== */
 
-  if (!CONFIG || !LAYOUT) {
-    console.error("ACFPTO configuration or layout was not loaded.");
+  const CONFIG = window.ACFPTO_CONFIG;
+
+  if (!CONFIG) {
+
+    console.error("ACFPTO configuration was not loaded.");
+
     return;
+
   }
 
   const FEATURES = CONFIG.features || {};
+
   const SVG_NS = "http://www.w3.org/2000/svg";
 
+  const getLayout = () => window.ACFPTO_LAYOUT || {};
 
-  /* =======================================
-     01. HELPER FUNCTIONS
-  ======================================== */
+
+  /* ===================================================
+     02. HELPER FUNCTIONS
+  =================================================== */
 
   function getElement(id) {
+
     return document.getElementById(id);
+
   }
 
+
   function setText(id, value) {
+
     const element = getElement(id);
 
     if (element && value !== undefined) {
+
       element.textContent = value ?? "";
+
     }
+
   }
 
+
   function setVisible(id, visible) {
+
     const element = getElement(id);
 
     if (element) {
+
       element.hidden = !visible;
-      element.style.display = visible ? "" : "none";
+
     }
+
   }
 
+
   function featureEnabled(name) {
+
     return FEATURES[name] !== false;
+
   }
+
+
+  function siteURL(path = "") {
+
+    const layout = getLayout();
+
+    if (typeof layout.siteURL === "function") {
+
+      return layout.siteURL(path);
+
+    }
+
+    return new URL(path, window.location.href).href;
+
+  }
+
 
   function safeURL(value) {
 
-    if (!value) return null;
+    if (!value) {
+
+      return null;
+
+    }
 
     try {
 
-      const url = new URL(value, LAYOUT.siteURL());
+      const url = new URL(value, siteURL());
 
       if (
         url.protocol !== "https:" &&
         url.protocol !== "http:"
       ) {
+
         return null;
+
       }
 
       return url.href;
 
     } catch {
+
       return null;
+
     }
 
   }
+
 
   function createNode(tag, className, content) {
 
     const element = document.createElement(tag);
 
     if (className) {
+
       element.className = className;
+
     }
 
     if (content !== undefined) {
+
       element.textContent = content;
+
     }
 
     return element;
 
   }
 
+
   function createArrow() {
 
     const wrapper = createNode("span");
 
-    wrapper.innerHTML = LAYOUT.icons?.arrow || `
-      <svg width="17"
-           height="17"
-           viewBox="0 0 24 24"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="2"
-           aria-hidden="true">
-        <path d="M5 12h14m-6-6 6 6-6 6"/>
-      </svg>
-    `;
+    const layout = getLayout();
+
+    wrapper.innerHTML =
+
+      layout.icons?.arrow ||
+
+      `<svg viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+         <path d="M4 12h15M13 6l6 6-6 6"></path>
+
+       </svg>`;
 
     return wrapper.firstElementChild;
 
   }
 
 
-  /* =======================================
-     02. CONFERENCE LOGO
-  ======================================== */
+  /* ===================================================
+     03. CONFERENCE LOGO
+
+     Keep the original Theme B hero.
+  =================================================== */
 
   function renderConferenceLogo() {
 
     const conference = CONFIG.conference || {};
 
-    const image = getElement("conferenceLogo");
+    const logo = getElement("conferenceLogo");
 
-    const wrapper = document.querySelector(
+    const logoWrap = document.querySelector(
+
       ".conference-logo-wrap"
+
     );
 
-    const heading = document.querySelector(
+    const fallbackHeading = document.querySelector(
+
       ".hero-copy h1"
-    );
 
-    if (!image || !wrapper) return;
+    );
 
 
     function showFallback() {
 
-      wrapper.hidden = true;
-      wrapper.style.display = "none";
+      if (logo) {
 
-      if (heading) {
-        heading.classList.remove("sr-only");
+        logo.hidden = true;
+
       }
+
+      if (logoWrap) {
+
+        logoWrap.hidden = true;
+
+      }
+
+      if (fallbackHeading) {
+
+        fallbackHeading.hidden = false;
+
+      }
+
+    }
+
+
+    if (!logo) {
+
+      return;
+
+    }
+
+
+    if (
+      !featureEnabled("showConferenceLogo") ||
+      !conference.logo
+    ) {
+
+      showFallback();
+
+      return;
 
     }
 
 
     const logoURL = safeURL(conference.logo);
 
-    if (
-      !featureEnabled("showConferenceLogo") ||
-      !logoURL
-    ) {
+    if (!logoURL) {
+
       showFallback();
+
       return;
+
     }
 
 
-    wrapper.hidden = false;
-    wrapper.style.display = "";
+    logo.alt = [
 
-    if (heading) {
-      heading.classList.add("sr-only");
-
-      heading.textContent =
-        conference.fullName ||
-        "ACFPTO 2027";
-    }
-
-
-    image.alt = [
       conference.shortName,
+
       conference.theme,
+
       conference.themeSubtitle
+
     ].filter(Boolean).join(" — ");
 
 
-    image.onerror = showFallback;
+    function showLogo() {
 
-    image.onload = () => {
+      logo.hidden = false;
 
-      wrapper.hidden = false;
-      wrapper.style.display = "";
+      if (logoWrap) {
 
-      if (heading) {
-        heading.classList.add("sr-only");
+        logoWrap.hidden = false;
+
       }
 
-    };
+      if (fallbackHeading) {
+
+        fallbackHeading.hidden = true;
+
+      }
+
+    }
 
 
-    if (image.src !== logoURL) {
-      image.src = logoURL;
-    } else if (
-      image.complete &&
-      image.naturalWidth === 0
-    ) {
-      showFallback();
+    logo.addEventListener("load", showLogo, {
+
+      once: true
+
+    });
+
+
+    logo.addEventListener("error", showFallback, {
+
+      once: true
+
+    });
+
+
+    logo.loading = "eager";
+
+
+    if (logo.src !== logoURL) {
+
+      logo.src = logoURL;
+
+    } else if (logo.complete) {
+
+      if (logo.naturalWidth > 0) {
+
+        showLogo();
+
+      } else {
+
+        showFallback();
+
+      }
+
     }
 
   }
 
 
-  /* =======================================
-     03. CONFERENCE INFORMATION
-  ======================================== */
+  /* ===================================================
+     04. CONFERENCE INFORMATION
+  =================================================== */
 
   function renderConferenceInformation() {
 
     const conference = CONFIG.conference || {};
+
     const venue = CONFIG.venue || {};
 
-    if (conference.dateLabel) {
 
-      setText(
-        "conferenceDate",
-        conference.dateLabel
-      );
+    setText(
 
-    }
+      "conferenceDate",
+
+      conference.dateLabel || ""
+
+    );
 
 
-    if (conference.description) {
+    setText(
 
-      setText(
-        "conferenceDescription",
-        conference.description
-      );
+      "conferenceDescription",
 
-    }
+      conference.description || ""
+
+    );
 
 
     const location = [
+
       venue.name,
+
       venue.city,
+
       venue.country
+
     ].filter(Boolean).join(", ");
 
 
-    if (location) {
+    setText(
 
-      setText(
-        "conferenceLocation",
-        location
-      );
+      "conferenceLocation",
+
+      location
+
+    );
+
+
+    setText(
+
+      "venueName",
+
+      venue.name || ""
+
+    );
+
+
+    setText(
+
+      "venueAddress",
+
+      venue.address || ""
+
+    );
+
+
+    setText(
+
+      "destinationName",
+
+      venue.city || ""
+
+    );
+
+
+    setText(
+
+      "conferenceTheme",
+
+      conference.theme || ""
+
+    );
+
+
+    setText(
+
+      "conferenceThemeSubtitle",
+
+      conference.themeSubtitle || ""
+
+    );
+
+
+    if (conference.shortName && conference.title) {
+
+      document.title =
+
+        conference.shortName + " | " + conference.title;
 
     }
-
-
-    setText("venueName", venue.name || "");
-
-    setText("venueAddress", venue.address || "");
-
-    setText("destinationName", venue.city || "");
 
   }
 
 
-  /* =======================================
-     04. GOOGLE CALENDAR
-  ======================================== */
+  /* ===================================================
+     05. GOOGLE CALENDAR
 
-  function getCalendarDates() {
-
-    const conference = CONFIG.conference || {};
-    const calendar = CONFIG.calendar || {};
-
-    const start = conference.startDate;
-    const end = conference.endDate;
-
-    const datePattern =
-      /^\d{4}-\d{2}-\d{2}$/;
-
-    if (
-      !datePattern.test(start || "") ||
-      !datePattern.test(end || "")
-    ) {
-      return calendar.dates || "";
-    }
-
-    const startDate = new Date(
-      start + "T00:00:00Z"
-    );
-
-    const endDate = new Date(
-      end + "T00:00:00Z"
-    );
-
-    if (
-      Number.isNaN(startDate.getTime()) ||
-      Number.isNaN(endDate.getTime()) ||
-      startDate > endDate
-    ) {
-      return calendar.dates || "";
-    }
-
-
-    // Google Calendar uses an exclusive
-    // ending date for all-day events.
-
-    endDate.setUTCDate(
-      endDate.getUTCDate() + 1
-    );
-
-    const formatDate = date =>
-      date.toISOString()
-        .slice(0, 10)
-        .replace(/-/g, "");
-
-    return (
-      formatDate(startDate) +
-      "/" +
-      formatDate(endDate)
-    );
-
-  }
-
+     Opens Google Calendar directly.
+     No .ics file download.
+  =================================================== */
 
   function renderGoogleCalendar() {
 
     const link =
+
       getElement("calendarLink") ||
+
       document.querySelector(".calendar-link");
 
-    if (!link) return;
+
+    if (!link) {
+
+      return;
+
+    }
 
 
     const calendar = CONFIG.calendar || {};
-    const conference = CONFIG.conference || {};
 
-    const dates = getCalendarDates();
 
     if (
+
       !featureEnabled("showGoogleCalendar") ||
-      !dates
+
+      !calendar.title ||
+
+      !calendar.dates
+
     ) {
+
       link.hidden = true;
-      link.style.display = "none";
+
       return;
+
     }
 
 
     const url = new URL(
+
       "https://calendar.google.com/calendar/render"
+
     );
 
+
     url.searchParams.set(
+
       "action",
+
       "TEMPLATE"
+
     );
 
+
     url.searchParams.set(
+
       "text",
-      calendar.title ||
-      conference.fullName ||
-      "ACFPTO 2027"
+
+      calendar.title
+
     );
 
+
     url.searchParams.set(
+
       "dates",
-      dates
+
+      calendar.dates
+
     );
 
 
     if (calendar.location) {
 
       url.searchParams.set(
+
         "location",
+
         calendar.location
+
       );
 
     }
@@ -373,199 +522,239 @@
     if (calendar.details) {
 
       url.searchParams.set(
+
         "details",
+
         calendar.details
+
       );
 
     }
 
 
-    url.searchParams.set(
-      "ctz",
-      calendar.timezone ||
-      conference.timezone ||
-      "Asia/Bangkok"
-    );
+    if (calendar.timezone) {
+
+      url.searchParams.set(
+
+        "ctz",
+
+        calendar.timezone
+
+      );
+
+    }
 
 
     link.href = url.href;
+
     link.target = "_blank";
+
     link.rel = "noopener noreferrer";
 
+    link.removeAttribute("download");
+
     link.hidden = false;
-    link.style.display = "";
 
   }
 
 
-  /* =======================================
-     05. ORIGINAL MATHEMATICAL GRAPHIC
+  /* ===================================================
+     06. ORIGINAL MATHEMATICAL GRAPHIC
 
-     Original 38 ellipses retained.
-     Gold contours enhanced for visibility.
-  ======================================== */
+     Preserve the original 38 contour ellipses.
+
+     The existing iteration path and animations
+     in index.html and CSS remain unchanged.
+  =================================================== */
 
   function renderMathematicalGraphic() {
 
-    const contours =
-      getElement("originalContours");
+    const contours = getElement("originalContours");
 
-    const heroVisual =
-      document.querySelector(".hero-visual");
 
-    const enabled =
-      featureEnabled("showMathematicalGraphic");
+    const heroVisual = document.querySelector(
+
+      ".hero-visual"
+
+    );
 
 
     if (heroVisual) {
 
-      heroVisual.hidden = !enabled;
+      heroVisual.hidden =
 
-      heroVisual.style.display =
-        enabled ? "" : "none";
+        !featureEnabled("showMathematicalGraphic");
 
     }
 
-    if (!contours || !enabled) return;
+
+    if (
+
+      !contours ||
+
+      !featureEnabled("showMathematicalGraphic")
+
+    ) {
+
+      return;
+
+    }
 
 
     contours.replaceChildren();
 
-    const fragment =
-      document.createDocumentFragment();
 
-
-    for (let i = 37; i >= 0; i--) {
+    for (let i = 0; i < 38; i++) {
 
       const ellipse = document.createElementNS(
+
         SVG_NS,
+
         "ellipse"
+
       );
 
 
-      // Original contour geometry
-
       const cx = 405 + i * 1.9;
+
       const cy = 320 - i * 0.8;
 
       const rx = 20 + i * 10;
+
       const ry = rx * 0.56;
 
 
       ellipse.setAttribute("cx", cx);
+
       ellipse.setAttribute("cy", cy);
 
       ellipse.setAttribute("rx", rx);
+
       ellipse.setAttribute("ry", ry);
 
 
       ellipse.setAttribute(
+
         "transform",
+
         "rotate(-24 405 320)"
+
       );
 
+
       ellipse.setAttribute(
+
         "fill",
+
         "none"
+
       );
 
 
-      // Original red highlight and gold contours
-
       ellipse.setAttribute(
+
         "stroke",
-        i === 8
-          ? "#ff5651"
-          : "#ffd34a"
+
+        i === 8 ? "#ff5651" : "#ffd34a"
+
       );
 
+
       ellipse.setAttribute(
+
         "stroke-width",
-        i === 8
-          ? "3"
-          : "1.3"
+
+        i === 8 ? "3" : "1.15"
+
       );
 
-
-      const opacity = Math.min(
-        1,
-        1 - i * 0.021 + 0.12
-      );
 
       ellipse.setAttribute(
+
         "opacity",
-        opacity.toFixed(3)
+
+        1 - i * 0.021
+
       );
 
 
-      fragment.appendChild(ellipse);
+      contours.appendChild(ellipse);
 
     }
-
-
-    contours.appendChild(fragment);
 
   }
 
 
-  /* =======================================
-     06. IMPORTANT DATES
-  ======================================== */
+  /* ===================================================
+     07. IMPORTANT DATES
+  =================================================== */
 
   function renderImportantDates() {
 
     const dates = CONFIG.dates || {};
-    const submission = CONFIG.submission || {};
-    const registration = CONFIG.registration || {};
 
 
     setText(
+
       "abstractDeadline",
-      submission.deadline ||
-      dates.abstract ||
-      "To be announced"
+
+      dates.abstract || "To be announced"
+
     );
 
 
     setText(
+
       "acceptanceDeadline",
-      submission.acceptanceDate ||
-      dates.acceptance ||
-      "To be announced"
+
+      dates.acceptance || "To be announced"
+
     );
 
 
     setText(
+
       "registrationDeadline",
-      registration.regularDeadline ||
-      dates.registration ||
-      "To be announced"
+
+      dates.registration || "To be announced"
+
     );
 
 
     setVisible(
+
       "dates",
+
       featureEnabled("showImportantDates")
+
     );
 
   }
 
 
-  /* =======================================
-     07. CALL FOR ABSTRACTS
-  ======================================== */
+  /* ===================================================
+     08. CALL FOR ABSTRACTS
+  =================================================== */
 
   function renderCallForAbstracts() {
 
     setVisible(
+
       "call-for-abstracts",
+
       featureEnabled("showCallForAbstracts")
+
     );
 
-    const topicsList =
-      getElement("topicsList");
 
-    if (!topicsList) return;
+    const topicsList = getElement("topicsList");
+
+
+    if (!topicsList) {
+
+      return;
+
+    }
 
 
     const topics = Array.isArray(CONFIG.topics)
@@ -581,10 +770,15 @@
     topics.forEach(topic => {
 
       const item = createNode(
+
         "li",
+
         "",
+
         topic
+
       );
+
 
       topicsList.appendChild(item);
 
@@ -592,134 +786,255 @@
 
 
     setVisible(
+
       "topicStatus",
+
       CONFIG.topicsConfirmed !== true
+
     );
 
 
     setVisible(
+
       "conference-topics",
+
       topics.length > 0
+
     );
+
+
+    const submission = CONFIG.submission || {};
+
+    const registration = CONFIG.registration || {};
+
+
+    const submissionStatus = getElement(
+
+      "submissionStatus"
+
+    );
+
+
+    if (submissionStatus) {
+
+      submissionStatus.textContent =
+
+        submission.isOpen
+
+          ? "Abstract Submission Open"
+
+          : "Opening Soon";
+
+    }
+
+
+    const registrationStatus = getElement(
+
+      "registrationStatus"
+
+    );
+
+
+    if (registrationStatus) {
+
+      registrationStatus.textContent =
+
+        registration.isOpen
+
+          ? "Registration Open"
+
+          : "Opening Soon";
+
+    }
 
   }
 
 
-  /* =======================================
-     08. QUICK ACCESS ICONS
-  ======================================== */
+  /* ===================================================
+     09. QUICK ACCESS ICONS
+  =================================================== */
 
   const QUICK_ICONS = {
 
     programme: `
+
       <rect x="3" y="5"
-            width="18" height="16" rx="2"/>
+            width="18"
+            height="16"
+            rx="2"/>
+
       <path d="M7 2v6M17 2v6M3 10h18
                M7 14h3M14 14h3"/>
+
     `,
 
+
     speakers: `
+
       <rect x="9" y="2"
-            width="6" height="13" rx="3"/>
+            width="6"
+            height="13"
+            rx="3"/>
+
       <path d="M5 10v2
                a7 7 0 0 0 14 0v-2
                M12 19v3
                M8 22h8"/>
+
     `,
 
+
     registration: `
-      <circle cx="9" cy="7" r="4"/>
+
+      <circle cx="9" cy="7"
+              r="4"/>
+
       <path d="M2 21v-3
                a7 7 0 0 1 14 0v3
                M19 8v8
                M15 12h8"/>
+
     `,
 
+
     submission: `
+
       <path d="M5 2h9l5 5v15H5z
                M14 2v6h5
                M8 13h8
                M8 17h8"/>
+
     `,
 
+
     committee: `
-      <circle cx="9" cy="7" r="3"/>
+
+      <circle cx="9" cy="7"
+              r="3"/>
+
       <path d="M2 21v-3
                a7 7 0 0 1 14 0v3
                M17 4a3 3 0 0 1 0 6
                M18 14q4 1 4 5v2"/>
+
     `,
 
+
     venue: `
+
       <path d="M12 22Q4 13 4 9
                a8 8 0 1 1 16 0
                Q20 13 12 22Z"/>
-      <circle cx="12" cy="9" r="3"/>
+
+      <circle cx="12" cy="9"
+              r="3"/>
+
     `
 
   };
 
 
-  /* =======================================
-     09. QUICK ACCESS CONFIGURATION
-  ======================================== */
+  /* ===================================================
+     10. QUICK ACCESS CONFIGURATION
+  =================================================== */
 
   const QUICK_ACCESS = [
 
     {
+
       title: "Programme",
+
       href: "programme.html",
+
       page: "programme",
+
       icon: "programme"
+
     },
 
+
     {
-      title: "Invited Speakers",
+
+      title: "Conference Speakers",
+
       href: "speakers.html",
+
       page: "speakers",
+
       icon: "speakers"
+
     },
 
+
     {
+
       title: "Registration",
+
       href: "registration.html",
+
       page: "registration",
+
       icon: "registration"
+
     },
 
+
     {
+
       title: "Call for Abstracts",
+
       href: "submission.html",
-      page: null,
+
+      page: "submission",
+
       icon: "submission"
+
     },
 
+
     {
+
       title: "Organizing Committee",
+
       href: "committee.html",
+
       page: "committee",
+
       icon: "committee"
+
     },
 
+
     {
-      title: "Venue & Accommodation",
+
+      title: "Venue & Travel",
+
       href: "venue.html",
-      page: null,
+
+      page: "venue",
+
       icon: "venue"
+
     }
 
   ];
 
 
-  /* =======================================
-     10. RENDER QUICK ACCESS
-  ======================================== */
+  /* ===================================================
+     11. RENDER QUICK ACCESS
+  =================================================== */
 
   function renderQuickAccess() {
 
     const grid = getElement("exploreGrid");
 
-    if (!grid) return;
+
+    if (!grid) {
+
+      return;
+
+    }
+
 
     grid.replaceChildren();
 
@@ -727,6 +1042,7 @@
     if (!featureEnabled("showQuickAccess")) {
 
       setVisible("explore", false);
+
       return;
 
     }
@@ -735,46 +1051,75 @@
     QUICK_ACCESS.forEach(item => {
 
       const link = createNode(
+
         "a",
+
         "explore-item"
+
       );
 
-      link.href = LAYOUT.siteURL(item.href);
+
+      link.href = siteURL(
+
+        CONFIG.pages?.[item.page]?.href ||
+
+        item.href
+
+      );
 
 
-      if (item.page) {
-        link.dataset.page = item.page;
-      }
+      link.dataset.page = item.page;
 
 
       const icon = createNode(
+
         "div",
+
         "explore-icon"
+
       );
 
+
       icon.innerHTML = `
+
         <svg viewBox="0 0 24 24"
              aria-hidden="true">
+
           ${QUICK_ICONS[item.icon] || ""}
+
         </svg>
+
       `;
 
 
       const bottom = createNode(
+
         "div",
+
         "explore-bottom"
+
       );
+
 
       const name = createNode(
+
         "span",
+
         "explore-name",
+
         item.title
+
       );
 
+
       const arrow = createNode(
+
         "span",
+
         "explore-arrow"
+
       );
+
 
       arrow.appendChild(createArrow());
 
@@ -793,92 +1138,660 @@
   }
 
 
-  /* =======================================
-     11. INVITED SPEAKERS
-  ======================================== */
+  /* ===================================================
+     12. HOME SPEAKER STYLES
+
+     Two featured plenary speakers only.
+     Scoped to the Home speaker grid.
+  =================================================== */
+
+  function installSpeakerStyles() {
+
+    if (getElement("homeSpeakerStyles")) {
+
+      return;
+
+    }
+
+
+    const style = document.createElement("style");
+
+    style.id = "homeSpeakerStyles";
+
+
+    style.textContent = `
+
+      #speakerGrid.home-plenary-grid {
+
+        display: grid;
+
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap: 24px;
+
+        width: 100%;
+
+      }
+
+
+      #speakerGrid.home-plenary-grid
+      .speaker-card {
+
+        display: grid;
+
+        grid-template-columns:
+          42% minmax(0, 1fr);
+
+        min-width: 0;
+
+        background: #ffffff;
+
+        border: 1px solid #e2ddd3;
+
+        border-top: 3px solid #ddb56b;
+
+        border-radius: 0;
+
+        overflow: hidden;
+
+      }
+
+
+      #speakerGrid
+      .home-speaker-photo-wrap {
+
+        position: relative;
+
+        min-height: 230px;
+
+        overflow: hidden;
+
+        background: #ebe8e1;
+
+      }
+
+
+      #speakerGrid
+      .home-speaker-photo-wrap
+      .speaker-photo {
+
+        display: block;
+
+        position: absolute;
+
+        inset: 0;
+
+        width: 100%;
+
+        height: 100%;
+
+        max-width: none;
+
+        object-fit: cover;
+
+        object-position: center 25%;
+
+        border-radius: 0;
+
+        opacity: 0;
+
+      }
+
+
+      #speakerGrid
+      .home-speaker-photo-wrap.is-loaded
+      .speaker-photo {
+
+        opacity: 1;
+
+      }
+
+
+      #speakerGrid
+      .home-speaker-placeholder {
+
+        position: absolute;
+
+        inset: 0;
+
+        display: grid;
+
+        place-items: center;
+
+        color: #a69b8c;
+
+        font-size: 35px;
+
+        font-weight: 700;
+
+      }
+
+
+      #speakerGrid
+      .home-speaker-photo-wrap.is-loaded
+      .home-speaker-placeholder {
+
+        visibility: hidden;
+
+      }
+
+
+      #speakerGrid.home-plenary-grid
+      .speaker-info {
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: flex-start;
+
+        min-width: 0;
+
+        padding: 24px;
+
+        text-align: left;
+
+      }
+
+
+      #speakerGrid
+      .speaker-name {
+
+        color: #101f3b;
+
+        font-family: inherit;
+
+        font-size: 22px;
+
+        font-weight: 750;
+
+        line-height: 1.4;
+
+        overflow-wrap: break-word;
+
+        margin: 0 0 10px;
+
+      }
+
+
+      #speakerGrid
+      .speaker-affiliation {
+
+        color: #465268;
+
+        font-size: 14px;
+
+        line-height: 1.65;
+
+        margin: 0 0 8px;
+
+      }
+
+
+      #speakerGrid
+      .speaker-country {
+
+        color: #916624;
+
+        font-size: 13px;
+
+        font-weight: 700;
+
+        line-height: 1.5;
+
+        margin: 0;
+
+      }
+
+
+      @media (max-width: 1000px) {
+
+        #speakerGrid.home-plenary-grid
+        .speaker-card {
+
+          display: flex;
+
+          flex-direction: column;
+
+        }
+
+
+        #speakerGrid
+        .home-speaker-photo-wrap {
+
+          aspect-ratio: 4 / 3.8;
+
+          min-height: 0;
+
+        }
+
+
+        #speakerGrid.home-plenary-grid
+        .speaker-info {
+
+          flex: 1;
+
+          justify-content: flex-start;
+
+          padding: 19px;
+
+        }
+
+      }
+
+
+      @media (max-width: 600px) {
+
+        #speakerGrid.home-plenary-grid {
+
+          gap: 12px;
+
+        }
+
+
+        #speakerGrid
+        .home-speaker-photo-wrap {
+
+          aspect-ratio: 4 / 4.5;
+
+        }
+
+
+        #speakerGrid.home-plenary-grid
+        .speaker-info {
+
+          padding: 15px 12px;
+
+        }
+
+
+        #speakerGrid
+        .speaker-name {
+
+          font-size: 16px;
+
+          line-height: 1.4;
+
+          margin-bottom: 8px;
+
+        }
+
+
+        #speakerGrid
+        .speaker-affiliation {
+
+          font-size: 12px;
+
+          line-height: 1.5;
+
+        }
+
+
+        #speakerGrid
+        .speaker-country {
+
+          font-size: 11px;
+
+          line-height: 1.5;
+
+        }
+
+      }
+
+
+      @media (max-width: 340px) {
+
+        #speakerGrid.home-plenary-grid {
+
+          grid-template-columns: 1fr;
+
+        }
+
+      }
+
+    `;
+
+
+    document.head.appendChild(style);
+
+  }
+
+
+  /* ===================================================
+     13. LOAD SPEAKER PHOTOS
+
+     Priority:
+     1. Local GitHub image
+     2. Configured image URL
+     3. Alternative image sources
+     4. Placeholder
+  =================================================== */
+
+  function getSpeakerPhotoSources(speaker) {
+
+    const sources = [
+
+      speaker.photoLocal,
+
+      speaker.photo,
+
+      ...(Array.isArray(speaker.photoURLs)
+
+        ? speaker.photoURLs
+
+        : [])
+
+    ]
+
+
+    .filter(Boolean)
+
+    .map(safeURL)
+
+    .filter(Boolean);
+
+
+    return [...new Set(sources)];
+
+  }
+
+
+  function createSpeakerPhoto(speaker) {
+
+    const wrapper = createNode(
+
+      "div",
+
+      "home-speaker-photo-wrap"
+
+    );
+
+
+    const words = String(speaker.name || "")
+
+      .replace(
+
+        /^(Assoc\.\s*Prof\.\s*Dr\.|Prof\.|Dr\.)\s*/i,
+
+        ""
+
+      )
+
+      .trim()
+
+      .split(/\s+/);
+
+    
+    const initials = words
+
+      .filter(Boolean)
+
+      .slice(0, 2)
+
+      .map(word => word.charAt(0))
+
+      .join("")
+
+      .toUpperCase();
+
+
+    const placeholder = createNode(
+
+      "div",
+
+      "home-speaker-placeholder",
+
+      initials
+
+    );
+
+
+    placeholder.setAttribute(
+
+      "aria-hidden",
+
+      "true"
+
+    );
+
+
+    wrapper.appendChild(placeholder);
+
+
+    const sources = getSpeakerPhotoSources(speaker);
+
+
+    if (!sources.length) {
+
+      return wrapper;
+
+    }
+
+
+    const image = createNode(
+
+      "img",
+
+      "speaker-photo"
+
+    );
+
+
+    image.alt = speaker.name;
+
+    image.loading = "eager";
+
+    image.decoding = "async";
+
+
+    let currentSource = 0;
+
+
+    image.addEventListener("load", function () {
+
+      wrapper.classList.add("is-loaded");
+
+    });
+
+
+    image.addEventListener("error", function () {
+
+      wrapper.classList.remove("is-loaded");
+
+
+      currentSource++;
+
+
+      if (currentSource < sources.length) {
+
+        image.src = sources[currentSource];
+
+      } else {
+
+        image.remove();
+
+      }
+
+    });
+
+
+    wrapper.appendChild(image);
+
+
+    image.src = sources[0];
+
+
+    return wrapper;
+
+  }
+
+
+  /* ===================================================
+     14. FEATURED PLENARY SPEAKERS
+
+     Show only plenary speakers on Home.
+     Full list remains on speakers.html.
+  =================================================== */
 
   function renderSpeakers() {
 
     const grid = getElement("speakerGrid");
 
-    if (!grid) return;
+
+    if (!grid) {
+
+      return;
+
+    }
+
 
     grid.replaceChildren();
 
 
-    const speakers = Array.isArray(CONFIG.speakers)
+    const allSpeakers = Array.isArray(CONFIG.speakers)
 
       ? CONFIG.speakers.filter(
+
           item => item && item.name
+
         )
 
       : [];
 
 
+    const plenarySpeakers = allSpeakers.filter(
+
+      speaker =>
+
+        String(speaker.type).toLowerCase() === "plenary"
+
+    );
+
+
     if (
+
       !featureEnabled("showInvitedSpeakers") ||
-      speakers.length === 0
+
+      FEATURE_DISABLED_PLENARY() ||
+
+      plenarySpeakers.length === 0
+
     ) {
+
       setVisible("speakers", false);
+
       return;
+
     }
 
 
-    speakers.slice(0, 3).forEach(speaker => {
-
-      const card = createNode(
-        "article",
-        "speaker-card"
-      );
-
-      const photoURL = safeURL(speaker.photo);
+    installSpeakerStyles();
 
 
-      if (photoURL) {
+    grid.classList.add("home-plenary-grid");
 
-        const image = createNode(
-          "img",
-          "speaker-photo"
-        );
 
-        image.alt = speaker.name;
-        image.loading = "lazy";
+    const speakerSection = getElement("speakers");
 
-        image.addEventListener(
-          "error",
-          () => image.remove()
-        );
 
-        image.src = photoURL;
+    if (speakerSection) {
 
-        card.appendChild(image);
+      const heading = speakerSection.querySelector("h2");
+
+
+      if (heading) {
+
+        heading.textContent = "Plenary Speakers";
 
       }
 
 
+      const viewAll = speakerSection.querySelector(
+
+        'a[data-page="speakers"], a[href*="speakers.html"]'
+
+      );
+
+
+      if (viewAll) {
+
+        viewAll.href = siteURL("speakers.html");
+
+
+        viewAll.replaceChildren(
+
+          document.createTextNode("View All Speakers "),
+
+          createArrow()
+
+        );
+
+      }
+
+    }
+
+
+    /* Show a maximum of two plenary speakers. */
+
+    plenarySpeakers.slice(0, 2).forEach(speaker => {
+
+      const card = createNode(
+
+        "article",
+
+        "speaker-card"
+
+      );
+
+
+      card.appendChild(
+
+        createSpeakerPhoto(speaker)
+
+      );
+
+
       const info = createNode(
+
         "div",
+
         "speaker-info"
+
       );
 
 
       info.appendChild(
+
         createNode(
+
           "h3",
+
           "speaker-name",
+
           speaker.name
+
         )
+
       );
 
 
       if (speaker.affiliation) {
 
         info.appendChild(
+
           createNode(
+
             "p",
+
             "speaker-affiliation",
+
             speaker.affiliation
+
           )
+
         );
 
       }
@@ -887,11 +1800,17 @@
       if (speaker.country) {
 
         info.appendChild(
+
           createNode(
+
             "p",
+
             "speaker-country",
+
             speaker.country
+
           )
+
         );
 
       }
@@ -905,65 +1824,100 @@
 
 
     setVisible(
+
       "speakers",
+
       grid.children.length > 0
+
     );
 
   }
 
 
-  /* =======================================
-     12. LATEST ANNOUNCEMENTS
-  ======================================== */
+  function FEATURE_DISABLED_PLENARY() {
+
+    return FEATURES.showPlenarySpeakers === false;
+
+  }
+
+
+  /* ===================================================
+     15. LATEST ANNOUNCEMENTS
+  =================================================== */
 
   function renderAnnouncements() {
 
-    const list =
-      getElement("announcementList");
+    const list = getElement("announcementList");
 
-    if (!list) return;
+
+    if (!list) {
+
+      return;
+
+    }
+
 
     list.replaceChildren();
 
 
     const announcements =
+
       Array.isArray(CONFIG.announcements)
 
         ? CONFIG.announcements.filter(
+
             item => item && item.title
+
           )
 
         : [];
 
 
     if (
+
       !featureEnabled("showAnnouncements") ||
+
       announcements.length === 0
+
     ) {
+
       setVisible("announcements", false);
+
       return;
+
     }
 
 
     announcements.slice(0, 3).forEach(item => {
 
       const row = createNode(
+
         "div",
+
         "announcement-row"
+
       );
 
 
       const date = createNode(
+
         "span",
+
         "announcement-date",
+
         item.date || ""
+
       );
 
 
       const title = createNode(
+
         "span",
+
         "announcement-title",
+
         item.title
+
       );
 
 
@@ -972,19 +1926,28 @@
 
       const href = safeURL(item.href);
 
+
       if (href) {
 
         const link = createNode(
+
           "a",
+
           "announcement-link"
+
         );
+
 
         link.href = href;
 
         link.setAttribute(
+
           "aria-label",
+
           item.title
+
         );
+
 
         link.appendChild(createArrow());
 
@@ -999,50 +1962,68 @@
 
 
     setVisible(
+
       "announcements",
+
       list.children.length > 0
+
     );
 
   }
 
 
-  /* =======================================
-     13. PUBLICATION OPPORTUNITIES
-  ======================================== */
+  /* ===================================================
+     16. PUBLICATION OPPORTUNITIES
+  =================================================== */
 
   function renderPublication() {
 
-    const information =
-      CONFIG.publication || {};
+    const information = CONFIG.publication || {};
 
-    const description =
-      information.description || "";
+
+    const description = String(
+
+      information.description || ""
+
+    );
 
 
     const shouldShow =
+
       featureEnabled("showPublication") &&
+
       description.trim().length > 0;
 
 
     setVisible(
+
       "publication",
+
       shouldShow
+
     );
 
-    if (!shouldShow) return;
+
+    if (!shouldShow) {
+
+      return;
+
+    }
 
 
     setText(
+
       "publicationDescription",
+
       description
+
     );
 
 
-    const link =
-      getElement("publicationLink");
+    const link = getElement("publicationLink");
 
-    const href =
-      safeURL(information.href);
+
+    const href = safeURL(information.href);
 
 
     if (link) {
@@ -1052,12 +2033,10 @@
         link.href = href;
 
         link.hidden = false;
-        link.style.display = "";
 
       } else {
 
         link.hidden = true;
-        link.style.display = "none";
 
       }
 
@@ -1066,9 +2045,9 @@
   }
 
 
-  /* =======================================
-     14. VENUE AND DESTINATION
-  ======================================== */
+  /* ===================================================
+     17. VENUE AND DESTINATION
+  =================================================== */
 
   function renderVenue() {
 
@@ -1076,14 +2055,20 @@
 
 
     setVisible(
+
       "venue",
+
       featureEnabled("showVenue")
+
     );
 
 
     const mapLink =
+
       getElement("venueMapLink") ||
+
       document.querySelector(".venue-link");
+
 
     const mapURL = safeURL(venue.mapURL);
 
@@ -1093,131 +2078,224 @@
       if (mapURL) {
 
         mapLink.href = mapURL;
+
         mapLink.target = "_blank";
+
         mapLink.rel = "noopener noreferrer";
 
         mapLink.hidden = false;
-        mapLink.style.display = "";
 
       } else {
 
         mapLink.hidden = true;
-        mapLink.style.display = "none";
 
       }
 
     }
 
 
-    const visual =
-      document.querySelector(".venue-visual");
+    const visual = document.querySelector(
 
-    const imageURL =
-      safeURL(venue.destinationImage);
+      ".venue-visual"
 
-
-    if (visual && imageURL) {
-
-      const image = new Image();
+    );
 
 
-      image.onload = () => {
+    if (!visual) {
 
-        visual.style.backgroundImage =
-
-          `linear-gradient(
-             0deg,
-             rgba(16,31,59,.75),
-             rgba(16,31,59,.05) 80%
-           ),
-           url(${JSON.stringify(imageURL)})`;
-
-      };
-
-
-      image.onerror = () => {
-
-        visual.style.backgroundImage =
-          "linear-gradient(135deg,#263b53,#101f3b)";
-
-      };
-
-
-      image.src = imageURL;
+      return;
 
     }
+
+
+    const imageSources = [
+
+      venue.destinationImage,
+
+      "assets/images/ayutthaya.jpg",
+
+      "assets/images/ayutthaya.png",
+
+      venue.hotelImage
+
+    ]
+
+      .filter(Boolean)
+
+      .map(safeURL)
+
+      .filter(Boolean);
+
+
+    const sources = [...new Set(imageSources)];
+
+
+    if (!sources.length) {
+
+      return;
+
+    }
+
+
+    const image = new Image();
+
+
+    let currentSource = 0;
+
+
+    image.onload = function () {
+
+      visual.style.backgroundImage =
+
+        `linear-gradient(
+
+          0deg,
+
+          rgba(9,24,46,.75),
+
+          rgba(9,24,46,.05) 80%
+
+        ),
+
+        url(${JSON.stringify(sources[currentSource])})`;
+
+    };
+
+
+    image.onerror = function () {
+
+      currentSource++;
+
+
+      if (currentSource < sources.length) {
+
+        image.src = sources[currentSource];
+
+      } else {
+
+        visual.style.backgroundImage =
+
+          "linear-gradient(135deg,#263b53,#102340)";
+
+      }
+
+    };
+
+
+    image.src = sources[0];
 
   }
 
 
-  /* =======================================
-     15. ORGANIZATIONS AND SPONSORS
-  ======================================== */
+  /* ===================================================
+     18. ORGANIZERS, PARTNERS AND SPONSORS
+  =================================================== */
 
   function renderOrganizations({
+
     sectionId,
+
     gridId,
+
     data,
+
     feature
+
   }) {
 
     const grid = getElement(gridId);
 
-    if (!grid) return;
+
+    if (!grid) {
+
+      return;
+
+    }
+
 
     grid.replaceChildren();
 
 
     const organizations = Array.isArray(data)
 
-      ? data.filter(Boolean)
+      ? data
 
       : [];
 
 
     if (
+
       !featureEnabled(feature) ||
+
       organizations.length === 0
+
     ) {
+
       setVisible(sectionId, false);
+
       return;
+
     }
 
 
     organizations.forEach(item => {
 
+      if (!item || !item.name) {
+
+        return;
+
+      }
+
+
       const logoURL = safeURL(item.logo);
 
-      if (!item.name || !logoURL) return;
+
+      if (!logoURL) {
+
+        return;
+
+      }
 
 
       const card = createNode(
+
         "div",
+
         "partner-logo"
+
       );
 
 
       const image = createNode("img");
 
+
       image.alt = item.name;
-      image.loading = "lazy";
+
+      image.loading = "eager";
 
 
-      image.addEventListener("error", () => {
+      image.addEventListener("error", function () {
 
         card.remove();
 
+
         if (grid.children.length === 0) {
+
           setVisible(sectionId, false);
+
         }
 
       });
 
 
       const name = createNode(
+
         "p",
+
         "",
+
         item.name
+
       );
 
 
@@ -1228,14 +2306,22 @@
 
         const link = createNode("a");
 
+
         link.href = website;
+
         link.target = "_blank";
+
         link.rel = "noopener noreferrer";
 
+
         link.setAttribute(
+
           "aria-label",
+
           item.name
+
         );
+
 
         link.appendChild(image);
 
@@ -1252,14 +2338,18 @@
 
       grid.appendChild(card);
 
+
       image.src = logoURL;
 
     });
 
 
     setVisible(
+
       sectionId,
+
       grid.children.length > 0
+
     );
 
   }
@@ -1299,66 +2389,42 @@
   }
 
 
-  /* =======================================
-     16. SYNCHRONIZE HOME PAGE LINKS
-  ======================================== */
+  /* ===================================================
+     19. SYNCHRONIZE HOME LINKS
+  =================================================== */
 
   function synchronizeHomeLinks() {
 
-    const routes = {
-
-      submit: "portal/abstracts.html",
-
-      guidelines: "submission.html#guidelines",
-
-      programme: "programme.html",
-
-      speakers: "speakers.html",
-
-      committee: "committee.html",
-
-      registration: "registration.html"
-
-    };
-
-
-    document.querySelectorAll(
-      "main a[data-page]"
-    ).forEach(link => {
-
-      const page = link.dataset.page;
-
-      if (routes[page]) {
-
-        link.href =
-          LAYOUT.siteURL(routes[page]);
-
-      }
-
-    });
+    const layout = getLayout();
 
 
     if (
-      typeof LAYOUT.synchronizePageLinks ===
-      "function"
+
+      typeof layout.synchronizePageLinks === "function"
+
     ) {
-      LAYOUT.synchronizePageLinks();
+
+      layout.synchronizePageLinks();
+
     }
 
 
     if (
-      typeof LAYOUT.updateActiveNavigation ===
-      "function"
+
+      typeof layout.updateActiveNavigation === "function"
+
     ) {
-      LAYOUT.updateActiveNavigation();
+
+      layout.updateActiveNavigation();
+
     }
 
   }
 
 
-  /* =======================================
-     17. INITIALIZE HOME PAGE
-  ======================================== */
+  /* ===================================================
+     20. INITIALIZE HOME PAGE
+  =================================================== */
 
   function initializeHome() {
 
@@ -1396,9 +2462,13 @@
   if (document.readyState === "loading") {
 
     document.addEventListener(
+
       "DOMContentLoaded",
+
       initializeHome,
+
       { once: true }
+
     );
 
   } else {
