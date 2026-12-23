@@ -1,11 +1,15 @@
-
 /* =========================================
    ACFPTO 2027
    REFINED GOLD THEME
+
+   Home: Original Conference Logo
+   Inner Pages: Academic Logo
 ========================================= */
 
 
-/* 01. THEME COLORS */
+/* =========================================
+   01. THEME COLORS
+========================================= */
 
 :root {
   --acfpto-black: #15171b;
@@ -19,7 +23,9 @@
 }
 
 
-/* 02. HEADER */
+/* =========================================
+   02. HEADER
+========================================= */
 
 #siteHeader .header-top {
   background: var(--acfpto-black);
@@ -63,7 +69,9 @@
 }
 
 
-/* 03. HOME HERO */
+/* =========================================
+   03. HOME HERO
+========================================= */
 
 .home-page .hero {
   position: relative;
@@ -92,7 +100,10 @@
 }
 
 
-/* 04. OFFICIAL CONFERENCE LOGO */
+/* =========================================
+   04. OFFICIAL CONFERENCE LOGO
+   HOME PAGE
+========================================= */
 
 .conference-logo-wrap {
   display: block;
@@ -129,7 +140,9 @@
 }
 
 
-/* 05. CONFERENCE INFORMATION */
+/* =========================================
+   05. CONFERENCE INFORMATION
+========================================= */
 
 .home-page .event-info {
   display: grid;
@@ -179,7 +192,9 @@
 }
 
 
-/* 06. ACTION BUTTONS */
+/* =========================================
+   06. ACTION BUTTONS
+========================================= */
 
 .home-page .hero-actions {
   display: flex;
@@ -228,7 +243,9 @@
 }
 
 
-/* 07. MATHEMATICAL GRAPHIC */
+/* =========================================
+   07. MATHEMATICAL GRAPHIC
+========================================= */
 
 .home-page .hero-visual {
   position: relative;
@@ -276,7 +293,9 @@
 }
 
 
-/* 08. IMPORTANT DATES */
+/* =========================================
+   08. IMPORTANT DATES
+========================================= */
 
 .home-page .dates-section {
   background: var(--acfpto-white);
@@ -299,7 +318,9 @@
 }
 
 
-/* 09. CALL FOR ABSTRACTS */
+/* =========================================
+   09. CALL FOR ABSTRACTS
+========================================= */
 
 .home-page .call-section {
   background: var(--acfpto-ivory);
@@ -316,7 +337,9 @@
 }
 
 
-/* 10. HOST ORGANIZATIONS */
+/* =========================================
+   10. HOST ORGANIZATIONS
+========================================= */
 
 .host-organizations {
   background: var(--acfpto-white);
@@ -348,7 +371,9 @@
 }
 
 
-/* 11. FOOTER */
+/* =========================================
+   11. FOOTER
+========================================= */
 
 #siteFooter .site-footer {
   background: var(--acfpto-navy);
@@ -360,121 +385,569 @@
 }
 
 
-/* 12. TABLET AND MOBILE */
+/* =========================================
+   12. ACADEMIC PAGE BANNER
+
+   Inner Pages
+
+   Desktop:
+   [ Academic Logo ] | [ Page Title ]
+
+   Mobile:
+   Academic Logo
+   ----------------
+   Page Title
+========================================= */
+
+body .acfpto-page-banner--academic {
+  position: relative;
+  background: var(--acfpto-navy);
+  color: var(--acfpto-white);
+  padding: 34px 0 45px;
+  border-bottom: 3px solid var(--acfpto-gold);
+}
+
+
+/* Banner breadcrumb */
+
+body .acfpto-page-banner--academic
+nav[aria-label="Breadcrumb"] {
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: #c5cedd;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  margin: 0 0 30px;
+
+}
+
+body .acfpto-page-banner--academic
+nav[aria-label="Breadcrumb"] a {
+
+  color: var(--acfpto-light-gold);
+  text-decoration: none;
+
+}
+
+body .acfpto-page-banner--academic
+nav[aria-label="Breadcrumb"] a:hover {
+
+  color: var(--acfpto-white);
+
+}
+
+
+/* Main academic banner layout */
+
+.acfpto-banner-lockup {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 400px)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 38px;
+
+  width: 100%;
+
+  min-width: 0;
+
+}
+
+
+/* Academic logo container */
+
+.acfpto-banner-brand {
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 0;
+
+  margin: 0;
+
+  background: transparent;
+
+}
+
+
+/* Academic logo */
+
+.acfpto-banner-logo {
+
+  display: block;
+
+  width: 100%;
+
+  max-width: 400px;
+
+  height: auto;
+
+  aspect-ratio: 3 / 1;
+
+  object-fit: contain;
+
+  object-position: left center;
+
+  padding: 0;
+
+  margin: 0;
+
+  background: transparent;
+
+  border: 0;
+
+  border-radius: 0;
+
+  box-shadow: none;
+
+}
+
+
+/* Page title and vertical divider */
+
+.acfpto-banner-copy {
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  min-width: 0;
+
+  min-height: 110px;
+
+  border-left: 1px solid rgba(221, 181, 107, 0.55);
+
+  padding: 8px 0 8px 38px;
+
+}
+
+
+/* Shared page title */
+
+body .acfpto-page-banner--academic
+.acfpto-banner-copy > h1 {
+
+  color: var(--acfpto-white);
+
+  font-family: inherit;
+
+  font-size: clamp(31px, 3.4vw, 52px);
+
+  font-weight: 750;
+
+  line-height: 1.15;
+
+  letter-spacing: -1.2px;
+
+  overflow-wrap: break-word;
+
+  margin: 0 0 15px;
+
+}
+
+
+/* Shared conference dates and location */
+
+body .acfpto-page-banner--academic
+.acfpto-banner-copy .acfpto-banner-meta {
+
+  color: #d6dfec;
+
+  font-family: inherit;
+
+  font-size: 15px;
+
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  margin: 0;
+
+}
+
+
+/* Hide legacy decorative elements
+   only after the academic banner is ready */
+
+.acfpto-banner-legacy[hidden] {
+
+  display: none !important;
+
+}
+
+
+/* =========================================
+   13. LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1400px) {
+
+  .acfpto-banner-lockup {
+
+    grid-template-columns:
+      minmax(0, 450px)
+      minmax(0, 1fr);
+
+    gap: 45px;
+
+  }
+
+  .acfpto-banner-logo {
+
+    max-width: 450px;
+
+  }
+
+  .acfpto-banner-copy {
+
+    padding-left: 45px;
+
+  }
+
+}
+
+
+/* =========================================
+   14. TABLET — ACADEMIC BANNER
+========================================= */
+
+@media (min-width: 801px)
+       and (max-width: 1100px) {
+
+  .acfpto-banner-lockup {
+
+    grid-template-columns:
+      minmax(0, 330px)
+      minmax(0, 1fr);
+
+    gap: 26px;
+
+  }
+
+  .acfpto-banner-logo {
+
+    max-width: 330px;
+
+  }
+
+  .acfpto-banner-copy {
+
+    padding-left: 26px;
+
+  }
+
+  body .acfpto-page-banner--academic
+  .acfpto-banner-copy > h1 {
+
+    font-size: clamp(29px, 3.8vw, 42px);
+
+  }
+
+}
+
+
+/* =========================================
+   15. MOBILE — ACADEMIC BANNER
+========================================= */
+
+@media (max-width: 800px) {
+
+  body .acfpto-page-banner--academic {
+
+    padding: 24px 0 30px;
+
+  }
+
+  body .acfpto-page-banner--academic
+  nav[aria-label="Breadcrumb"] {
+
+    font-size: 12px;
+
+    margin-bottom: 23px;
+
+  }
+
+  .acfpto-banner-lockup {
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 22px;
+
+  }
+
+  .acfpto-banner-brand {
+
+    justify-content: flex-start;
+
+  }
+
+  .acfpto-banner-logo {
+
+    width: 100%;
+
+    max-width: 300px;
+
+    height: auto;
+
+  }
+
+  .acfpto-banner-copy {
+
+    min-height: 0;
+
+    width: 100%;
+
+    border-left: 0;
+
+    border-top: 1px solid rgba(221, 181, 107, 0.55);
+
+    padding: 18px 0 0;
+
+  }
+
+  body .acfpto-page-banner--academic
+  .acfpto-banner-copy > h1 {
+
+    font-size: clamp(28px, 6.5vw, 36px);
+
+    line-height: 1.2;
+
+    letter-spacing: -0.8px;
+
+    margin: 0 0 12px;
+
+  }
+
+  body .acfpto-page-banner--academic
+  .acfpto-banner-copy .acfpto-banner-meta {
+
+    font-size: 13px;
+
+    line-height: 1.65;
+
+  }
+
+}
+
+
+/* =========================================
+   16. TABLET AND MOBILE — HOME PAGE
+========================================= */
 
 @media (max-width: 800px) {
 
   .home-page .hero-inner {
+
     grid-template-columns: 1fr;
+
     gap: 14px;
+
     padding-top: 26px;
+
     padding-bottom: 24px;
+
   }
 
   .home-page .conference-logo-wrap {
+
     width: calc(100% + 24px);
+
     margin-left: -12px;
+
     margin-right: -12px;
+
   }
 
   .home-page .event-info {
+
     margin-top: 18px;
+
     gap: 16px;
+
   }
 
   .home-page .event-row {
+
     gap: 12px;
+
   }
 
   .home-page .event-row > svg {
+
     width: 21px;
+
     height: 21px;
+
   }
 
   #conferenceDate {
+
     font-size: 19px;
+
   }
 
   #conferenceLocation {
+
     font-size: 16px;
+
   }
 
   .home-page .calendar-link {
+
     font-size: 13px;
+
   }
 
   .home-page .hero-actions {
+
     gap: 20px;
+
     margin-top: 22px;
+
   }
 
   .home-page .button-gold {
+
     min-height: 44px;
+
     padding: 12px 16px;
+
     font-size: 14px;
+
   }
 
   .home-page .hero-text-link {
+
     font-size: 14px;
+
   }
 
   .home-page .hero-visual {
+
     width: 100%;
+
     max-width: 360px;
+
     justify-self: center;
+
   }
 
   .home-page .math-art,
   .home-page .math-animation {
+
     width: 100%;
+
   }
 
   .host-logo-list {
+
     gap: 24px;
+
   }
 
   .host-logo-list img {
+
     max-width: 150px;
+
     height: 65px;
+
   }
 
 }
 
 
-/* 13. SMALL MOBILE */
+/* =========================================
+   17. SMALL MOBILE
+========================================= */
 
 @media (max-width: 360px) {
 
   .home-page .hero-actions {
+
     gap: 14px;
+
   }
 
   .home-page .button-gold {
+
     padding: 11px 12px;
+
     font-size: 13px;
+
   }
 
   .home-page .hero-text-link {
+
     font-size: 13px;
+
   }
 
   #conferenceLocation {
+
     font-size: 15px;
+
+  }
+
+
+  /* Academic banner */
+
+  .acfpto-banner-logo {
+
+    max-width: 270px;
+
+  }
+
+  .acfpto-banner-lockup {
+
+    gap: 18px;
+
+  }
+
+  body .acfpto-page-banner--academic
+  .acfpto-banner-copy > h1 {
+
+    font-size: 27px;
+
   }
 
 }
 
 
-/* 14. REDUCED MOTION */
+/* =========================================
+   18. REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
   .home-page .fixed-point-pulse {
+
     animation: none;
+
   }
 
   .home-page .button-gold {
+
     transition: none;
+
   }
 
 }
